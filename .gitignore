@@ -1,0 +1,41 @@
+# Segredos e configuração local
+.env
+.env.*
+!.env.example
+
+# Dependências
+node_modules/
+.pnpm-store/
+
+# Saídas de build
+dist/
+build/
+.vite/
+*.tsbuildinfo
+
+# Testes
+coverage/
+test-results/
+playwright-report/
+blob-report/
+playwright/.cache/
+
+# Logs e temporários
+*.log
+logs/
+tmp/
+.cache/
+
+# Dados locais do banco
+.dados/
+
+# Editores e sistema
+.idea/
+.vscode/*
+!.vscode/extensions.json
+!.vscode/settings.json
+.DS_Store
+Thumbs.db
+
+# Claude Code (preferências locais)
+.claude/settings.local.json

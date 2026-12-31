@@ -1,0 +1,1930 @@
+# Maré de Dentro, episódio 1. A história aprovada está em historia.md.
+# Metros, Y para cima, mão direita. Rotação 0 olha para +Z (o mar); 90 olha para +X (o farol).
+esquema: 1
+id: mare-de-dentro
+versao: 1.0.0
+titulo: Maré de Dentro
+episodio: { numero: 1, titulo: Três silêncios }
+premissa: >-
+  Na véspera de vender a casa do pai desaparecido, uma perita de seguros volta à vila onde cresceu
+  e descobre que o farol desativado acende toda noite.
+tema: o que calamos para proteger alguém também afoga
+limites_de_conteudo: >-
+  Classificação 14 anos. Pode haver gritos, empurrões, objetos quebrados, luto e morte no mar fora
+  de quadro. Sem armas, sangue ou suicídio.
+
+ambiente:
+  relogio: "17:40"
+  inicial: { chuva: 0, vento: 2, mar: 2, trovoada: false, temperatura: amena, luz: tarde }
+
+cena_inicial: inventario
+protagonista: helena
+
+versoes_da_protagonista:
+  - id: cautelosa
+    nome: Cautelosa
+    descricao: Mede tudo antes de tocar. Sente muito e demora a dizer.
+    temperamento:
+      { sensibilidade: alto, impulsividade: baixo, agressividade: baixo, coragem: baixo, curiosidade: médio, sociabilidade: baixo, empatia: médio, reflexao: alto, persistencia: médio }
+  - id: impetuosa
+    nome: Impetuosa
+    descricao: Age e depois calcula o prejuízo. Não pede licença a porta nenhuma.
+    temperamento:
+      { sensibilidade: médio, impulsividade: alto, agressividade: alto, coragem: alto, curiosidade: médio, sociabilidade: médio, empatia: baixo, reflexao: baixo, persistencia: médio }
+  - id: acolhedora
+    nome: Acolhedora
+    descricao: Repara primeiro nas pessoas. Às vezes as poupa do que precisavam ouvir.
+    temperamento:
+      { sensibilidade: alto, impulsividade: médio, agressividade: baixo, coragem: médio, curiosidade: médio, sociabilidade: alto, empatia: alto, reflexao: médio, persistencia: baixo }
+  - id: contemplativa
+    nome: Contemplativa
+    descricao: Olha até a coisa contar o que é. Insiste sem levantar a voz.
+    temperamento:
+      { sensibilidade: médio, impulsividade: baixo, agressividade: baixo, coragem: médio, curiosidade: alto, sociabilidade: baixo, empatia: médio, reflexao: alto, persistencia: alto }
+
+ajustes_de_personalidade:
+  - { atributo: impulsividade, valor: alto, traco: autocontrole, soma: -2 }
+  - { atributo: coragem, valor: alto, traco: seguranca_de_si, soma: 1 }
+  - { atributo: coragem, valor: baixo, traco: seguranca_de_si, soma: -1 }
+  - { atributo: sociabilidade, valor: alto, traco: confianca_nos_outros, soma: 1 }
+  - { atributo: empatia, valor: alto, traco: generosidade, soma: 1 }
+  - { atributo: reflexao, valor: alto, traco: flexibilidade, soma: 1 }
+
+# ============================================================================ lugares
+lugares:
+  - id: varanda
+    nome: varanda da casa
+    conjunto: casa
+    limites: { minimo: [-6, 8, 4], maximo: [6, 11, 7] }
+    descricao: >-
+      A varanda de tábuas da casa do faroleiro, no alto do barranco. Um banco comprido, a porta da
+      cozinha, a trilha que desce para o cais e a que segue pela crista até o farol.
+    detalhe: >-
+      Três tábuas do piso são novas, sem pintura. Há um par de botas de borracha masculinas junto à
+      porta, com lama ainda úmida na sola.
+    exposicao: 3
+    altura: 1
+    ruido: 2
+    som: varanda
+    pontos:
+      - { id: porta, nome: junto à porta da cozinha, posicao: [1, 8, 5], rotacao: 180 }
+      - { id: grade, nome: na grade de frente para o mar, posicao: [3.2, 8, 6.3], rotacao: 60 }
+      - { id: banco, nome: no banco, posicao: [-3, 8, 5.2], rotacao: 0 }
+    saidas:
+      - { para: cozinha, ponto: porta_da_rua, rotulo: entrar na cozinha }
+      - { para: galpao, ponto: porta, rotulo: descer a trilha até o cais, minutos: 10, esforco: 1 }
+      - { para: farol_base, ponto: porta, rotulo: seguir a crista até o farol, minutos: 10, esforco: 2 }
+    cameras:
+      - { id: geral, posicao: [-5.2, 10.2, 11.5], alvo: [1.5, 9, 5], abertura: 50 }
+      - { id: farol_ao_fundo, posicao: [-4.8, 9.8, 5.2], alvo: [14, 10.6, 6.6], abertura: 48 }
+
+  - id: cozinha
+    nome: cozinha e corredor
+    conjunto: casa
+    limites: { minimo: [-1.5, 8, -1.5], maximo: [6, 10.8, 4] }
+    descricao: >-
+      Uma cozinha estreita: pia, fogão, mesa de madeira para quatro, uma janela que dá para o farol.
+      De um lado sai o corredor, com a porta do quarto do pai no fim.
+    detalhe: >-
+      Tudo está limpo demais nas bordas, como se alguém esfregasse para passar o tempo. Na folhinha
+      da parede, o mês de junho do ano passado nunca foi arrancado.
+    exposicao: 0
+    altura: 0
+    ruido: 1
+    som: cozinha
+    pontos:
+      - { id: pia, nome: na pia, posicao: [3.4, 8, -0.65], rotacao: 180 }
+      - { id: mesa, nome: à mesa, posicao: [1.95, 8, 1.9], rotacao: 90 }
+      - { id: cabeceira, nome: na cabeceira da mesa, posicao: [4.5, 8, 1.9], rotacao: 270 }
+      - { id: lado_da_mesa, nome: do outro lado da mesa, posicao: [3.2, 8, 3.05], rotacao: 180 }
+      - { id: janela, nome: junto à janela, posicao: [5.35, 8, 0.6], rotacao: 90 }
+      - { id: corredor, nome: "no corredor, diante da porta do pai", posicao: [-0.65, 8, 1.5], rotacao: 270 }
+      - { id: porta_da_rua, nome: junto à porta da rua, posicao: [1, 8, 3.35], rotacao: 180 }
+    saidas:
+      - { para: varanda, ponto: porta, rotulo: sair para a varanda }
+      - para: quarto_anselmo
+        ponto: porta
+        rotulo: entrar no quarto do pai
+        quando: { objeto: porta_quarto, estado: [aberta, arrombada] }
+    cameras:
+      - { id: geral, posicao: [0.3, 10.1, 3.6], alvo: [3.6, 8.9, 0.6], abertura: 62 }
+      - { id: mesa, posicao: [5.6, 9.7, 3.6], alvo: [2.6, 8.9, 1.4], abertura: 58 }
+      - { id: corredor, posicao: [1.9, 9.6, 1.5], alvo: [-1.4, 9.1, 1.5], abertura: 48 }
+
+  - id: quarto_anselmo
+    nome: quarto de Anselmo
+    conjunto: casa
+    limites: { minimo: [-6, 8, -1.5], maximo: [-1.5, 10.8, 4] }
+    descricao: >-
+      O quarto do pai. Cama de solteiro feita, escrivaninha sob a janela, um cabide atrás da porta.
+      O ar está parado.
+    detalhe: >-
+      O travesseiro guarda uma marca funda. Na escrivaninha há um retângulo sem poeira, do tamanho
+      de um caderno aberto, e uma cadeira puxada para alguém sentar.
+    exposicao: 0
+    altura: 0
+    ruido: 0
+    som: quarto
+    pontos:
+      - { id: porta, nome: logo depois da porta, posicao: [-2.4, 8, 1.5], rotacao: 270 }
+      - { id: escrivaninha, nome: diante da escrivaninha, posicao: [-3.7, 8, -0.35], rotacao: 180 }
+      - { id: cama, nome: ao lado da cama, posicao: [-3.7, 8, 2.6], rotacao: 270 }
+    saidas:
+      - { para: cozinha, ponto: corredor, rotulo: voltar para o corredor }
+    cameras:
+      - { id: geral, posicao: [-1.9, 10.1, 3.5], alvo: [-4.4, 8.8, 0.4], abertura: 62 }
+      - { id: escrivaninha, posicao: [-5.5, 9.7, 1.6], alvo: [-3.5, 8.9, -0.9], abertura: 52 }
+
+  - id: galpao
+    nome: galpão de Tomé
+    conjunto: cais
+    limites: { minimo: [-30, 1.6, 40], maximo: [-24, 4.6, 46] }
+    descricao: >-
+      Um galpão de tábuas aberto para o píer. Redes penduradas, uma bancada com rádio e papéis, uma
+      lâmpada nua, cheiro de alcatrão. Numa das paredes há uma corda sozinha em um prego.
+    detalhe: >-
+      A bancada tem marcas de copo em círculos sobrepostos. Entre as ferramentas, uma nota fiscal
+      dobrada: querosene, vinte litros, data desta semana.
+    ao_observar: [{ ensinar: querosene_novo }]
+    exposicao: 1
+    altura: 0
+    ruido: 2
+    som: galpao
+    pontos:
+      - { id: porta, nome: na entrada do galpão, posicao: [-24.9, 1.6, 43], rotacao: 270 }
+      - { id: rede, nome: junto da rede, posicao: [-27.3, 1.6, 43.2], rotacao: 90 }
+      - { id: bancada, nome: na bancada, posicao: [-28.5, 1.6, 41.35], rotacao: 180 }
+      - { id: parede_da_corda, nome: diante da corda pendurada, posicao: [-26.4, 1.6, 45.05], rotacao: 0 }
+    saidas:
+      - { para: pier, ponto: comeco, rotulo: sair para o píer }
+      - { para: varanda, ponto: porta, rotulo: subir a trilha de volta para casa, minutos: 10, esforco: 2 }
+      - { para: farol_base, ponto: porta, rotulo: subir até o farol, minutos: 10, esforco: 3 }
+    cameras:
+      - { id: geral, posicao: [-24.4, 4, 45.4], alvo: [-27.8, 2.5, 42.4], abertura: 60 }
+      - { id: bancada, posicao: [-29.6, 3.4, 43.6], alvo: [-27.4, 2.6, 41.6], abertura: 55 }
+
+  - id: pier
+    nome: píer
+    conjunto: cais
+    limites: { minimo: [-21, 1.4, 47], maximo: [-18.6, 5, 72] }
+    descricao: >-
+      Um píer estreito de madeira que avança vinte e cinco metros mar adentro. Cabeços de amarração,
+      rolos de corda, um holofote enferrujado na ponta.
+    detalhe: >-
+      Dá para ver duas marcas na água: a Pedra da Moça, escura, e uma boia que dança mais à
+      esquerda. Entre as duas a espuma não quebra.
+    exposicao: 5
+    altura: 2
+    ruido: 4
+    som: pier
+    pontos:
+      - { id: comeco, nome: no começo do píer, posicao: [-19.8, 1.4, 49], rotacao: 0 }
+      - { id: meio, nome: no meio do píer, posicao: [-19.8, 1.4, 59], rotacao: 0 }
+      - { id: ponta, nome: na ponta do píer, posicao: [-19.8, 1.4, 70], rotacao: 0 }
+    saidas:
+      - { para: galpao, ponto: porta, rotulo: voltar para dentro do galpão }
+      - { para: varanda, ponto: porta, rotulo: subir a trilha de volta para casa, minutos: 10, esforco: 2 }
+      - { para: farol_base, ponto: porta, rotulo: correr até o farol, minutos: 4, esforco: 4 }
+    cameras:
+      - { id: geral, posicao: [-12.5, 4.2, 52], alvo: [-19.8, 2.2, 61], abertura: 52 }
+      - { id: ponta, posicao: [-19.9, 3.1, 64.5], alvo: [-19.6, 2.4, 78], abertura: 55 }
+    escuta:
+      - { lugar: galpao, quando: { objeto: radio, estado: ligado } }
+
+  - id: farol_base
+    nome: base do farol
+    conjunto: farol
+    limites: { minimo: [57.6, 12, 7.6], maximo: [62.4, 15, 12.4] }
+    descricao: >-
+      A sala redonda ao pé da torre. Paredes grossas, latas empilhadas, um gancho com um boné
+      pendurado e a escada de ferro que sobe em caracol.
+    detalhe: >-
+      O chão tem um caminho limpo no meio da poeira, da porta até a escada, da largura de um homem.
+    exposicao: 1
+    altura: 0
+    ruido: 2
+    som: farol_base
+    pontos:
+      - { id: porta, nome: na porta da torre, posicao: [58.4, 12, 10], rotacao: 90 }
+      - { id: latas, nome: junto das latas, posicao: [60.8, 12, 11.1], rotacao: 60 }
+      - { id: pe_da_escada, nome: ao pé da escada, posicao: [60.4, 12, 8.6], rotacao: 180 }
+    saidas:
+      - { para: farol_escada, ponto: meio, rotulo: subir a escada devagar, esforco: 3 }
+      - { para: sala_lanterna, ponto: chegada, rotulo: subir os 112 degraus correndo, esforco: 5 }
+      - { para: varanda, ponto: porta, rotulo: voltar pela crista até a casa, minutos: 10, esforco: 1 }
+      - { para: galpao, ponto: porta, rotulo: descer até o cais, minutos: 10, esforco: 1 }
+    cameras:
+      - { id: geral, posicao: [58.1, 14.2, 11.9], alvo: [60.7, 12.9, 9.2], abertura: 66 }
+      - { id: fora, posicao: [46, 13.6, 19], alvo: [60, 24, 10], abertura: 58 }
+
+  - id: farol_escada
+    nome: escada do farol
+    conjunto: farol
+    limites: { minimo: [57.7, 15, 7.7], maximo: [62.3, 33, 12.3] }
+    descricao: >-
+      A escada em caracol, com degraus de ferro vazado. Uma fresta de janela a cada volta. O vento
+      assobia no vão.
+    detalhe: >-
+      O corrimão está gasto e brilhante só do lado de dentro, onde uma mão pesada se apoia todo dia.
+      Há pingos de cera fresca de dez em dez degraus.
+    exposicao: 1
+    altura: 4
+    ruido: 3
+    som: farol_escada
+    pontos:
+      - { id: meio, nome: no patamar do meio, posicao: [61.75, 22.64, 10], rotacao: 180 }
+      - { id: alto, nome: quase no topo, posicao: [58.25, 30.62, 10], rotacao: 0 }
+    saidas:
+      - { para: sala_lanterna, ponto: chegada, rotulo: subir até a sala da lanterna, esforco: 3 }
+      - { para: farol_base, ponto: pe_da_escada, rotulo: descer até a base, esforco: 1 }
+    cameras:
+      - { id: geral, posicao: [59.2, 26.4, 11.3], alvo: [61.4, 23, 9.8], abertura: 64 }
+      - { id: vao, posicao: [60, 31.5, 10], alvo: [60.2, 12, 10.2], abertura: 60 }
+
+  - id: sala_lanterna
+    nome: sala da lanterna
+    conjunto: farol
+    limites: { minimo: [57.6, 33.28, 7.6], maximo: [62.4, 36.6, 12.4] }
+    descricao: >-
+      Uma gaiola de vidro no alto da torre, com a lente grande no centro. A porta baixa dá para o
+      varandim. Na parede de metal há riscos de lápis.
+    detalhe: >-
+      Os vidros foram limpos por dentro com pano, em círculos. Sob a lente, um pires com tocos de
+      fósforo e um banquinho baixo demais para um adulto.
+    exposicao: 1
+    altura: 4
+    ruido: 2
+    som: sala_lanterna
+    pontos:
+      - { id: chegada, nome: no alto da escada, posicao: [58.3, 33.28, 10], rotacao: 90 }
+      - { id: lente, nome: junto da lente, posicao: [60, 33.28, 11.45], rotacao: 180 }
+      - { id: marcas, nome: diante dos riscos na parede, posicao: [61.4, 33.28, 8.9], rotacao: 120 }
+    saidas:
+      - { para: varandim, ponto: mar, rotulo: sair para o varandim }
+      - { para: farol_escada, ponto: alto, rotulo: descer um trecho da escada, esforco: 1 }
+      - { para: farol_base, ponto: pe_da_escada, rotulo: descer correndo até a base, esforco: 2 }
+    cameras:
+      - { id: geral, posicao: [58.2, 35.5, 8.4], alvo: [60.6, 34.2, 10.8], abertura: 64 }
+      - { id: lente, posicao: [61.9, 34.9, 11.9], alvo: [59.8, 34.3, 10.2], abertura: 50 }
+
+  - id: varandim
+    nome: varandim do farol
+    conjunto: farol
+    limites: { minimo: [56.2, 33.28, 6.2], maximo: [63.8, 36, 13.8] }
+    descricao: >-
+      O anel estreito de ferro em volta da lanterna, com uma grade na altura da cintura. De um lado
+      o mar aberto; do outro, a vila inteira, a casa e o cais.
+    detalhe: >-
+      Duas iniciais riscadas na grade, H e I, com a ferrugem já dentro das letras.
+    exposicao: 5
+    altura: 5
+    ruido: 3
+    som: varandim
+    pontos:
+      - { id: mar, nome: na grade do lado do mar, posicao: [60, 33.28, 13.1], rotacao: 0 }
+      - { id: vila, nome: na grade do lado da vila, posicao: [57, 33.28, 10.6], rotacao: 270 }
+      - { id: porta, nome: junto da porta da lanterna, posicao: [58, 33.28, 12.3], rotacao: 315 }
+    saidas:
+      - { para: sala_lanterna, ponto: lente, rotulo: voltar para dentro da lanterna }
+    cameras:
+      - { id: geral, posicao: [54.4, 35.4, 17.4], alvo: [59, 34.2, 12.2], abertura: 46 }
+      - { id: horizonte, posicao: [58.6, 35, 10.9], alvo: [58.4, 33.4, 40], abertura: 60 }
+
+  - id: mar_aberto
+    nome: mar aberto
+    conjunto: mar
+    limites: { minimo: [-20, -1, 80], maximo: [20, 5, 115] }
+    descricao: A Boa Hora no meio da arrebentação, sem luz a bordo.
+    detalhe: A proa aponta ora para a Pedra da Moça, ora para a boia.
+    exposicao: 5
+    altura: 1
+    ruido: 5
+    som: mar_aberto
+    pontos:
+      - { id: barco, nome: a bordo da Boa Hora, posicao: [-5, 0.9, 95], rotacao: 200 }
+    saidas: []
+    cameras:
+      - { id: geral, posicao: [-18, 3.6, 78], alvo: [-5, 1, 95], abertura: 45 }
+    escuta:
+      - { lugar: galpao, quando: { objeto: radio, estado: ligado } }
+
+  - id: estrada
+    nome: estrada da vila
+    conjunto: casa
+    limites: { minimo: [4, 8, -30], maximo: [30, 12, -8] }
+    descricao: A estrada de terra que passa atrás da casa e sai da vila.
+    detalhe: Marcas de pneu frescas na lama.
+    exposicao: 4
+    altura: 0
+    ruido: 1
+    som: varanda
+    pontos:
+      - { id: carro, nome: junto do carro, posicao: [13, 8, -14], rotacao: 90 }
+      - { id: curva, nome: na curva da estrada, posicao: [22, 8, -18], rotacao: 90 }
+    saidas:
+      - { para: varanda, ponto: porta, rotulo: voltar para a casa }
+    cameras:
+      - { id: geral, posicao: [6, 10.5, -21], alvo: [30, 14, 0], abertura: 50 }
+      - { id: retrovisor, posicao: [21, 9.4, -18], alvo: [60, 26, 10], abertura: 35 }
+
+# ============================================================================ objetos
+objetos:
+  # ---------------------------------------------------------------- casa
+  - id: mala
+    nome: mala de Helena
+    lugar: cozinha
+    posicao: [0.7, 8, 2.6]
+    estado_inicial: no_chao
+    descricao: uma mala de mão, pequena, largada no chão da entrada
+    detalhe: a etiqueta da companhia aérea é de ida e volta, com o retorno marcado para amanhã ao meio-dia
+    modelo: objetos/mala
+    estados:
+      no_chao: {}
+      guardada: { lugar: cozinha, posicao: [-1.1, 8, 3.6], descricao: a mala pequena encostada no canto do corredor }
+    acoes:
+      - id: guardar_mala
+        rotulo: tirar a mala do meio do caminho e encostar no corredor
+        quando: { objeto: mala, estado: no_chao }
+        marcas: [cuidadosa]
+        animacao: carregar
+        efeitos: [{ mudar_objeto: mala, para: guardada }]
+        resultado: A mala agora está encostada no canto do corredor, fora da passagem.
+
+  - id: xicaras
+    nome: duas xícaras
+    lugar: cozinha
+    posicao: [3.2, 8.78, 1.9]
+    estado_inicial: na_mesa
+    descricao: duas xícaras de café postas na mesa, embora Iara more sozinha
+    detalhe: as duas têm café ainda morno; a segunda tem a asa colada e está virada para a cabeceira vazia
+    notado_por: { sensibilidade: alto, curiosidade: alto }
+    modelo: objetos/xicaras
+    estados:
+      na_mesa: {}
+      bebida: { descricao: "duas xícaras na mesa, uma delas já vazia" }
+      quebrada: { descricao: "uma xícara na mesa e cacos da outra no chão", modelo: objetos/xicaras_quebradas }
+    acoes:
+      - id: beber_cafe
+        rotulo: sentar e beber o café da segunda xícara
+        quando: { todas: [{ objeto: xicaras, estado: na_mesa }, { cena: inventario }] }
+        marcas: [social]
+        animacao: sentar
+        efeitos: [{ mudar_objeto: xicaras, para: bebida }, { marcar: bebeu_o_cafe }]
+        resultado: O café está forte e sem açúcar, do jeito que se fazia naquela casa.
+      - id: derrubar_xicara
+        rotulo: varrer a xícara da cabeceira com a mão
+        quando: { todas: [{ objeto: xicaras, estado: [na_mesa, bebida] }, { cena: inventario }] }
+        marcas: [agressiva]
+        animacao: empurrar
+        efeitos: [{ mudar_objeto: xicaras, para: quebrada }, { fato_marcante: A xícara da asa colada se espatifa no chão da cozinha. }]
+        resultado: Os cacos se espalham até o pé da pia.
+
+  - id: louca
+    nome: louça na pia
+    lugar: cozinha
+    posicao: [3.4, 8.9, -1.2]
+    estado_inicial: suja
+    descricao: uma pia com louça e água correndo
+    detalhe: os pratos já estão limpos; estão sendo lavados de novo
+    notado_por: { empatia: alto }
+    modelo: objetos/louca
+    estados:
+      suja: {}
+      lavada: { descricao: louça escorrendo ao lado da pia }
+    acoes:
+      - id: lavar_louca
+        rotulo: continuar lavando a louça
+        quando: { objeto: louca, estado: suja }
+        animacao: lavar_louca
+        quem: [iara]
+        resultado: A água corre sobre um prato que já estava limpo.
+      - id: enxugar_louca
+        rotulo: pegar o pano e enxugar a louça ao lado de Iara
+        quando: { todas: [{ objeto: louca, estado: suja }, { presente: iara }] }
+        marcas: [cuidadosa, social]
+        animacao: lavar_louca
+        efeitos: [{ mudar_objeto: louca, para: lavada }, { marcar: enxugou_a_louca }]
+        resultado: Os pratos vão ficando secos, empilhados do maior para o menor.
+
+  - id: lata_biscoitos
+    nome: lata de biscoitos
+    lugar: cozinha
+    posicao: [5.2, 9.45, -1.2]
+    estado_inicial: fechada
+    descricao: uma lata de biscoitos amanteigados na prateleira
+    detalhe: a tampa tem marcas de dedo recentes e alguma coisa pesada escorrega dentro quando se encosta nela
+    notado_por: { curiosidade: alto }
+    modelo: objetos/lata
+    estados:
+      fechada: {}
+      aberta:
+        descricao: "a lata de biscoitos aberta: botões, linha e uma chave de ferro"
+        detalhe: o forro de papel do fundo está estufado, com uma dobra que não é da lata
+        modelo: objetos/lata_aberta
+      sem_chave:
+        descricao: a lata de biscoitos aberta, só com botões e linha
+        detalhe: o forro de papel do fundo está estufado, com uma dobra que não é da lata
+        modelo: objetos/lata_aberta
+      vasculhada: { descricao: a lata de biscoitos vazia sobre a prateleira, detalhe: o forro foi arrancado do fundo, modelo: objetos/lata_aberta }
+    acoes:
+      - id: abrir_lata
+        rotulo: abrir a lata de biscoitos
+        quando: { objeto: lata_biscoitos, estado: fechada }
+        animacao: pegar_alto
+        efeitos: [{ mudar_objeto: lata_biscoitos, para: aberta }]
+        resultado: Não há biscoitos. Há botões, um carretel e uma chave de ferro. O forro de papel do fundo está estufado.
+      - id: pegar_chave
+        rotulo: pegar a chave de ferro da lata
+        quando: { objeto: lata_biscoitos, estado: aberta }
+        animacao: pegar_da_mesa
+        efeitos: [{ mudar_objeto: lata_biscoitos, para: sem_chave }, { mudar_objeto: chave, para: com_helena }]
+        resultado: A chave é fria e pesada, com um barbante azul amarrado.
+      - id: levantar_forro
+        rotulo: levantar o forro estufado do fundo da lata
+        quando:
+          todas:
+            - { objeto: lata_biscoitos, estado: [aberta, sem_chave] }
+            - { qualquer: [{ conhece: pagina_faltando }, { cena: tres_silencios }, { temperamento: { atributo: curiosidade, minimo: alto } }] }
+            - { objeto: pagina_diario, estado: escondida }
+        marcas: [insistente]
+        animacao: pegar_da_mesa
+        efeitos: [{ mudar_objeto: pagina_diario, para: com_helena }, { ensinar: pagina_faltando }, { marcar: achou_a_pagina }]
+        resultado: Debaixo do forro há uma folha dobrada em quatro, com uma borda rasgada e a letra do pai.
+
+  - id: chave
+    nome: chave do quarto
+    lugar: cozinha
+    posicao: [5.2, 9.4, -1.2]
+    estado_inicial: na_lata
+    descricao: uma chave de ferro com um barbante azul
+    detalhe: o barbante é o mesmo que o pai usava nas etiquetas das redes
+    modelo: objetos/chave
+    estados:
+      na_lata: { oculto: true }
+      com_helena: { portador: helena }
+
+  - id: porta_quarto
+    nome: porta do quarto do pai
+    lugar: cozinha
+    posicao: [-1.5, 8, 1.5]
+    rotacao: 90
+    estado_inicial: trancada
+    descricao: a porta do quarto do pai, no fim do corredor, trancada
+    detalhe: a maçaneta está polida pelo uso; alguém a segura com frequência
+    notado_por: { sensibilidade: alto }
+    visivel_de: [quarto_anselmo]
+    modelo: objetos/porta
+    estados:
+      trancada: {}
+      aberta: { descricao: a porta do quarto do pai aberta, modelo: objetos/porta_aberta }
+      arrombada: { descricao: a porta do quarto do pai pendurada em uma dobradiça só, modelo: objetos/porta_arrombada }
+    acoes:
+      - id: ir_ate_a_porta_do_pai
+        rotulo: ir até a porta trancada do pai e parar diante dela
+        quando: { todas: [{ cena: luz_que_nao_devia }, { objeto: porta_quarto, estado: trancada }] }
+        animacao: andar
+        efeitos: [{ mover: helena, para: cozinha, ponto: corredor }, { marcar: escolheu_o_quarto }]
+        resultado: No fim do corredor a madeira da porta está fria. Nenhum som vem de dentro.
+      - id: encostar_a_mao
+        rotulo: encostar a mão na porta e esperar
+        quando: { todas: [{ cena: quarto_trancado }, { objeto: porta_quarto, estado: trancada }] }
+        marcas: [cuidadosa]
+        animacao: tocar_porta
+        resultado: A madeira vibra de leve com o vento que entra por alguma fresta do outro lado.
+      - id: abrir_com_a_chave
+        rotulo: abrir a porta com a chave
+        quando: { todas: [{ objeto: porta_quarto, estado: trancada }, { objeto: chave, estado: com_helena }, { nao: { cena: luz_que_nao_devia } }] }
+        animacao: abrir_porta
+        efeitos: [{ mudar_objeto: porta_quarto, para: aberta }, { mover: helena, para: quarto_anselmo, ponto: porta }, { marcar: abriu_com_a_chave }]
+        resultado: A fechadura gira sem ruído, lubrificada. O quarto cheira a sabão e a papel.
+      - id: chutar_a_porta
+        rotulo: arrombar a porta com um chute
+        quando: { todas: [{ objeto: porta_quarto, estado: trancada }, { cena: quarto_trancado }] }
+        marcas: [agressiva, arriscada]
+        animacao: chutar
+        efeitos:
+          - { mudar_objeto: porta_quarto, para: arrombada }
+          - { mudar_objeto: lampiao, para: quebrado }
+          - { mover: helena, para: quarto_anselmo, ponto: porta }
+          - { marcar: arrombou_a_porta }
+          - { tocar_som: porta_arrombada }
+          - { fato_marcante: "A porta cede. O lampião do pai, pendurado atrás dela, cai e se quebra no chão." }
+        resultado: A dobradiça de cima se solta. Cacos do lampião e um cheiro forte de querosene se espalham no chão.
+
+  - id: contrato
+    nome: contrato de venda
+    lugar: cozinha
+    posicao: [3.7, 8.78, 1.5]
+    estado_inicial: na_mesa
+    descricao: o contrato de venda da casa, em duas vias, com uma caneta em cima
+    detalhe: a linha de Iara já está assinada; a data ao lado é de três semanas atrás
+    notado_por: { sensibilidade: alto }
+    modelo: objetos/contrato
+    estados:
+      na_mesa: {}
+      no_varandim: { lugar: varandim, posicao: [58.6, 34.3, 13.2], descricao: "o contrato dobrado, preso sob a caneta no parapeito" }
+      na_varanda: { lugar: varanda, posicao: [-2.2, 8.5, 4.9], descricao: "o contrato sobre o banco da varanda, com a caneta em cima" }
+      assinado: { portador: helena, descricao: "o contrato com as duas assinaturas" }
+      rasgado: { oculto: true }
+      recusado: { portador: iara, descricao: "o contrato dobrado no bolso de Iara, sem a segunda assinatura" }
+    acoes:
+      - id: ler_contrato
+        rotulo: ler o contrato até a página das assinaturas
+        quando: { todas: [{ objeto: contrato, estado: na_mesa }, { nao: { marcador: leu_o_contrato } }] }
+        animacao: ler
+        efeitos: [{ marcar: leu_o_contrato }]
+        resultado: Entrega das chaves ao meio-dia de amanhã. A assinatura de Iara está lá, com data de três semanas atrás.
+      - id: assinar_contrato
+        rotulo: assinar a venda da casa
+        quando: { todas: [{ cena: amanhecer }, { objeto: contrato, estado: [no_varandim, na_varanda] }] }
+        animacao: escrever
+        efeitos: [{ mudar_objeto: contrato, para: assinado }, { marcar: vendeu_a_casa }]
+        resultado: A caneta falha na primeira letra e pega na segunda. São duas vias, duas assinaturas.
+      - id: rasgar_contrato
+        rotulo: rasgar as duas vias do contrato
+        quando: { todas: [{ cena: amanhecer }, { objeto: contrato, estado: [no_varandim, na_varanda] }] }
+        marcas: [arriscada]
+        animacao: rasgar
+        efeitos: [{ mudar_objeto: contrato, para: rasgado }, { marcar: ficou_com_a_casa }]
+        resultado: O vento leva os pedaços antes que eles toquem o chão.
+      - id: devolver_contrato
+        rotulo: devolver o contrato a Iara sem assinar
+        quando: { todas: [{ cena: amanhecer }, { objeto: contrato, estado: [no_varandim, na_varanda] }, { presente: iara }] }
+        marcas: [social, cuidadosa]
+        animacao: entregar
+        efeitos: [{ mudar_objeto: contrato, para: recusado }, { marcar: ficou_com_a_casa }]
+        resultado: Iara dobra o papel em quatro e guarda no bolso.
+
+  - id: cortina
+    nome: cortina da janela
+    lugar: cozinha
+    posicao: [5.9, 9.6, 0.6]
+    estado_inicial: aberta
+    descricao: a janela da cozinha com a cortina aberta
+    detalhe: a barra da cortina está encardida só na altura da mão
+    modelo: objetos/cortina
+    estados:
+      aberta: {}
+      fechada: { descricao: a janela da cozinha com a cortina fechada, modelo: objetos/cortina_fechada }
+    acoes:
+      - id: fechar_cortina
+        rotulo: fechar a cortina
+        quando: { objeto: cortina, estado: aberta }
+        animacao: puxar_cortina
+        quem: [iara, helena]
+        efeitos: [{ mudar_objeto: cortina, para: fechada }]
+        resultado: O pano corre no trilho e a cozinha escurece um pouco.
+      - id: abrir_cortina
+        rotulo: abrir a cortina de novo
+        quando: { objeto: cortina, estado: fechada }
+        marcas: [insistente]
+        animacao: puxar_cortina
+        efeitos: [{ mudar_objeto: cortina, para: aberta }]
+        resultado: O clarão do farol passa pela parede da cozinha e some.
+
+  - id: vela
+    nome: vela
+    lugar: cozinha
+    posicao: [3.0, 8.78, 1.7]
+    estado_inicial: guardada
+    descricao: uma vela apagada
+    detalhe: é uma vela de sete dias, já pela metade
+    modelo: objetos/vela
+    estados:
+      guardada: { oculto: true }
+      acesa: { descricao: uma vela acesa no meio da mesa, aceso: true }
+
+  - id: porta_da_rua
+    nome: porta da rua
+    lugar: cozinha
+    posicao: [1, 8, 4]
+    estado_inicial: fechada
+    descricao: a porta que dá para a varanda
+    detalhe: o trinco está frouxo e bate quando venta
+    modelo: null
+    estados: { fechada: {}, batida: { descricao: a porta da rua ainda tremendo no batente } }
+    acoes:
+      - id: sair_batendo_a_porta
+        rotulo: sair e bater a porta
+        quando: { todas: [{ cena: tres_silencios }, { ticks_na_cena: 6 }] }
+        marcas: [agressiva]
+        animacao: abrir_porta
+        efeitos: [{ mudar_objeto: porta_da_rua, para: batida }, { marcar: saiu_batendo_a_porta }, { mover: helena, para: varanda, ponto: porta }, { tocar_som: porta_batendo }]
+        resultado: A porta bate e a chama da vela se deita. Lá fora o vento arranca a voz da boca.
+
+  - id: celular
+    nome: celular de Helena
+    lugar: cozinha
+    posicao: [2.2, 8.78, 2.2]
+    estado_inicial: no_bolso
+    descricao: o celular no bolso do casaco
+    detalhe: há uma mensagem de voz não ouvida, de 1min12, do contato Pai, com data de 14 de junho do ano passado
+    modelo: objetos/celular
+    estados:
+      no_bolso: { portador: helena }
+      na_mao: { portador: helena, descricao: "o celular na mão, com a mensagem de 1min12 aberta na tela", detalhe: a data é 14 de junho do ano passado às 22h41 }
+      vibrando: { portador: helena, descricao: "o celular vibrando, com a tela acesa: mensagem não ouvida", aceso: true }
+      ouvido: { portador: helena, descricao: "o celular, com a mensagem do pai já ouvida", detalhe: a mensagem continua ali e agora tem um risco de lida }
+    acoes:
+      - id: encarar_o_celular
+        rotulo: tirar o celular do bolso e olhar a mensagem não ouvida
+        quando: { objeto: celular, estado: no_bolso }
+        marcas: [arriscada]
+        animacao: segurar_celular
+        efeitos: [{ mudar_objeto: celular, para: na_mao }, { marcar: encarou_o_celular }]
+        resultado: "Na tela: Pai, mensagem de voz, 1min12, 14 de junho, 22h41. O botão de tocar está debaixo do polegar."
+      - id: guardar_o_celular
+        rotulo: guardar o celular no bolso sem ouvir
+        quando: { objeto: celular, estado: [na_mao, vibrando] }
+        animacao: segurar_celular
+        efeitos: [{ mudar_objeto: celular, para: no_bolso }]
+        resultado: A tela se apaga dentro do bolso.
+      - id: dar_play
+        rotulo: ouvir a mensagem de voz do pai
+        quando:
+          todas:
+            - { objeto: celular, estado: [na_mao, vibrando] }
+            - { nao: { cena: inventario } }
+            - qualquer:
+                - { cena: tres_silencios }
+                - { cena: ressaca }
+                - { cena: amanhecer }
+                - { temperamento: { atributo: coragem, minimo: alto } }
+        marcas: [arriscada]
+        animacao: ouvir_celular
+        efeitos:
+          - { mudar_objeto: celular, para: ouvido }
+          - { tocar_som: mensagem_do_pai }
+          - { revelar_peca: mensagem }
+          - { marcar: ouviu_a_mensagem }
+          - { fato_marcante: "A voz do pai sai do celular, com vento atrás: ele ligou para contar da luz, não para pedir ajuda." }
+        resultado: A mensagem termina com o ruído do vento e um clique.
+
+  - id: pagina_diario
+    nome: última página do diário
+    lugar: cozinha
+    posicao: [5.2, 9.4, -1.2]
+    estado_inicial: escondida
+    descricao: uma folha arrancada do diário do farol, dobrada em quatro
+    detalhe: a borda rasgada é clara, de rasgo recente
+    modelo: objetos/pagina
+    estados:
+      escondida: { oculto: true }
+      com_helena: { portador: helena, descricao: "a página arrancada do diário, ainda dobrada" }
+      lida: { portador: helena, descricao: "a página arrancada do diário, aberta" }
+    acoes:
+      - id: ler_pagina
+        rotulo: desdobrar a página e ler
+        quando: { objeto: pagina_diario, estado: com_helena }
+        marcas: [arriscada]
+        animacao: ler
+        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { marcar: leu_a_pagina }]
+        resultado: >-
+          A letra do pai: "14 de junho, 22h50. Vento sul, mar crescendo. Tomé saiu às dez para as dez,
+          contra a bandeira, por causa do dinheiro que deve. Acendi a grande à mão. Liguei para Helena
+          às 22h41. Não atendeu. Deixei recado. Levo o bote e a corda boa, que só tem uma. Se a luz
+          apagar, alguém acenda."
+
+  # ---------------------------------------------------------------- quarto
+  - id: lampiao
+    nome: lampião do pai
+    lugar: quarto_anselmo
+    posicao: [-1.7, 9.55, 2.5]
+    estado_inicial: inteiro
+    descricao: um lampião de latão pendurado atrás da porta
+    detalhe: o vidro foi limpo há pouco tempo; o pavio é novo
+    notado_por: { curiosidade: alto }
+    modelo: objetos/lampiao
+    estados:
+      inteiro: {}
+      com_helena: { portador: helena, descricao: "o lampião de latão do pai, na mão", aceso: true }
+      quebrado: { descricao: "cacos de vidro e o latão amassado do lampião do pai no chão", detalhe: o reservatório vazou todo, posicao: [-2.1, 8, 2.3], modelo: objetos/lampiao_quebrado }
+    acoes:
+      - id: pegar_lampiao
+        rotulo: pegar o lampião
+        quando: { objeto: lampiao, estado: inteiro }
+        marcas: [cuidadosa]
+        animacao: pegar_alto
+        efeitos: [{ mudar_objeto: lampiao, para: com_helena }, { marcar: levou_o_lampiao }]
+        resultado: O lampião está cheio. O latão guarda a forma da mão que o segurava.
+
+  - id: diario
+    nome: diário do farol
+    lugar: quarto_anselmo
+    posicao: [-3.7, 8.78, -1.15]
+    estado_inicial: fechado
+    descricao: um caderno de capa dura na escrivaninha, com a palavra farol na lombada
+    detalhe: o caderno não fecha direito, como se faltasse volume no fim
+    notado_por: { curiosidade: alto }
+    modelo: objetos/diario
+    estados:
+      fechado: {}
+      lido: { descricao: o diário do farol aberto na escrivaninha, detalhe: "a última folha escrita é de 13 de junho; depois há uma tira de papel rasgado presa à costura", modelo: objetos/diario_aberto }
+      examinado: { descricao: o diário do farol aberto nas folhas finais, detalhe: a tira rasgada é mais clara que as folhas em volta, modelo: objetos/diario_aberto }
+    acoes:
+      - id: ler_diario
+        rotulo: ler o diário do farol
+        quando: { objeto: diario, estado: fechado }
+        animacao: ler
+        efeitos: [{ mudar_objeto: diario, para: lido }, { ensinar: sinal_de_volta }]
+        resultado: >-
+          Vento, maré, consertos. Numa folha antiga, sublinhado: "Três curtos e um longo, combinado
+          com Tomé: estou voltando." Os registros param em 13 de junho.
+      - id: examinar_o_fim_do_diario
+        rotulo: examinar a costura no fim do diário
+        quando: { objeto: diario, estado: lido }
+        marcas: [insistente]
+        animacao: ler
+        efeitos: [{ mudar_objeto: diario, para: examinado }, { ensinar: pagina_faltando }]
+        resultado: Uma folha foi arrancada. A borda do rasgo é branca, enquanto o resto do papel já amarelou.
+
+  - id: cama
+    nome: cama do pai
+    lugar: quarto_anselmo
+    posicao: [-5.2, 8, 2.6]
+    estado_inicial: feita
+    descricao: uma cama de solteiro feita, com o lençol esticado
+    detalhe: a dobra do lençol é a que Iara faz; debaixo do travesseiro há um pijama passado
+    notado_por: { empatia: alto }
+    modelo: objetos/cama
+    estados: { feita: {}, sentada: { descricao: a cama do pai com o lençol amassado na beirada } }
+    acoes:
+      - id: sentar_na_cama
+        rotulo: sentar na beirada da cama do pai
+        quando: { objeto: cama, estado: feita }
+        animacao: sentar
+        efeitos: [{ mudar_objeto: cama, para: sentada }, { marcar: sentou_na_cama }]
+        resultado: O colchão range no mesmo lugar de sempre.
+
+  # ---------------------------------------------------------------- cais
+  - id: rede
+    nome: rede de pesca
+    lugar: galpao
+    posicao: [-26.7, 1.6, 43.4]
+    estado_inicial: no_colo
+    descricao: uma rede de pesca estendida entre um gancho e um banco
+    detalhe: não há nenhum rasgo na rede; os nós que Tomé faz ele desfaz logo depois
+    notado_por: { empatia: alto, curiosidade: alto }
+    modelo: objetos/rede
+    estados: { no_colo: {} }
+    acoes:
+      - id: remendar_rede
+        rotulo: continuar remendando a rede
+        animacao: remendar_rede
+        quem: [tome]
+        resultado: A agulha passa pela malha e volta pelo mesmo buraco.
+      - id: segurar_a_rede
+        rotulo: sentar e segurar a ponta da rede para Tomé
+        quando: { todas: [{ presente: tome }, { nao: { marcador: segurou_a_rede } }] }
+        marcas: [social, cuidadosa]
+        animacao: sentar
+        efeitos: [{ marcar: segurou_a_rede }]
+        resultado: A malha fica esticada entre os dois. A agulha anda mais firme.
+
+  - id: corda_de_anselmo
+    nome: corda na parede
+    lugar: galpao
+    posicao: [-26.4, 3.1, 45.9]
+    estado_inicial: no_prego
+    descricao: uma corda grossa enrolada em um prego, separada das outras
+    detalhe: ela foi cortada a faca numa ponta; na outra há um laço que ainda guarda a forma de um peito
+    notado_por: { empatia: alto }
+    modelo: objetos/corda
+    estados:
+      no_prego: {}
+      com_helena: { portador: helena, descricao: a corda grossa de Anselmo no ombro }
+      em_uso: { lugar: pier, posicao: [-19.8, 1.6, 70.8], descricao: a corda de Anselmo esticada da ponta do píer para dentro do mar }
+    acoes:
+      - id: tocar_na_corda
+        rotulo: passar a mão na corda da parede
+        quando: { todas: [{ objeto: corda_de_anselmo, estado: no_prego }, { cena: homem_do_cais }, { nao: { marcador: tocou_na_corda } }] }
+        marcas: [arriscada]
+        animacao: tocar_porta
+        efeitos: [{ marcar: tocou_na_corda }]
+        resultado: A corda está dura de sal. Do outro lado do galpão, o canto e a agulha param.
+      - id: pegar_corda_de_anselmo
+        rotulo: tirar do prego a corda de Anselmo
+        quando: { todas: [{ objeto: corda_de_anselmo, estado: no_prego }, { cena: ressaca }] }
+        animacao: pegar_alto
+        efeitos: [{ mudar_objeto: corda_de_anselmo, para: com_helena }]
+        resultado: Ela pesa mais do que parece. É comprida o bastante para passar da arrebentação.
+
+  - id: carta_nautica
+    nome: carta náutica
+    lugar: galpao
+    posicao: [-28.9, 2.5, 40.7]
+    estado_inicial: na_bancada
+    descricao: uma carta náutica rabiscada, presa na bancada com pregos
+    detalhe: um traço a lápis passa entre a Pedra da Moça e a boia; ao lado está escrito "só aqui"
+    notado_por: { curiosidade: alto }
+    ao_observar: [{ ensinar: passagem_segura }]
+    modelo: objetos/carta
+    estados: { na_bancada: {} }
+    acoes:
+      - id: estudar_a_carta
+        rotulo: estudar a carta náutica rabiscada
+        quando: { nao: { conhece: passagem_segura } }
+        animacao: ler
+        efeitos: [{ ensinar: passagem_segura }]
+        resultado: Um traço a lápis passa entre a Pedra da Moça e a boia. Ao lado, em letra de forma, "só aqui".
+
+  - id: radio
+    nome: rádio do galpão
+    lugar: galpao
+    posicao: [-28.0, 2.5, 40.7]
+    estado_inicial: desligado
+    descricao: um rádio marítimo na bancada
+    detalhe: o botão do canal está preso com fita no número da Boa Hora
+    modelo: objetos/radio
+    estados:
+      desligado: {}
+      ligado: { descricao: "o rádio marítimo chiando, no canal da Boa Hora", aceso: true }
+      mudo: { descricao: "o rádio marítimo aceso, sem ninguém do outro lado", aceso: true }
+    acoes:
+      - id: chamar_tome_no_radio
+        rotulo: apertar o botão do rádio e chamar Tomé pelo nome
+        quando: { todas: [{ cena: ressaca }, { objeto: radio, estado: desligado }, { confianca: { de: tome, em: helena, minimo: média } }] }
+        marcas: [social]
+        animacao: falar_no_radio
+        efeitos: [{ mudar_objeto: radio, para: ligado }, { somar_apoio: confianca_de_tome }]
+        resultado: "O chiado abre e a voz de Tomé responde, baixa: ele está ouvindo."
+      - id: gritar_no_radio
+        rotulo: chamar a Boa Hora no rádio
+        quando: { todas: [{ cena: ressaca }, { objeto: radio, estado: desligado }, { confianca: { de: tome, em: helena, maximo: baixa } }] }
+        marcas: [social, insistente]
+        animacao: falar_no_radio
+        efeitos: [{ mudar_objeto: radio, para: mudo }]
+        resultado: O canal abre, alguém respira do outro lado e desliga.
+      - id: ditar_a_passagem
+        rotulo: ditar pelo rádio a passagem entre a Pedra da Moça e a boia
+        quando: { todas: [{ cena: ressaca }, { objeto: radio, estado: ligado }, { conhece: passagem_segura }, { nao: { apoios: { tem: passagem_conhecida } } }] }
+        animacao: falar_no_radio
+        efeitos: [{ somar_apoio: passagem_conhecida }]
+        resultado: "Pelo rádio, o motor da Boa Hora muda de tom: ela está virando para a boia."
+
+  - id: cordas_do_pier
+    nome: rolos de corda
+    lugar: pier
+    posicao: [-20.6, 1.5, 60]
+    estado_inicial: enroladas
+    descricao: rolos de corda junto de um cabeço de amarração
+    detalhe: a corda de cima é nova e comprida; as outras estão puídas
+    modelo: objetos/rolo_corda
+    estados:
+      enroladas: {}
+      com_helena: { portador: helena, descricao: um rolo de corda nova no ombro }
+      em_uso: { posicao: [-19.8, 1.6, 70.8], descricao: uma corda esticada da ponta do píer para dentro do mar }
+    acoes:
+      - id: pegar_corda_do_pier
+        rotulo: pegar o rolo de corda nova
+        quando: { todas: [{ cena: ressaca }, { objeto: cordas_do_pier, estado: enroladas }, { nao: { objeto: corda_de_anselmo, estado: com_helena } }] }
+        animacao: pegar_da_mesa
+        efeitos: [{ mudar_objeto: cordas_do_pier, para: com_helena }]
+        resultado: O rolo é pesado e está encharcado.
+
+  - id: cabeco
+    nome: cabeço da ponta do píer
+    lugar: pier
+    posicao: [-19.0, 1.4, 70.6]
+    estado_inicial: livre
+    descricao: um cabeço de ferro na ponta do píer
+    detalhe: o ferro está polido por anos de corda
+    modelo: objetos/cabeco
+    estados:
+      livre: {}
+      no_firme: { descricao: o cabeço de ferro com um nó de arrais firme }
+      no_ruim: { descricao: o cabeço de ferro com um nó malfeito que corre a cada puxão }
+    acoes:
+      - id: amarrar_com_no_de_arrais
+        rotulo: amarrar a corda com o nó de arrais e lançar para o barco
+        quando:
+          todas:
+            - { cena: ressaca }
+            - { conhece: no_de_arrais }
+            - { objeto: cabeco, estado: [livre, no_ruim] }
+            - { qualquer: [{ objeto: corda_de_anselmo, estado: com_helena }, { objeto: cordas_do_pier, estado: com_helena }] }
+        marcas: [arriscada]
+        animacao: dar_no
+        efeitos: [{ mudar_objeto: cabeco, para: no_firme }, { somar_apoio: no_certo }, { mover: helena, para: pier, ponto: ponta }, { tocar_som: corda_esticando }]
+        resultado: A corda corre pela água, estica e segura. O nó não corre nem aperta.
+      - id: amarrar_como_der
+        rotulo: amarrar a corda de qualquer jeito e entrar na água com ela
+        quando:
+          todas:
+            - { cena: ressaca }
+            - { nao: { conhece: no_de_arrais } }
+            - { objeto: cabeco, estado: livre }
+            - { qualquer: [{ objeto: corda_de_anselmo, estado: com_helena }, { objeto: cordas_do_pier, estado: com_helena }] }
+        marcas: [arriscada]
+        animacao: dar_no
+        efeitos:
+          - { mudar_objeto: cabeco, para: no_ruim }
+          - { mover: helena, para: pier, ponto: ponta }
+          - { ferir: helena, nivel: média }
+          - { tocar_som: corda_esticando }
+          - { fato_marcante: "O nó corre. A corda chicoteia e joga Helena contra as estacas do píer." }
+        resultado: O nó correu no primeiro puxão. O ombro bateu na estaca e a corda queimou a palma da mão.
+
+  - id: holofote
+    nome: holofote do píer
+    lugar: pier
+    posicao: [-20.6, 1.4, 69.4]
+    estado_inicial: apagado
+    descricao: um holofote enferrujado preso num poste baixo
+    detalhe: funciona a bateria; a manivela ainda gira
+    modelo: objetos/holofote
+    estados:
+      apagado: {}
+      na_passagem: { descricao: "o holofote aceso, com o facho entre a pedra e a boia", aceso: true }
+    acoes:
+      - id: iluminar_a_passagem
+        rotulo: acender o holofote e apontar entre a Pedra da Moça e a boia
+        quando: { todas: [{ cena: ressaca }, { conhece: passagem_segura }, { objeto: holofote, estado: apagado }, { nao: { apoios: { tem: passagem_conhecida } } }] }
+        animacao: girar_manivela
+        efeitos: [{ mudar_objeto: holofote, para: na_passagem }, { somar_apoio: passagem_conhecida }]
+        resultado: O facho corta a chuva e para numa faixa de água sem espuma, entre a pedra e a boia.
+
+  - id: boa_hora
+    nome: barco Boa Hora
+    lugar: pier
+    posicao: [-16.9, 0.1, 62]
+    estado_inicial: amarrada
+    descricao: o barco Boa Hora, azul e branco, amarrado ao píer
+    detalhe: o casco tem um remendo comprido a estibordo, pintado por cima
+    visivel_de: [galpao]
+    modelo: objetos/barco
+    estados:
+      amarrada: {}
+      a_deriva: { posicao: [-5, 0.1, 95], descricao: "a Boa Hora subindo e descendo na arrebentação, longe do píer" }
+      de_volta: { posicao: [-17.2, 0.1, 69], descricao: a Boa Hora encostada de lado na ponta do píer }
+      perdida: { oculto: true }
+
+  # ---------------------------------------------------------------- farol
+  - id: latas_querosene
+    nome: latas de querosene
+    lugar: farol_base
+    posicao: [61.4, 12, 11.4]
+    estado_inicial: empilhadas
+    descricao: latas de querosene empilhadas junto à parede
+    detalhe: a de cima tem data de fabricação deste ano e está pela metade, embora o farol esteja desativado há onze
+    notado_por: { curiosidade: alto }
+    ao_observar: [{ ensinar: querosene_novo }]
+    modelo: objetos/latas
+    estados: { empilhadas: {} }
+    acoes:
+      - id: examinar_latas
+        rotulo: examinar as latas de querosene
+        quando: { nao: { conhece: querosene_novo } }
+        animacao: agachar
+        efeitos: [{ ensinar: querosene_novo }]
+        resultado: A lata de cima está pela metade e foi fabricada este ano. O farol está desativado há onze.
+
+  - id: bone
+    nome: boné pendurado
+    lugar: farol_base
+    posicao: [58.0, 13.7, 8.8]
+    estado_inicial: no_gancho
+    descricao: um boné de pescador num gancho da parede
+    detalhe: por dentro da aba está bordado "Boa Hora"; o suor da faixa ainda não secou
+    notado_por: { curiosidade: alto, sensibilidade: alto }
+    ao_observar: [{ marcar: viu_o_bone }]
+    modelo: objetos/bone
+    estados:
+      no_gancho: {}
+      com_helena: { portador: helena, descricao: o boné de Tomé no bolso do casaco }
+    acoes:
+      - id: pegar_bone
+        rotulo: tirar o boné do gancho e olhar por dentro
+        quando: { objeto: bone, estado: no_gancho }
+        animacao: pegar_alto
+        efeitos: [{ mudar_objeto: bone, para: com_helena }, { marcar: viu_o_bone }]
+        resultado: Por dentro da aba está bordado "Boa Hora". A faixa ainda está úmida de suor.
+
+  - id: marcas_na_parede
+    nome: riscos na parede
+    lugar: sala_lanterna
+    posicao: [62.1, 34.4, 8.5]
+    estado_inicial: a_lapis
+    descricao: riscos de lápis na parede de metal, com letras e datas
+    detalhe: >-
+      são as alturas de H e de I, ano a ano; os dois riscos param no mesmo ano, o da partida de
+      Helena, embora Iara ainda fosse crescer; embaixo, em letra de criança, "três curtos e um longo = tô voltando"
+    notado_por: { sensibilidade: alto }
+    ao_observar: [{ ensinar: sinal_de_volta }, { marcar: viu_as_alturas }]
+    modelo: objetos/marcas
+    estados: { a_lapis: {} }
+    acoes:
+      - id: ler_as_alturas
+        rotulo: agachar e ler os riscos de lápis na parede
+        quando: { nao: { marcador: viu_as_alturas } }
+        animacao: agachar
+        efeitos: [{ ensinar: sinal_de_volta }, { marcar: viu_as_alturas }]
+        resultado: >-
+          H e I, ano a ano. Os dois riscos param no ano em que Helena partiu, até o de Iara. Embaixo,
+          em letra de criança: "três curtos e um longo = tô voltando".
+
+  - id: lente
+    nome: lente do farol
+    lugar: sala_lanterna
+    posicao: [60, 33.28, 10]
+    estado_inicial: quente
+    descricao: a lente grande do farol, de vidro facetado, maior que uma pessoa
+    detalhe: >-
+      o vidro está quente; o trilho de bronze tem crosta de maresia de um lado só, o da terra, e o
+      metal está limpo no sentido do mar
+    notado_por: { reflexao: alto }
+    ao_observar: [{ ensinar: giro_da_lente }]
+    modelo: objetos/lente
+    estados:
+      quente: {}
+      emperrada: { descricao: "a lente grande do farol, apagada e travada no trilho" }
+      cedendo: { descricao: "a lente grande do farol, que andou um palmo e travou de novo" }
+      livre: { descricao: "a lente grande do farol, solta no trilho e apagada" }
+      acesa: { descricao: "a lente grande do farol acesa, girando devagar", aceso: true }
+    acoes:
+      - id: tocar_a_lente
+        rotulo: encostar a mão no vidro da lente
+        quando: { objeto: lente, estado: quente }
+        animacao: tocar_porta
+        efeitos: [{ marcar: tocou_a_lente }]
+        resultado: O vidro está quente. Alguém apagou a luz há menos de uma hora, ou ela ainda vai acender.
+      - id: girar_no_sentido_do_mar
+        rotulo: empurrar a lente no sentido do mar
+        quando: { todas: [{ conhece: giro_da_lente }, { objeto: lente, estado: [emperrada, cedendo] }] }
+        animacao: girar_lente
+        efeitos: [{ mudar_objeto: lente, para: livre }]
+        resultado: O trilho estala, solta uma lasca de sal e a lente corre.
+      - id: forcar_a_lente
+        rotulo: forçar a lente com o ombro
+        quando: { todas: [{ nao: { conhece: giro_da_lente } }, { objeto: lente, estado: emperrada }] }
+        marcas: [insistente]
+        animacao: girar_lente
+        efeitos: [{ mudar_objeto: lente, para: cedendo }]
+        resultado: A lente anda um palmo e trava. O bronze range de um lado só.
+      - id: forcar_a_lente_de_novo
+        rotulo: insistir na lente até ela soltar
+        quando: { todas: [{ nao: { conhece: giro_da_lente } }, { objeto: lente, estado: cedendo }] }
+        marcas: [insistente]
+        animacao: girar_lente
+        efeitos: [{ mudar_objeto: lente, para: livre }, { ensinar: giro_da_lente }]
+        resultado: No sentido do mar ela cede de uma vez e quase derruba quem empurra.
+      - id: acender_com_o_lampiao
+        rotulo: acender o farol com a chama do lampião do pai
+        quando: { todas: [{ objeto: lente, estado: livre }, { objeto: lampiao, estado: com_helena }] }
+        animacao: acender
+        efeitos: [{ mudar_objeto: lente, para: acesa }, { mudar_objeto: luz_do_farol, para: acesa }, { somar_apoio: farol_aceso }, { marcar: reacendeu_o_farol }, { fato_marcante: O farol acende e o clarão varre a ressaca. }]
+        resultado: A chama passa do lampião para o queimador. A sala inteira fica branca.
+      - id: acender_com_fosforo
+        rotulo: acender o farol com os fósforos
+        quando: { todas: [{ objeto: lente, estado: livre }, { objeto: fosforos, estado: com_helena }] }
+        animacao: acender
+        efeitos: [{ mudar_objeto: lente, para: acesa }, { mudar_objeto: luz_do_farol, para: acesa }, { somar_apoio: farol_aceso }, { marcar: reacendeu_o_farol }, { fato_marcante: O farol acende e o clarão varre a ressaca. }]
+        resultado: O quarto fósforo pega. A sala inteira fica branca.
+      - id: dar_o_sinal
+        rotulo: tapar e destapar a luz, três clarões curtos e um longo
+        quando: { todas: [{ cena: ressaca }, { conhece: sinal_de_volta }, { objeto: lente, estado: acesa }, { nao: { apoios: { tem: sinal_certo } } }] }
+        animacao: sinalizar
+        efeitos: [{ somar_apoio: sinal_certo }, { mudar_objeto: luz_do_farol, para: sinal }, { marcar: deu_o_sinal }]
+        resultado: "Três clarões curtos e um longo. Lá embaixo, a proa do barco para de rodar e aponta para a luz."
+
+  - id: fosforos
+    nome: fósforos
+    lugar: sala_lanterna
+    posicao: [60.9, 33.4, 11.7]
+    estado_inicial: no_pires
+    descricao: um pires com tocos de fósforo sob a lente
+    detalhe: debaixo do pires há uma caixa com meia dúzia de fósforos secos
+    modelo: objetos/fosforos
+    estados: { no_pires: {}, com_helena: { portador: helena, descricao: uma caixa com meia dúzia de fósforos secos } }
+    acoes:
+      - id: procurar_fosforos
+        rotulo: procurar fósforos secos debaixo do pires
+        quando: { todas: [{ cena: ressaca }, { objeto: fosforos, estado: no_pires }] }
+        animacao: agachar
+        efeitos: [{ mudar_objeto: fosforos, para: com_helena }]
+        resultado: Debaixo do pires há uma caixa. Restam seis fósforos secos.
+
+  - id: luz_do_farol
+    nome: luz do farol
+    lugar: sala_lanterna
+    posicao: [60, 34.6, 10]
+    estado_inicial: apagada
+    descricao: o farol da vila, apagado, no fim da crista
+    detalhe: a torre está pintada de novo até a altura que um homem alcança
+    visivel_de: [varanda, cozinha, pier, estrada, varandim]
+    modelo: null
+    estados:
+      apagada: {}
+      acesa: { descricao: "o farol aceso no fim da crista, o clarão passando em volta", detalhe: o clarão passa a cada doze segundos, aceso: true }
+      sinal: { descricao: "o farol piscando: três clarões curtos e um longo", detalhe: o intervalo é sempre o mesmo, aceso: true }
+
+# ============================================================================ personagens
+personagens:
+  - id: helena
+    nome: Helena
+    papel: protagonista
+    idade: 36
+    aparencia: mulher de 36 anos, casaco escuro de cidade, cabelo preso, sapatos errados para lama
+    ficha: >-
+      Partiu da vila há 12 anos, depois de uma briga com o pai, Anselmo, o faroleiro. É perita de
+      sinistros: ganha a vida olhando coisas quebradas e calculando a perda. O pai desapareceu no mar
+      há um ano e o corpo nunca foi encontrado. Voltou hoje para assinar a venda da casa e pretende ir
+      embora antes do meio-dia de amanhã. Na noite em que o pai sumiu ele ligou; ela viu o nome dele
+      na tela e virou o celular para baixo. Nunca ouviu a mensagem de voz de 1min12. Quando perguntam,
+      responde que não deu tempo de atender.
+    voz: >-
+      Frases secas e exatas, de quem faz relatório. Conta, mede, nomeia materiais. Quando o assunto
+      aperta, a cabeça dela vira laudo ("Dano aparente: telhado. Dano oculto: a definir."). Quando algo
+      a atinge de verdade, o laudo falha no meio e a frase fica simples. Não usa diminutivo. Pergunta
+      detalhe prático para não perguntar o que importa.
+    falas_de_exemplo:
+      - "Telha solta no lado sul. Isso é de quando?"
+      - "Vim resolver. Resolver é rápido."
+      - "Não deu tempo de atender."
+      - "Você colou essa xícara. Por que alguém cola uma xícara?"
+      - "Eu calculo perda para viver, Iara. Essa eu não sei calcular."
+    personalidade:
+      { confianca_nos_outros: baixo, seguranca_de_si: médio, otimismo: baixo, honestidade: médio, generosidade: médio, responsabilidade: alto, autocontrole: alto, flexibilidade: baixo, independencia: alto }
+    emocoes_iniciais: { culpa: média, saudade: baixa, medo: muito baixa, aversao: baixa, tristeza: baixa }
+    crencas:
+      - id: pai_morreu_esperando
+        texto: Meu pai morreu esperando eu atender.
+        peso: alto
+        abalada_por:
+          - quando: { peca_revelada: mensagem }
+            contradicao: Na mensagem, o pai diz que não precisava ligar de volta. Ele ligou para contar que acendeu a luz, não para pedir ajuda.
+          - quando: { peca_revelada: relato }
+            contradicao: Tomé contou que o pai saiu de bote para buscá-lo. O pai não ficou parado esperando ninguém.
+      - id: iara_me_odeia
+        texto: Iara me odeia.
+        peso: médio
+        abalada_por:
+          - quando: { todas: [{ peca_revelada: pagina }, { marcador: iara_entregou_a_pagina }] }
+            contradicao: Iara escondeu a página para que eu não lesse que não atendi. Ela me poupou.
+          - quando: { marcador: viu_as_alturas }
+            contradicao: Iara parou de marcar a própria altura no ano em que eu fui embora.
+      - id: quem_fica_afunda
+        texto: Quem fica neste lugar afunda.
+        peso: alto
+        abalada_por:
+          - quando: { marcador: reacendeu_o_farol }
+            contradicao: Acendi o farol e alguém achou o caminho por causa dele.
+          - quando: { marcador: iara_ajudou_na_ressaca }
+            contradicao: Iara ficou doze anos aqui e hoje foi quem segurou a noite de pé.
+      - id: tome_e_simples
+        texto: Tomé é a única pessoa simples daqui.
+        peso: médio
+        abalada_por:
+          - quando: { marcador: viu_o_bone }
+            contradicao: O boné de Tomé está pendurado na base do farol, úmido de suor. Ele nunca falou disso.
+          - quando: { peca_revelada: relato }
+            contradicao: Tomé mentiu para a vila inteira sobre onde estava naquela noite.
+      - id: farol_nao_acende_sozinho
+        texto: Farol não acende sozinho.
+        peso: alto
+    memorias:
+      - id: noite_da_ligacao
+        texto: Em 14 de junho do ano passado, às 22h41, o nome do pai apareceu na tela. Virei o celular para baixo e terminei o jantar.
+        importancia: alto
+        trauma: { gatilhos: ["som:celular_vibrando"], instinto: paralisar }
+      - id: briga_da_partida
+        texto: Há 12 anos, na cozinha, o pai disse que quem sai no meio da ressaca não aprende a voltar. Respondi que não pretendia voltar.
+        importancia: alto
+      - id: contar_claroes
+        texto: Pequena, eu contava os segundos entre um clarão e outro para dormir. Doze. Eu dizia que era o farol respirando.
+        importancia: médio
+      - id: iara_na_estrada
+        texto: No dia em que parti, Iara tinha 17 anos e correu atrás do ônibus até a curva. Eu vi pelo vidro de trás e não pedi para parar.
+        importancia: alto
+      - id: mao_do_pai_na_corda
+        texto: O pai fechou minhas mãos em volta de uma corda, no píer, e fez comigo um nó que não corria. Eu tinha oito anos e só lembro do começo.
+        importancia: médio
+      - id: buscas
+        texto: As buscas duraram nove dias. Pedi o relatório por e-mail, li duas vezes e corrigi mentalmente a formatação.
+        importancia: médio
+      - id: tome_no_enterro_vazio
+        texto: Na missa sem corpo, Tomé ficou do lado de fora, segurando o boné com as duas mãos.
+        importancia: médio
+    objetivos:
+      - { texto: assinar a venda e ir embora antes do meio-dia de amanhã, quando: { nao: { cena: ressaca } } }
+      - { texto: "entender quem acende o farol, já que ele está desativado", quando: { todas: [{ nao: { cena: inventario } }, { nao: { cena: ressaca } }, { nao: { cena: amanhecer } }] } }
+      - { texto: trazer Tomé vivo de volta, quando: { todas: [{ cena: ressaca }, { nao: { marcador: tome_vivo } }] } }
+      - { texto: decidir o que fazer com o contrato antes que o comprador suba, quando: { cena: amanhecer } }
+    confianca: { iara: baixa, tome: média }
+    inicio: { lugar: cozinha, ponto: porta_da_rua }
+    modelo: personagens/helena
+    voz_sintetica: { genero: feminina, preferidas: [Francisca], ritmo: 1 }
+
+  - id: iara
+    nome: Iara
+    papel: npc
+    idade: 29
+    aparencia: mulher de 29 anos, avental sobre a camisa da escola, mangas arregaçadas, mãos vermelhas de água
+    ficha: >-
+      A irmã que ficou. Dá aula na escola da vila e mantém a casa de pé. Quer que Helena peça para
+      ficar, sem precisar pedir isso a ela. Escondeu a última página do diário do farol, que ela mesma
+      arrancou: a página diz que Helena não atendeu a ligação do pai e prova que Tomé mentiu. Escondeu
+      para poupar a irmã, que não se perdoa, e para não perder Tomé, o único que ainda bate naquela
+      porta. Põe uma segunda xícara na mesa todo dia e não explica para quem.
+    voz: >-
+      Frases curtas, ironia doméstica. Fala de prato, pano, goteira e conta de luz quando quer falar
+      de outra coisa. Quando dói, arranja uma tarefa para alguém: "Segura isso aqui." Nunca diz que
+      sentiu falta; diz há quanto tempo o trinco está quebrado.
+    falas_de_exemplo:
+      - "Veio assinar ou veio visitar?"
+      - "Segura isso aqui."
+      - "O trinco está assim desde março. Pode bater que ele não fecha."
+      - "Tem café. Não é cortesia, é que sobrou."
+      - "Doze anos e você repara na telha."
+    temperamento:
+      { sensibilidade: alto, impulsividade: médio, agressividade: médio, coragem: médio, curiosidade: baixo, sociabilidade: baixo, empatia: alto, reflexao: médio, persistencia: alto }
+    personalidade:
+      { confianca_nos_outros: baixo, seguranca_de_si: médio, otimismo: baixo, honestidade: médio, generosidade: alto, responsabilidade: alto, autocontrole: médio, flexibilidade: baixo, independencia: alto }
+    emocoes_iniciais: { raiva: baixa, saudade: média, medo: baixa, ternura: muito baixa }
+    crencas:
+      - { id: helena_so_volta_por_papel, texto: Helena só volta quando tem papel para assinar., peso: alto }
+      - { id: pagina_perde_alguem, texto: "Se eu mostrar a página, perco a Helena ou perco o Tomé.", peso: alto }
+      - { id: pedir_e_perder, texto: Quem precisa pedir para alguém ficar já perdeu a pessoa., peso: médio }
+      - { id: casa_de_pe, texto: "Enquanto a casa estiver de pé, o pai tem para onde voltar.", peso: médio }
+    memorias:
+      - id: correr_atras_do_onibus
+        texto: Corri atrás do ônibus até a curva da estrada. A mala dela foi a última coisa que eu vi.
+        importancia: alto
+        trauma: { gatilhos: ["objeto:mala:no_chao"], instinto: enfrentar }
+      - { id: arrancar_a_pagina, texto: "Li a última página do diário três dias depois das buscas, arranquei e escondi no forro da lata de biscoitos.", importancia: alto }
+      - { id: tome_molhado, texto: "Na manhã do dia 15 Tomé disse que tinha dormido a noite toda. As botas dele estavam encharcadas atrás da porta.", importancia: alto }
+      - { id: farol_toda_noite, texto: O farol acende toda noite há onze meses. Eu fecho a cortina., importancia: médio }
+      - { id: assinar_primeiro, texto: Assinei o contrato há três semanas para ver se Helena teria coragem de assinar embaixo., importancia: médio }
+    sabe: [giro_da_lente, pagina_faltando]
+    objetivos:
+      - { texto: "fazer Helena perceber o que deixou para trás, sem dizer que sentiu falta", quando: { qualquer: [{ cena: inventario }, { cena: luz_que_nao_devia }] } }
+      - { texto: impedir que Helena mexa no diário antes da hora, quando: { cena: quarto_trancado } }
+      - { texto: decidir se mostra a página ou se deixa Helena ir embora sem saber, quando: { cena: tres_silencios } }
+      - { texto: não perder mais ninguém para o mar, quando: { cena: ressaca } }
+      - { texto: "ouvir da boca de Helena se ela fica ou vai, sem pedir", quando: { cena: amanhecer } }
+    segredos:
+      - id: a_pagina
+        tipo: segredo
+        texto: Eu arranquei a última página do diário. Ela diz que Helena não atendeu às 22h41 e que Tomé estava no mar naquela noite.
+        disposicao:
+          se_acolhido:
+            qualquer:
+              - { todas: [{ confianca: { de: iara, em: helena, minimo: média } }, { nao: { cena: inventario } }, { nao: { cena: luz_que_nao_devia } }] }
+              - { todas: [{ conhece: pagina_faltando }, { cena: tres_silencios }] }
+          sim: { todas: [{ confianca: { de: iara, em: helena, minimo: alta } }, { qualquer: [{ cena: tres_silencios }, { cena: quarto_trancado }] }] }
+        vazamentos: ["arranquei", "a página que falta", "escondi a página", "última página"]
+        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { ensinar: pagina_faltando }, { marcar: iara_entregou_a_pagina }, { fato_marcante: Iara põe na mão de Helena a página que arrancou do diário. }]
+      - id: o_giro
+        tipo: ensinamento
+        texto: A lente do farol emperra com a maresia. Só gira se empurrar no sentido do mar.
+        disposicao:
+          se_acolhido: { confianca: { de: iara, em: helena, minimo: média } }
+          sim: { todas: [{ cena: ressaca }, { confianca: { de: iara, em: helena, minimo: baixa } }] }
+        vazamentos: ["sentido do mar"]
+        efeitos: [{ ensinar: giro_da_lente }]
+    confianca: { helena: baixa, tome: média }
+    rotina:
+      - { a_partir_de: "17:40", lugar: cozinha, ponto: pia, fazendo: lava a louça de costas para a porta, animacao: lavar_louca }
+      - { a_partir_de: "18:50", lugar: cozinha, ponto: mesa, fazendo: corrige cadernos da escola, animacao: escrever }
+      - { a_partir_de: "20:30", lugar: cozinha, ponto: janela, fazendo: confere o trinco da janela, animacao: tocar_porta }
+      - { a_partir_de: "21:30", lugar: cozinha, ponto: cabeceira, fazendo: protege a vela com a mão, animacao: sentada }
+    inicio: { lugar: cozinha, ponto: pia }
+    modelo: personagens/iara
+    voz_sintetica: { genero: feminina, preferidas: [Thalita], ritmo: 1.05 }
+
+  - id: tome
+    nome: Tomé
+    papel: npc
+    idade: 67
+    aparencia: homem de 67 anos, barba branca, jaqueta impermeável amarela desbotada, mãos grossas de corda
+    ficha: >-
+      Pescador, melhor amigo de Anselmo. Na noite de 14 de junho saiu com o mar proibido por causa de
+      uma dívida. Anselmo foi buscá-lo de bote, amarrou nele a única corda, e a onda virou o bote. Tomé
+      chegou vivo à praia e disse à vila que tinha passado a noite dormindo. Desde então sobe os 112
+      degraus e acende o farol toda noite. Quer ser descoberto, porque não tem coragem de confessar.
+      Hoje, estranhamente, o farol acendeu antes de ele subir.
+    voz: >-
+      Fala mansa, comprida, cheia de ditados do mar que inventa na hora. Chama Helena de "menina do
+      Anselmo". Faz piada exatamente quando dói. Muda de assunto para peixe, vento ou joelho. Quando a
+      piada acaba, a frase sai curta.
+    falas_de_exemplo:
+      - "Olha a menina do Anselmo. Sapato de cidade em pedra de cais, isso dá história."
+      - "Mar manso é mar pensando."
+      - "Rede sem furo é a que mais dá trabalho."
+      - "Meu joelho avisa chuva desde setenta e oito. Hoje ele tá gritando."
+      - "Dormi feito pedra aquela noite. Pedra também afunda, né."
+    temperamento:
+      { sensibilidade: médio, impulsividade: médio, agressividade: baixo, coragem: alto, curiosidade: baixo, sociabilidade: alto, empatia: alto, reflexao: baixo, persistencia: baixo }
+    personalidade:
+      { confianca_nos_outros: médio, seguranca_de_si: baixo, otimismo: médio, honestidade: baixo, generosidade: alto, responsabilidade: baixo, autocontrole: médio, flexibilidade: médio, independencia: médio }
+    emocoes_iniciais: { culpa: alta, medo: baixa, ternura: baixa, saudade: média }
+    crencas:
+      - { id: era_eu_na_agua, texto: Era eu que tinha que ter ficado naquela água., peso: alto }
+      - { id: luz_segura_anselmo, texto: "Enquanto a luz acender toda noite, Anselmo não morreu de todo.", peso: alto }
+      - { id: perco_as_meninas, texto: "Se as meninas souberem, perco as duas.", peso: alto }
+      - { id: piada_salva, texto: Piada boa segura qualquer conversa em pé., peso: baixo }
+    memorias:
+      - id: a_corda_no_peito
+        texto: Anselmo passou a corda em volta do meu peito, deu o nó de arrais e disse que voltava pelo mesmo caminho. A corda esticou, e do outro lado não tinha mais peso.
+        importancia: alto
+        trauma: { gatilhos: ["som:corda_esticando", "marcador:tocou_na_corda"], instinto: fugir }
+      - { id: a_mentira, texto: Disse para a vila que dormi a noite toda. Iara olhou para as minhas botas e não falou nada., importancia: alto }
+      - { id: os_degraus, texto: "Subo os 112 degraus toda noite às oito e acendo a grande. Hoje ela acendeu antes de eu subir.", importancia: alto }
+      - { id: carta_so_aqui, texto: "Anselmo riscou na minha carta: só aqui, entre a Pedra da Moça e a boia.", importancia: médio }
+      - { id: divida, texto: Eu devia três meses do motor da Boa Hora. Saí por causa disso., importancia: alto }
+    sabe: [sinal_de_volta, passagem_segura, no_de_arrais, querosene_novo]
+    objetivos:
+      - { texto: fazer Helena rir antes que ela pergunte daquela noite, quando: { cena: homem_do_cais } }
+      - { texto: avisar da ressaca e não ficar sozinho com as duas por muito tempo, quando: { cena: tres_silencios } }
+      - { texto: "salvar a Boa Hora, ou acabar a noite que começou há um ano", quando: { todas: [{ cena: ressaca }, { nao: { marcador: tome_vivo } }] } }
+      - { texto: encarar as duas à luz do dia, quando: { cena: amanhecer } }
+    segredos:
+      - id: acende_o_farol
+        tipo: segredo
+        texto: Sou eu que acendo o farol toda noite. Mas hoje eu ainda nem tinha subido.
+        disposicao:
+          se_acolhido: { confianca: { de: tome, em: helena, minimo: baixa } }
+          sim: { qualquer: [{ confianca: { de: tome, em: helena, minimo: média } }, { marcador: viu_o_bone }] }
+        vazamentos: ["sou eu que acendo", "eu acendo o farol", "eu que acendo", "nem tinha subido"]
+        efeitos: [{ ensinar: querosene_novo }, { marcar: tome_admitiu_a_luz }]
+      - id: o_relato
+        tipo: segredo
+        texto: Naquela noite eu estava no mar. Anselmo foi me buscar, amarrou em mim a única corda, e a onda levou ele.
+        disposicao:
+          se_acolhido:
+            qualquer:
+              - { confianca: { de: tome, em: helena, minimo: alta } }
+              - { todas: [{ cena: tres_silencios }, { confianca: { de: tome, em: helena, minimo: média } }] }
+              - { marcador: tocou_na_corda }
+          sim: { qualquer: [{ peca_revelada: pagina }, { cena: ressaca }] }
+        vazamentos: ["foi me buscar", "amarrou em mim", "eu estava no mar", "eu tava no mar", "eu saí naquela noite"]
+        efeitos: [{ revelar_peca: relato }, { marcar: tome_confessou }, { fato_marcante: Tomé conta que Anselmo saiu de bote para buscá-lo e deu a ele a única corda. }]
+      - id: o_no
+        tipo: ensinamento
+        texto: O nó de arrais não corre nem aperta. Volta por baixo, morde a corda e só depois fecha.
+        disposicao:
+          se_acolhido: { confianca: { de: tome, em: helena, minimo: baixa } }
+          sim: { qualquer: [{ marcador: segurou_a_rede }, { confianca: { de: tome, em: helena, minimo: média } }] }
+        vazamentos: ["volta por baixo", "morde a corda"]
+        efeitos: [{ ensinar: no_de_arrais }]
+      - id: a_passagem
+        tipo: ensinamento
+        texto: "Com mar grosso só se entra entre a Pedra da Moça e a boia. O resto é pedra."
+        disposicao:
+          se_acolhido: { confianca: { de: tome, em: helena, minimo: baixa } }
+          sim: { confianca: { de: tome, em: helena, minimo: média } }
+        vazamentos: ["entre a Pedra da Moça e a boia"]
+        efeitos: [{ ensinar: passagem_segura }]
+    confianca: { helena: baixa, iara: alta }
+    rotina:
+      - { a_partir_de: "17:40", lugar: galpao, ponto: rede, fazendo: remenda uma rede e canta, animacao: remendar_rede }
+      - { a_partir_de: "20:50", lugar: pier, ponto: meio, fazendo: dobra as amarras da Boa Hora, animacao: dar_no }
+      - { a_partir_de: "21:30", lugar: cozinha, ponto: lado_da_mesa, fazendo: segura o boné com as duas mãos, animacao: parado }
+    inicio: { lugar: galpao, ponto: rede }
+    modelo: personagens/tome
+    voz_sintetica: { genero: masculina, preferidas: [Antonio], ritmo: 0.95 }
+
+  - id: anselmo
+    nome: Anselmo
+    papel: ausente
+    idade: 68
+    aparencia: o faroleiro, pai de Helena e Iara, desaparecido há um ano
+    ficha: Existe na letra do diário, na voz da mensagem e nos objetos. O corpo nunca foi encontrado.
+    voz: Homem de poucas palavras que resolveu usar todas de uma vez. Carinho dito como instrução.
+    falas_de_exemplo: ["A luz eu deixo acesa."]
+    modelo: null
+    voz_sintetica: { genero: masculina, preferidas: [Antonio], ritmo: 0.8, filtro: telefone }
+
+# ============================================================================ o que se aprende
+conhecimentos:
+  - id: sinal_de_volta
+    texto: Três clarões curtos e um longo querem dizer "estou voltando".
+    onde_se_aprende: [diário do farol, riscos na sala da lanterna]
+    libera: [dar_o_sinal]
+  - id: giro_da_lente
+    texto: A lente do farol emperra com a maresia e só gira empurrada no sentido do mar.
+    onde_se_aprende: [Iara, observação da lente, insistência na ressaca]
+    libera: [girar_no_sentido_do_mar]
+  - id: passagem_segura
+    texto: Com mar grosso, a passagem segura é entre a Pedra da Moça e a boia.
+    onde_se_aprende: [carta náutica do galpão, Tomé]
+    libera: [ditar_a_passagem, iluminar_a_passagem]
+  - id: no_de_arrais
+    texto: "O nó de arrais não corre nem aperta: volta por baixo, morde a corda e só depois fecha."
+    onde_se_aprende: [Tomé, lembrança de infância]
+    libera: [amarrar_com_no_de_arrais]
+    por_reflexao:
+      quando:
+        qualquer:
+          - { presente: helena, lugar: galpao }
+          - { presente: helena, lugar: pier }
+          - { objeto: corda_de_anselmo, estado: com_helena }
+          - { objeto: cordas_do_pier, estado: com_helena }
+      lembranca: "As mãos do pai em volta das minhas, no píer: a corda volta por baixo, morde a si mesma e só depois fecha. Esse não corre."
+  - id: querosene_novo
+    texto: O querosene do farol é deste ano. Alguém sobe para acender a luz.
+    onde_se_aprende: [latas na base do farol, nota fiscal no galpão, Tomé]
+  - id: pagina_faltando
+    texto: Falta a última página do diário do farol, e o rasgo é recente.
+    onde_se_aprende: [exame do diário, forro da lata de biscoitos, Iara]
+
+pecas:
+  - { id: pagina, nome: A página, dono: iara, texto: "A última página do diário: Tomé estava no mar, o pai acendeu a luz à mão, ligou para Helena às 22h41, ela não atendeu, e ele saiu no bote com a única corda." }
+  - { id: relato, nome: O relato, dono: tome, texto: "Tomé saiu com o mar proibido. Anselmo foi buscá-lo, amarrou nele a única corda, e a onda virou o bote." }
+  - { id: mensagem, nome: A mensagem, dono: helena, texto: "O pai não ligou pedindo socorro. Ligou para contar que acendeu a luz e para dizer que cabia a Helena voltar quando quisesse." }
+
+apoios:
+  - { id: farol_aceso, nome: farol aceso }
+  - { id: sinal_certo, nome: sinal certo }
+  - { id: no_certo, nome: nó certo }
+  - { id: passagem_conhecida, nome: passagem conhecida }
+  - { id: confianca_de_tome, nome: confiança de Tomé }
+  - { id: ajuda_de_iara, nome: ajuda de Iara }
+
+marcadores:
+  - { id: visitou_quarto, descricao: a cena do quarto já aconteceu }
+  - { id: visitou_cais, descricao: a cena do cais já aconteceu }
+  - { id: visitou_farol, descricao: a cena do farol já aconteceu }
+  - { id: duas_visitas, descricao: ao menos duas cenas do meio aconteceram }
+  - { id: escolheu_o_quarto, descricao: Helena foi até a porta do pai }
+  - { id: bebeu_o_cafe, descricao: Helena aceitou a segunda xícara, decisivo: Sentou e bebeu o café da xícara que esperava alguém. }
+  - { id: enxugou_a_louca, descricao: Helena ajudou Iara na pia, decisivo: Pegou o pano e enxugou a louça ao lado de Iara. }
+  - { id: leu_o_contrato, descricao: Helena leu o contrato }
+  - { id: abriu_com_a_chave, descricao: Helena abriu a porta com a chave, decisivo: Achou a chave e abriu o quarto do pai sem quebrar nada. }
+  - { id: arrombou_a_porta, descricao: Helena arrombou a porta, decisivo: "Arrombou o quarto do pai, e o lampião se quebrou." }
+  - { id: levou_o_lampiao, descricao: Helena pegou o lampião, decisivo: Levou o lampião do pai. }
+  - { id: sentou_na_cama, descricao: Helena sentou na cama do pai }
+  - { id: segurou_a_rede, descricao: Helena segurou a rede para Tomé, decisivo: Segurou a rede para Tomé em vez de interrogá-lo. }
+  - { id: tocou_na_corda, descricao: Helena tocou na corda que ninguém toca, decisivo: Tocou na corda que ninguém podia tocar. }
+  - { id: viu_o_bone, descricao: Helena reconheceu o boné de Tomé no farol }
+  - { id: viu_as_alturas, descricao: Helena leu as alturas na parede }
+  - { id: tocou_a_lente, descricao: Helena sentiu a lente quente }
+  - { id: encarou_o_celular, descricao: Helena olhou a mensagem não ouvida }
+  - { id: ouviu_a_mensagem, descricao: Helena ouviu a mensagem do pai, decisivo: "Ouviu, um ano depois, a mensagem do pai." }
+  - { id: achou_a_pagina, descricao: Helena achou a página na lata, decisivo: Encontrou sozinha a página escondida na lata de biscoitos. }
+  - { id: leu_a_pagina, descricao: Helena leu a página }
+  - { id: iara_entregou_a_pagina, descricao: Iara mostrou a página, decisivo: "Fez Iara mostrar a página que tinha arrancado." }
+  - { id: tome_admitiu_a_luz, descricao: Tomé admitiu que acende o farol }
+  - { id: tome_confessou, descricao: Tomé contou o que aconteceu, decisivo: Ouviu de Tomé o que aconteceu naquela noite. }
+  - { id: saiu_batendo_a_porta, descricao: Helena saiu da mesa batendo a porta, decisivo: Saiu da mesa batendo a porta. }
+  - { id: reacendeu_o_farol, descricao: Helena reacendeu o farol, decisivo: Reacendeu o farol no meio da ressaca. }
+  - { id: deu_o_sinal, descricao: Helena deu o sinal de volta, decisivo: Deu com a luz o sinal de quem está voltando. }
+  - { id: iara_ajudou_na_ressaca, descricao: Iara assumiu um segundo caminho na ressaca, decisivo: Teve Iara do seu lado na ressaca. }
+  - { id: tome_vivo, descricao: Tomé voltou do mar }
+  - { id: tome_perdido, descricao: o mar levou Tomé }
+  - { id: tres_pecas, descricao: Helena começou o amanhecer conhecendo as três peças }
+  - { id: vendeu_a_casa, descricao: Helena assinou a venda, decisivo: Assinou a venda da casa. }
+  - { id: ficou_com_a_casa, descricao: Helena não vendeu a casa, decisivo: Não vendeu a casa. }
+
+# ============================================================================ cenas
+cenas:
+  - id: inventario
+    titulo: Inventário
+    ato: 1
+    lugares: [cozinha, varanda]
+    hora: "17:40"
+    minutos_por_tick: 4
+    minimo: 8
+    maximo: 10
+    tensao: 1
+    em_jogo: "Doze anos sem uma visita. As duas falam da casa para não falar uma da outra."
+    entrada:
+      - efeitos:
+          - { mover: helena, para: cozinha, ponto: porta_da_rua }
+          - { mover: iara, para: cozinha, ponto: pia }
+    abertura:
+      - partes:
+          - { tipo: acao, personagem: helena, texto: Helena para na entrada e larga no chão uma mala pequena demais., animacao: parado }
+          - { tipo: fala, personagem: iara, texto: Veio assinar ou veio visitar?, animacao: lavar_louca }
+    avancos:
+      - quando: { qualquer: [{ marcador: enxugou_a_louca }, { marcador: bebeu_o_cafe }, { objeto: xicaras, estado: quebrada }, { confianca: { de: iara, em: helena, minimo: média } }, { confianca: { de: iara, em: helena, maximo: muito baixa } }] }
+        fato: "A janela da cozinha se ilumina e apaga. No fim da crista, o farol desativado acendeu."
+        efeitos: [{ mudar_objeto: luz_do_farol, para: acesa }, { tocar_som: motor_da_lente }]
+        para: luz_que_nao_devia
+    garantido:
+      - fato: "A janela da cozinha se ilumina e apaga. No fim da crista, o farol desativado acendeu."
+        efeitos: [{ mudar_objeto: luz_do_farol, para: acesa }, { tocar_som: motor_da_lente }]
+        para: luz_que_nao_devia
+
+  - id: luz_que_nao_devia
+    titulo: A luz que não devia
+    ato: 1
+    lugares: [varanda, cozinha]
+    hora: "18:20"
+    minutos_por_tick: 5
+    minimo: 4
+    maximo: 6
+    tensao: 2
+    em_jogo: "Iara vive com essa luz há onze meses e aprendeu a fechar a cortina. Helena não aceita coisa sem causa."
+    entrada:
+      - efeitos:
+          - { mudar_clima: { luz: crepusculo, vento: 2 } }
+          - { mover: helena, para: varanda, ponto: grade }
+          - { mover: iara, para: varanda, ponto: porta }
+          - { tocar_som: canto_do_cais }
+    abertura:
+      - partes:
+          - { tipo: acao, personagem: iara, texto: "Iara puxa a cortina da cozinha e vem até a porta da varanda, secando as mãos.", animacao: puxar_cortina, mudar_objeto: { id: cortina, para: fechada } }
+          - { tipo: fala, personagem: iara, texto: Deixa. Todo dia é isso. }
+          - { tipo: evento, texto: "Do cais sobe uma voz de homem, cantando.", som: canto_do_cais }
+    avancos:
+      - quando: { marcador: escolheu_o_quarto }
+        para: quarto_trancado
+      - quando: { presente: helena, lugar: galpao }
+        para: homem_do_cais
+      - quando: { presente: helena, lugar: farol_base }
+        para: cento_e_doze_degraus
+    garantido:
+      - quando: { temperamento: { atributo: sociabilidade, minimo: alto } }
+        fato: "O canto do cais para no meio de um verso, e alguém lá embaixo grita: é a menina do Anselmo?"
+        efeitos: [{ mover: helena, para: galpao, ponto: porta }]
+        para: homem_do_cais
+      - quando: { temperamento: { atributo: curiosidade, minimo: alto } }
+        fato: "O clarão passa outra vez. Doze segundos. Helena já está na trilha da crista."
+        efeitos: [{ mover: helena, para: farol_base, ponto: porta }]
+        para: cento_e_doze_degraus
+      - fato: "O vento bate uma porta dentro da casa. Vem do corredor, do lado do quarto trancado."
+        efeitos: [{ mover: helena, para: cozinha, ponto: corredor }, { tocar_som: porta_batendo }]
+        para: quarto_trancado
+
+  - id: quarto_trancado
+    titulo: O quarto trancado
+    ato: 2
+    lugares: [cozinha, quarto_anselmo]
+    minutos_por_tick: 3
+    minimo: 8
+    maximo: 12
+    tensao: 2
+    em_jogo: "Iara mantém o quarto como estava e sabe o que falta no diário. Se Helena procurar direito, acha."
+    entrada:
+      - efeitos:
+          - { marcar: visitou_quarto }
+          - { mudar_clima: { luz: noite, chuva: 1, vento: 3 } }
+          - { mover: helena, para: cozinha, ponto: corredor }
+          - { mover: iara, para: cozinha, ponto: mesa }
+    abertura:
+      - quando: { objeto: porta_quarto, estado: trancada }
+        partes:
+          - { tipo: evento, texto: "No fim do corredor, a porta do pai continua trancada. Iara corrige cadernos na mesa e não levanta os olhos." }
+    avancos:
+      - quando: { todas: [{ presente: helena, lugar: varanda }, { marcador: duas_visitas }] }
+        fato: "As luzes da vila piscam e se apagam todas de uma vez."
+        para: tres_silencios
+      - quando: { todas: [{ presente: helena, lugar: galpao }, { nao: { marcador: visitou_cais } }] }
+        para: homem_do_cais
+      - quando: { todas: [{ presente: helena, lugar: farol_base }, { nao: { marcador: visitou_farol } }] }
+        para: cento_e_doze_degraus
+    garantido:
+      - quando: { marcador: duas_visitas }
+        fato: "As luzes da casa piscam e se apagam. A vila inteira some da janela."
+        para: tres_silencios
+      - quando: { nao: { marcador: visitou_cais } }
+        fato: "Do cais vem o barulho de uma lata rolando e alguém que ri sozinho. Iara diz que Tomé esqueceu o jantar dele em cima do fogão."
+        efeitos: [{ mover: helena, para: galpao, ponto: porta }]
+        para: homem_do_cais
+      - fato: "O clarão do farol passa na parede do corredor, mais lento que antes."
+        efeitos: [{ mover: helena, para: farol_base, ponto: porta }]
+        para: cento_e_doze_degraus
+
+  - id: homem_do_cais
+    titulo: O homem do cais
+    ato: 2
+    lugares: [galpao, pier]
+    minutos_por_tick: 3
+    minimo: 10
+    maximo: 12
+    tensao: 2
+    em_jogo: "Tomé fala de tudo, menos daquela noite. Quer que Helena descubra sem que ele precise contar."
+    entrada:
+      - efeitos:
+          - { marcar: visitou_cais }
+          - { mudar_clima: { luz: noite, chuva: 1, vento: 3, mar: 3 } }
+          - { mover: helena, para: galpao, ponto: porta }
+          - { mover: tome, para: galpao, ponto: rede }
+    abertura:
+      - partes:
+          - { tipo: evento, texto: "No galpão, sob uma lâmpada nua, Tomé remenda uma rede e canta baixo. Na parede, uma corda sozinha em um prego.", som: canto_do_cais }
+          - { tipo: fala, personagem: tome, texto: "Olha a menina do Anselmo. Sapato de cidade em pedra de cais, isso dá história.", animacao: remendar_rede }
+    avancos:
+      - quando: { todas: [{ marcador: duas_visitas }, { qualquer: [{ presente: helena, lugar: varanda }, { presente: helena, lugar: cozinha }] }] }
+        fato: "No alto do barranco, as janelas da vila se apagam todas de uma vez."
+        para: tres_silencios
+      - quando: { todas: [{ nao: { marcador: visitou_quarto } }, { presente: helena, lugar: varanda }] }
+        para: quarto_trancado
+      - quando: { todas: [{ nao: { marcador: visitou_farol } }, { presente: helena, lugar: farol_base }] }
+        para: cento_e_doze_degraus
+    garantido:
+      - quando: { marcador: duas_visitas }
+        fato: "A lâmpada do galpão estala e apaga. No barranco, a vila inteira fica escura."
+        para: tres_silencios
+      - quando: { nao: { marcador: visitou_farol } }
+        fato: "Tomé olha a luz girando lá em cima, larga a agulha e some pela porta dos fundos, dizendo que vai ver as amarras."
+        efeitos: [{ mover: helena, para: farol_base, ponto: porta }]
+        para: cento_e_doze_degraus
+      - fato: "A chuva aperta. Tomé manda Helena subir antes que a trilha vire lama."
+        efeitos: [{ mover: helena, para: cozinha, ponto: corredor }]
+        para: quarto_trancado
+
+  - id: cento_e_doze_degraus
+    titulo: Cento e doze degraus
+    ato: 2
+    lugares: [farol_base, farol_escada, sala_lanterna, varandim]
+    minutos_por_tick: 3
+    minimo: 8
+    maximo: 10
+    tensao: 3
+    em_jogo: "O farol guarda as pistas de quem o acende e a altura das duas irmãs."
+    entrada:
+      - efeitos:
+          - { marcar: visitou_farol }
+          - { mudar_clima: { luz: noite, chuva: 1, vento: 4, mar: 3 } }
+          - { mover: helena, para: farol_base, ponto: porta }
+    abertura:
+      - partes:
+          - { tipo: evento, texto: "A porta do farol está encostada. Lá em cima o motor da lente ronca, para, e a luz continua.", som: motor_da_lente }
+    avancos:
+      - quando: { todas: [{ marcador: duas_visitas }, { qualquer: [{ presente: helena, lugar: varanda }, { presente: helena, lugar: cozinha }] }] }
+        fato: "Na descida, as janelas da vila se apagam todas de uma vez."
+        para: tres_silencios
+      - quando: { todas: [{ nao: { marcador: visitou_cais } }, { presente: helena, lugar: galpao }] }
+        para: homem_do_cais
+      - quando: { todas: [{ nao: { marcador: visitou_quarto } }, { presente: helena, lugar: varanda }] }
+        para: quarto_trancado
+    garantido:
+      - quando: { marcador: duas_visitas }
+        fato: "Do alto dá para ver a vila se apagar, rua por rua, até a casa."
+        para: tres_silencios
+      - quando: { nao: { marcador: visitou_cais } }
+        fato: "Uma voz de homem canta no cais, bem embaixo. É a mesma música do boné, ou parece."
+        efeitos: [{ mover: helena, para: galpao, ponto: porta }]
+        para: homem_do_cais
+      - fato: "Na janela da casa, a silhueta de Iara fecha a cortina e o corredor fica aceso."
+        efeitos: [{ mover: helena, para: cozinha, ponto: corredor }]
+        para: quarto_trancado
+
+  - id: tres_silencios
+    titulo: Três silêncios
+    ato: 3
+    lugares: [cozinha, quarto_anselmo, varanda]
+    hora: "21:30"
+    minutos_por_tick: 6
+    minimo: 10
+    maximo: 14
+    tensao: 3
+    em_jogo: "Três pessoas, três peças da mesma noite. Quem falar primeiro perde alguém."
+    entrada:
+      - efeitos:
+          - { mudar_clima: { luz: vela, chuva: 3, vento: 4, mar: 4, trovoada: true } }
+          - { mudar_objeto: vela, para: acesa }
+          - { mover: helena, para: cozinha, ponto: mesa }
+          - { mover: iara, para: cozinha, ponto: cabeceira }
+          - { mover: tome, para: cozinha, ponto: lado_da_mesa }
+    abertura:
+      - partes:
+          - { tipo: evento, texto: "A vila está sem luz. Uma vela no meio da mesa. Três batidas na porta, e Tomé entra pingando.", som: batidas_na_porta }
+          - { tipo: fala, personagem: tome, texto: "Vem ressaca da grossa. Vim avisar, que telefone aqui já virou peso de papel." }
+    avancos:
+      - quando: { marcador: saiu_batendo_a_porta }
+        fato: "Do cais vem um estalo de madeira, depois outro. As amarras da Boa Hora estão arrebentando."
+        para: ressaca
+      - quando: { qualquer: [{ peca_revelada: pagina }, { peca_revelada: relato }, { peca_revelada: mensagem }] }
+        fato: "Do cais vem um estalo de madeira, depois outro. As amarras da Boa Hora estão arrebentando."
+        para: ressaca
+    garantido:
+      - fato: "Do cais vem um estalo de madeira, depois outro. As amarras da Boa Hora estão arrebentando."
+        para: ressaca
+
+  - id: ressaca
+    titulo: Ressaca
+    ato: 3
+    lugares: [pier, galpao, farol_base, farol_escada, sala_lanterna, varandim]
+    hora: "22:41"
+    minutos_por_tick: 4
+    minimo: 12
+    maximo: 16
+    tensao: 5
+    em_jogo: "É a mesma noite, um ano depois. Tomé está na água e desta vez Helena está ali."
+    entrada:
+      - efeitos:
+          - { mudar_clima: { luz: tempestade, chuva: 5, vento: 5, mar: 5, trovoada: true, temperatura: fria } }
+          - { mudar_objeto: boa_hora, para: a_deriva }
+          - { mudar_objeto: luz_do_farol, para: apagada }
+          - { mudar_objeto: lente, para: emperrada }
+          - { mover: helena, para: pier, ponto: comeco }
+          - { mover: iara, para: pier, ponto: meio }
+          - { mover: tome, para: mar_aberto, ponto: barco }
+    abertura:
+      - partes:
+          - { tipo: evento, texto: "A Boa Hora arrebenta as amarras. Tomé corre pelo píer e pula atrás dela antes que alguém o segure.", som: madeira_quebrando }
+          - { tipo: evento, texto: "No alto da crista, o farol se apaga." }
+          - { tipo: fala, personagem: iara, texto: "Não. De novo não." }
+    avancos:
+      - quando: { marcador: tome_vivo }
+        para: amanhecer
+    garantido:
+      - quando: { apoios: { minimo: 3 } }
+        fato: "A proa da Boa Hora entra entre a pedra e a boia e bate no píer. Tomé está de joelhos no convés, vivo."
+        efeitos: [{ mudar_objeto: boa_hora, para: de_volta }, { mover: tome, para: pier, ponto: ponta }, { marcar: tome_vivo }]
+        para: amanhecer
+      - quando: { todas: [{ apoios: { minimo: 2 } }, { presente: helena, lugar: pier }] }
+        fato: "Tomé chega à ponta do píer agarrado a uma tábua. Helena o puxa, e a estaca prende a mão dela contra o casco."
+        efeitos: [{ mudar_objeto: boa_hora, para: de_volta }, { mover: tome, para: pier, ponto: ponta }, { ferir: helena, nivel: média }, { marcar: tome_vivo }]
+        para: amanhecer
+      - quando: { apoios: { minimo: 2 } }
+        fato: "Tomé chega à praia a nado. A Boa Hora vira de lado na arrebentação e não aparece mais."
+        efeitos: [{ mudar_objeto: boa_hora, para: perdida }, { mover: tome, para: pier, ponto: comeco }, { marcar: tome_vivo }]
+        para: amanhecer
+      - fato: "A luz de bordo da Boa Hora some atrás de uma onda. Quando a onda passa, só há água."
+        efeitos: [{ mudar_objeto: boa_hora, para: perdida }, { marcar: tome_perdido }]
+        para: amanhecer
+
+  - id: amanhecer
+    titulo: Amanhecer
+    ato: 3
+    lugares: [varandim, varanda]
+    hora: "05:40"
+    minutos_por_tick: 1
+    minimo: 6
+    maximo: 8
+    tensao: 2
+    em_jogo: "O comprador já está na estrada. O que cada um sabe agora não dá para devolver."
+    entrada:
+      - quando: { todas: [{ peca_revelada: pagina }, { peca_revelada: relato }, { peca_revelada: mensagem }] }
+        efeitos: [{ marcar: tres_pecas }]
+      - efeitos: [{ mudar_clima: { luz: amanhecer, chuva: 0, vento: 2, mar: 3, trovoada: false, temperatura: amena } }]
+      - quando: { marcador: tome_vivo }
+        efeitos:
+          - { mover: helena, para: varandim, ponto: mar }
+          - { mover: iara, para: varandim, ponto: vila }
+          - { mover: tome, para: varandim, ponto: porta }
+          - { mudar_objeto: contrato, para: no_varandim }
+      - quando: { marcador: tome_perdido }
+        efeitos:
+          - { mover: helena, para: varanda, ponto: grade }
+          - { mover: iara, para: varanda, ponto: banco }
+          - { mudar_objeto: contrato, para: na_varanda }
+    abertura:
+      - quando: { marcador: tome_vivo }
+        partes:
+          - { tipo: evento, texto: "O dia clareia sobre um mar cor de chumbo. Na estrada, o carro do comprador buzina duas vezes.", som: buzina }
+      - quando: { marcador: tome_perdido }
+        partes:
+          - { tipo: evento, texto: "O dia clareia. O píer perdeu metade das tábuas. Na estrada, o carro do comprador buzina duas vezes.", som: buzina }
+    avancos:
+      - quando: { qualquer: [{ marcador: vendeu_a_casa }, { marcador: ficou_com_a_casa }] }
+        efeitos: [{ encerrar: true }]
+    garantido:
+      - quando: { qualquer: [{ marcador: vendeu_a_casa }, { marcador: ficou_com_a_casa }] }
+        efeitos: [{ encerrar: true }]
+      - quando: { todas: [{ cre: quem_fica_afunda }, { confianca: { de: iara, em: helena, maximo: baixa } }] }
+        fato: "A buzina toca de novo. Helena pega a caneta e assina as duas vias sem ler."
+        efeitos: [{ mudar_objeto: contrato, para: assinado }, { marcar: vendeu_a_casa }, { encerrar: true }]
+      - fato: "A buzina toca de novo. Ninguém se levanta. Depois de um tempo, o carro dá a volta e vai embora."
+        efeitos: [{ mudar_objeto: contrato, para: recusado }, { marcar: ficou_com_a_casa }, { encerrar: true }]
+
+# ============================================================================ gatilhos
+gatilhos:
+  - id: segunda_visita
+    prioridade: 10
+    quando:
+      qualquer:
+        - { todas: [{ marcador: visitou_quarto }, { marcador: visitou_cais }] }
+        - { todas: [{ marcador: visitou_quarto }, { marcador: visitou_farol }] }
+        - { todas: [{ marcador: visitou_cais }, { marcador: visitou_farol }] }
+    efeitos: [{ marcar: duas_visitas }]
+  - id: iara_ouve_o_estrondo
+    quando: { todas: [{ cena: quarto_trancado }, { marcador: arrombou_a_porta }] }
+    efeitos:
+      - { mover: iara, para: quarto_anselmo, ponto: porta }
+      - { fato_marcante: Iara aparece no vão da porta arrombada e olha para os cacos do lampião. }
+  - id: iara_vem_ao_quarto
+    quando: { todas: [{ cena: quarto_trancado }, { presente: helena, lugar: quarto_anselmo }, { objeto: diario, estado: [lido, examinado] }, { nao: { presente: iara, lugar: quarto_anselmo } }] }
+    efeitos: [{ mover: iara, para: quarto_anselmo, ponto: porta }]
+  - id: tome_para_de_cantar
+    quando: { todas: [{ cena: homem_do_cais }, { marcador: tocou_na_corda }] }
+    efeitos: [{ mover: tome, para: galpao, ponto: parede_da_corda }]
+  - id: celular_acende
+    prioridade: 5
+    quando:
+      todas:
+        - { cena: tres_silencios }
+        - { relogio_a_partir_de: "22:41" }
+        - { nao: { peca_revelada: mensagem } }
+    efeitos:
+      - { mudar_objeto: celular, para: vibrando }
+      - { fato_marcante: "O celular vibra na mesa: uma mensagem não ouvida." }
+      - { tocar_som: celular_vibrando }
+      - { ir_para_cena: ressaca }
+  - id: iara_assume_o_farol
+    quando:
+      todas:
+        - { cena: ressaca }
+        - { ticks_na_cena: 4 }
+        - { confianca: { de: iara, em: helena, minimo: média } }
+        - { presente: helena, lugar: pier }
+    efeitos:
+      - { somar_apoio: ajuda_de_iara }
+      - { marcar: iara_ajudou_na_ressaca }
+      - { mover: iara, para: galpao, ponto: bancada }
+      - { fato_marcante: "Iara pega a lanterna do galpão e se pendura no rádio e na janela: ela fica com o que Helena não alcança." }
+  - id: iara_assume_o_pier
+    quando:
+      todas:
+        - { cena: ressaca }
+        - { ticks_na_cena: 4 }
+        - { confianca: { de: iara, em: helena, minimo: média } }
+        - { nao: { presente: helena, lugar: pier } }
+        - { nao: { apoios: { tem: ajuda_de_iara } } }
+    efeitos:
+      - { somar_apoio: ajuda_de_iara }
+      - { marcar: iara_ajudou_na_ressaca }
+      - { mover: iara, para: pier, ponto: ponta }
+      - { fato_marcante: "Na ponta do píer, uma lanterna balança: Iara ficou segurando o cais." }
+  - id: tome_chega
+    quando: { todas: [{ cena: ressaca }, { apoios: { minimo: 3 } }, { ticks_na_cena: 9 }, { nao: { marcador: tome_vivo } }] }
+    efeitos:
+      - { mudar_objeto: boa_hora, para: de_volta }
+      - { mover: tome, para: pier, ponto: ponta }
+      - { marcar: tome_vivo }
+      - { fato_marcante: "A Boa Hora entra entre a pedra e a boia e encosta no píer. Tomé desce de joelhos, encharcado, vivo." }
+
+# ============================================================================ finais
+finais:
+  - id: a_luz_inteira
+    titulo: A luz inteira
+    quando: { todas: [{ marcador: tome_vivo }, { marcador: tres_pecas }] }
+    imagem:
+      - partes:
+          - { tipo: acao, personagem: helena, texto: "Helena põe o celular no parapeito, entre os três, e toca a mensagem outra vez.", animacao: ouvir_celular }
+          - { tipo: evento, texto: "A voz do pai sai pequena, com vento atrás. Ninguém fala até o clique.", som: vento }
+      - quando: { marcador: ficou_com_a_casa }
+        partes: [{ tipo: evento, texto: "Na estrada, o carro do comprador dá a volta e vai embora." }]
+      - quando: { marcador: vendeu_a_casa }
+        partes: [{ tipo: evento, texto: "Iara entrega as chaves ao comprador e fica com o barbante azul." }]
+    gancho: &gancho
+      - partes:
+          - { tipo: evento, texto: "Dia claro. Estão todos do lado de fora, no caminho da casa.", camera: { lugar: farol_base, camera: fora } }
+          - { tipo: evento, texto: "A sala da lanterna está vazia.", camera: { lugar: sala_lanterna, camera: geral } }
+          - { tipo: evento, texto: "A luz acende. Três clarões curtos. Um longo.", som: motor_da_lente, mudar_objeto: { id: luz_do_farol, para: sinal }, camera: { lugar: farol_base, camera: fora } }
+  - id: meia_luz
+    titulo: Meia-luz
+    quando: { marcador: tome_vivo }
+    imagem:
+      - partes:
+          - { tipo: evento, texto: "Os três descem os 112 degraus em fila. Estão vivos e dividem o mesmo cobertor." }
+          - { tipo: evento, texto: "No último degrau, alguém começa uma frase e desvia o olhar." }
+      - quando: { marcador: vendeu_a_casa }
+        partes: [{ tipo: evento, texto: "O contrato vai no bolso de Helena, assinado, encostado no celular." }]
+      - quando: { marcador: ficou_com_a_casa }
+        partes: [{ tipo: evento, texto: "Na cozinha, Iara põe três xícaras na mesa e não explica." }]
+    gancho: *gancho
+  - id: mare_alta
+    titulo: Maré alta
+    quando: { marcador: tres_pecas }
+    imagem:
+      - partes:
+          - { tipo: acao, personagem: helena, texto: "Helena pendura o boné de Tomé no gancho e sobe os 112 degraus, contando.", animacao: subir_escada }
+          - { tipo: evento, texto: "Ela limpa o vidro com a manga, em círculos, e deixa os fósforos no pires para a noite." }
+      - quando: { marcador: vendeu_a_casa }
+        partes: [{ tipo: evento, texto: "A casa já não é delas. A chave do farol ninguém pediu." }]
+      - quando: { marcador: ficou_com_a_casa }
+        partes: [{ tipo: evento, texto: "Embaixo, Iara abre a cortina da cozinha e deixa aberta." }]
+    gancho: *gancho
+  - id: escuro
+    titulo: Escuro
+    imagem:
+      - quando: { marcador: vendeu_a_casa }
+        partes:
+          - { tipo: acao, personagem: helena, texto: "Helena põe a mala pequena no banco de trás e liga o carro sem olhar para a varanda.", animacao: andar }
+          - { tipo: evento, texto: "Na curva da estrada, um clarão atravessa o retrovisor.", camera: { lugar: estrada, camera: retrovisor }, mudar_objeto: { id: luz_do_farol, para: acesa } }
+      - quando: { marcador: ficou_com_a_casa }
+        partes:
+          - { tipo: acao, personagem: helena, texto: "Helena vai embora sem vender e sem explicar. A mala pequena bate no banco de trás.", animacao: andar }
+          - { tipo: evento, texto: "Na curva da estrada, um clarão atravessa o retrovisor.", camera: { lugar: estrada, camera: retrovisor }, mudar_objeto: { id: luz_do_farol, para: acesa } }
+    gancho: *gancho
+
+# ============================================================================ sons
+sons:
+  - { id: canto_do_cais, descricao: uma voz de homem cantando ao longe }
+  - { id: motor_da_lente, descricao: o ronco do motor da lente do farol }
+  - { id: porta_batendo, descricao: uma porta que bate com o vento }
+  - { id: porta_arrombada, descricao: madeira cedendo e vidro quebrando }
+  - { id: batidas_na_porta, descricao: três batidas na porta }
+  - { id: celular_vibrando, descricao: um celular vibrando sobre a madeira }
+  - { id: corda_esticando, descricao: uma corda molhada esticando até ranger }
+  - { id: madeira_quebrando, descricao: estacas e tábuas quebrando }
+  - { id: buzina, descricao: duas buzinas de carro na estrada }
+  - { id: vento, descricao: vento forte }
+  - id: mensagem_do_pai
+    descricao: a mensagem de voz do pai
+    fala:
+      personagem: anselmo
+      texto: >-
+        Helena, é o pai. Não precisa ligar de volta, não. É que eu acendi a luz grande hoje. O Tomé tá lá
+        fora, cabeça-dura. Dez anos que eu não acendia, você precisava ver. Lembrei de você pequena,
+        contando o tempo entre um clarão e outro. Você dizia que era o farol respirando. Eu vou lá buscar
+        ele e já volto. Se eu demorar, tua irmã vai ficar brava. Você acalma ela, que só você sabe. Ninguém
+        tem que ficar onde não cabe, viu? Isso eu nunca te falei direito. E cabe você voltar quando quiser.
+        A luz eu deixo acesa.
+
+interacoes_do_espectador: [inspiracao]
