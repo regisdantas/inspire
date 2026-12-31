@@ -1,0 +1,69 @@
+:root {
+  --noite: #0b161b;
+  --mar: #10212a;
+  --mar-claro: #17303b;
+  --linha: #24444f;
+  --espuma: #e6e1d2;
+  --nevoa: #9fb0ad;
+  --fundo-texto: #6d8486;
+  --latao: #d8a64a;
+  --latao-forte: #f1c46b;
+  --brasa: #d9553b;
+  --verde: #74b394;
+  --serifa: 'Alegreya', Georgia, serif;
+  --sem: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  --mono: 'Martian Mono Variable', ui-monospace, monospace;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: var(--linha) transparent;
+  scrollbar-width: thin;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--noite);
+  color: var(--espuma);
+  font: 500 15px/1.4 var(--sem);
+  font-variant-numeric: lining-nums;
+  word-spacing: 0.08em;
+  overflow: hidden;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+button {
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.42;
+}
+
+:focus-visible {
+  outline: 2px solid var(--latao-forte);
+  outline-offset: 2px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

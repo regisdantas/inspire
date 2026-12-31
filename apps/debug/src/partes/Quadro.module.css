@@ -1,0 +1,84 @@
+.quadro {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  min-height: 0;
+  height: 100%;
+  background: linear-gradient(180deg, rgb(23 48 59 / 72%), rgb(16 33 42 / 88%));
+  border: 1px solid var(--linha);
+  border-radius: 3px;
+}
+
+.topo {
+  display: flex;
+  align-items: baseline;
+  gap: 10px;
+  padding: 6px 12px 5px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.topo h2 {
+  margin: 0;
+  font: 700 15px/1.2 var(--serifa);
+  color: var(--latao);
+  white-space: nowrap;
+}
+
+.nota {
+  color: var(--nevoa);
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+}
+
+.acoes {
+  margin-left: auto;
+  display: flex;
+  gap: 6px;
+}
+
+.corpo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+}
+
+.prumo {
+  display: inline-flex;
+  gap: 2px;
+  vertical-align: middle;
+}
+
+.invertido {
+  flex-direction: row-reverse;
+}
+
+.prumo i {
+  width: 14px;
+  height: 9px;
+  border: 1px solid var(--linha);
+  background: transparent;
+  transition: background 0.3s;
+}
+
+.prumo .cheia {
+  background: var(--cor, var(--nevoa));
+  border-color: color-mix(in srgb, var(--cor, var(--nevoa)) 70%, white);
+}
+
+.prumo .extra {
+  border-color: var(--cor, var(--latao));
+  background: repeating-linear-gradient(
+    135deg,
+    var(--cor, var(--latao)) 0 2px,
+    transparent 2px 5px
+  );
+}
+
+.vazio {
+  margin: 10px 0;
+  color: var(--fundo-texto);
+  font: italic 400 15px/1.4 var(--serifa);
+}

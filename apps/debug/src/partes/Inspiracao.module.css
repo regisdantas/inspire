@@ -1,0 +1,92 @@
+.grade {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 5px;
+}
+
+.grade button {
+  position: relative;
+  text-align: left;
+  padding: 5px 6px 5px 14px;
+  white-space: nowrap;
+  background: linear-gradient(90deg, var(--cor) 0 6px, transparent 6px);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+}
+
+.grade button:hover {
+  border-color: var(--cor);
+}
+
+.grade .escolhida {
+  background: var(--cor);
+  color: #fff;
+  text-shadow: 0 1px 2px rgb(0 0 0 / 65%);
+  font-weight: 700;
+}
+
+.grade i {
+  position: absolute;
+  right: 8px;
+  top: 50%;
+  width: 8px;
+  height: 8px;
+  margin-top: -4px;
+  border-radius: 50%;
+  background: var(--latao-forte);
+}
+
+.envio {
+  display: flex;
+  gap: 12px;
+  margin-top: 12px;
+}
+
+.niveis {
+  display: flex;
+  align-items: flex-end;
+  gap: 3px;
+}
+
+.niveis button {
+  width: 20px;
+  padding: 0;
+  border: 1px solid var(--linha);
+  background: transparent;
+  border-radius: 1px;
+}
+
+.niveis button:nth-child(1) {
+  height: 12px;
+}
+.niveis button:nth-child(2) {
+  height: 17px;
+}
+.niveis button:nth-child(3) {
+  height: 22px;
+}
+.niveis button:nth-child(4) {
+  height: 27px;
+}
+.niveis button:nth-child(5) {
+  height: 32px;
+}
+
+.niveis .cheio {
+  background: var(--cor);
+}
+
+.enviar {
+  flex: 1;
+  border: 1px solid var(--latao);
+  background: transparent;
+  color: var(--latao-forte);
+  font-weight: 700;
+  border-radius: 2px;
+  font-variant-numeric: tabular-nums;
+}
+
+.enviar:hover:not(:disabled) {
+  background: var(--latao);
+  color: var(--noite);
+}

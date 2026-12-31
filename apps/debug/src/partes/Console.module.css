@@ -1,0 +1,155 @@
+.corpo {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.corpo [data-cat='historia'] {
+  --cat: #74b394;
+}
+.corpo [data-cat='percepcao'] {
+  --cat: #8fb7c4;
+}
+.corpo [data-cat='emocao'] {
+  --cat: #e08a6d;
+}
+.corpo [data-cat='sensacao'] {
+  --cat: #d9a08d;
+}
+.corpo [data-cat='pensamento'] {
+  --cat: #c9b8e0;
+}
+.corpo [data-cat='decisao'] {
+  --cat: #f1c46b;
+}
+.corpo [data-cat='acao'] {
+  --cat: #d8a64a;
+}
+.corpo [data-cat='fala'] {
+  --cat: #f4efe0;
+}
+.corpo [data-cat='memoria'] {
+  --cat: #a99bd0;
+}
+.corpo [data-cat='npc'] {
+  --cat: #9cc7a4;
+}
+.corpo [data-cat='gatilho'] {
+  --cat: #e3b98a;
+}
+.corpo [data-cat='direcao'] {
+  --cat: #7fa3c9;
+}
+.corpo [data-cat='inspiracao'] {
+  --cat: #f2a1b3;
+}
+.corpo [data-cat='ia'] {
+  --cat: #7d9295;
+}
+.corpo [data-cat='sistema'] {
+  --cat: #d9553b;
+}
+
+.filtros {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 4px;
+  padding: 6px 10px;
+  border-bottom: 1px solid var(--linha);
+}
+
+.filtros button {
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 1px 8px;
+  font-size: 13px;
+  color: var(--fundo-texto);
+}
+
+.filtros button[aria-pressed='true'] {
+  color: var(--cat);
+  border-color: color-mix(in srgb, var(--cat) 60%, transparent);
+}
+
+.filtros button:hover {
+  border-color: var(--cat);
+}
+
+.vazio {
+  padding: 0 12px;
+}
+
+.linhas {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  list-style: none;
+  margin: 0;
+  padding: 4px 0;
+}
+
+.linhas li {
+  content-visibility: auto;
+  contain-intrinsic-size: auto 24px;
+  border-left: 3px solid transparent;
+}
+
+.linhas .lendo {
+  background: rgb(216 166 74 / 12%);
+  border-left-color: var(--latao-forte);
+}
+
+.simples,
+.linhas summary {
+  display: grid;
+  grid-template-columns: 30px 86px 1fr;
+  gap: 8px;
+  padding: 2px 12px 2px 8px;
+  align-items: baseline;
+}
+
+.linhas summary {
+  cursor: pointer;
+  list-style: none;
+}
+
+.linhas summary .texto::after {
+  content: ' ver os pesos';
+  color: var(--latao);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+  font-size: 13px;
+}
+
+.linhas details[open] summary .texto::after {
+  content: ' fechar';
+}
+
+.tick {
+  font: 400 11px/1 var(--mono);
+  color: var(--fundo-texto);
+  text-align: right;
+}
+
+.cat {
+  color: var(--cat);
+  font-size: 13px;
+}
+
+.texto b {
+  color: var(--nevoa);
+  margin-right: 8px;
+}
+
+.linhas li[data-cat='pensamento'] .texto {
+  font: italic 400 16px/1.35 var(--serifa);
+}
+
+.seguir {
+  background: none;
+  border: 0;
+  color: var(--latao-forte);
+  padding: 0;
+}

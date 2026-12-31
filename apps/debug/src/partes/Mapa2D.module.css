@@ -1,0 +1,81 @@
+.corpo {
+  padding: 4px;
+  overflow: hidden;
+}
+
+.corpo svg {
+  width: 100%;
+  height: 100%;
+  font-family: var(--sem);
+  word-spacing: 0;
+}
+
+.lugar rect,
+.aqui rect {
+  fill: rgb(230 225 210 / 4%);
+  stroke: var(--linha);
+}
+
+.aqui rect {
+  fill: rgb(216 166 74 / 10%);
+  stroke: var(--latao);
+}
+
+.lugar text,
+.aqui text {
+  fill: var(--fundo-texto);
+}
+
+.aqui text {
+  fill: var(--latao);
+}
+
+.lugar circle,
+.aqui circle {
+  fill: var(--linha);
+}
+
+.objeto rect {
+  fill: var(--mar-claro);
+  stroke: var(--nevoa);
+}
+
+.objeto text,
+.aceso text {
+  fill: var(--nevoa);
+}
+
+.aceso rect {
+  fill: var(--latao-forte);
+  stroke: none;
+}
+
+.heroi circle,
+.heroi path {
+  fill: var(--latao-forte);
+}
+
+.npc circle,
+.npc path {
+  fill: var(--verde);
+}
+
+.heroi text,
+.npc text {
+  fill: var(--espuma);
+  font-weight: 700;
+  paint-order: stroke;
+  stroke: var(--noite);
+}
+
+.heroi,
+.npc {
+  transition: transform 0.6s;
+}
+
+.troca {
+  background: none;
+  border: 0;
+  color: var(--latao-forte);
+  padding: 0;
+}

@@ -1,0 +1,35 @@
+.aviso {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 8px 14px;
+  background: #4a1f18;
+  border-bottom: 1px solid var(--brasa);
+}
+
+.aviso p {
+  margin: 0;
+  flex: 1;
+  max-height: 5.6em;
+  overflow: auto;
+}
+
+.fim {
+  background: #1d3a34;
+  border-color: var(--verde);
+}
+
+.aviso button {
+  background: var(--espuma);
+  color: var(--noite);
+  border: 0;
+  border-radius: 2px;
+  padding: 5px 12px;
+  font-weight: 700;
+}
+
+.aviso .quieto {
+  background: transparent;
+  color: var(--espuma);
+  font-weight: 500;
+}

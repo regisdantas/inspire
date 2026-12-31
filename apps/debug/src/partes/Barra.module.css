@@ -1,0 +1,136 @@
+.barra {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 8px 14px;
+  border-bottom: 1px solid var(--linha);
+  background: rgb(11 22 27 / 70%);
+  flex-wrap: wrap;
+}
+
+.barra h1 {
+  margin: 0;
+  font: 700 22px/1 var(--serifa);
+  color: var(--espuma);
+}
+
+.barra h1 small {
+  font: italic 400 15px/1 var(--serifa);
+  color: var(--nevoa);
+}
+
+.barra button {
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 4px 12px;
+  transition:
+    border-color 0.15s,
+    background 0.15s;
+}
+
+.barra button:hover:not(:disabled) {
+  border-color: var(--latao);
+}
+
+.conducao {
+  display: flex;
+}
+
+.conducao button {
+  font-weight: 700;
+  padding: 6px 18px;
+  border-color: var(--latao);
+  color: var(--latao-forte);
+  border-radius: 0;
+  margin-left: -1px;
+}
+
+.conducao button:hover:not(:disabled) {
+  background: rgb(216 166 74 / 16%);
+}
+
+.conducao .ligado {
+  background: var(--latao);
+  color: var(--noite);
+  opacity: 1;
+}
+
+.campo {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--nevoa);
+}
+
+.campo input {
+  accent-color: var(--latao);
+}
+
+.campo output {
+  font: 500 12px/1 var(--mono);
+  color: var(--espuma);
+  width: 3.4em;
+}
+
+.direita {
+  margin-left: auto;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+}
+
+.sessao em {
+  color: var(--nevoa);
+}
+
+.gasto,
+.caro {
+  font: 500 12px/1 var(--mono);
+  color: var(--nevoa);
+}
+
+.caro {
+  color: var(--brasa);
+}
+
+.ia {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  min-width: 13em;
+}
+
+.ia::before {
+  content: '';
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: currentcolor;
+}
+
+.bem {
+  color: var(--verde);
+}
+
+.mal {
+  color: var(--brasa);
+}
+
+.ativo {
+  color: var(--latao-forte);
+}
+
+.ativo::before {
+  animation: farol 1.6s infinite;
+}
+
+@keyframes farol {
+  0%,
+  100% {
+    box-shadow: 0 0 0 0 rgb(241 196 107 / 80%);
+  }
+  50% {
+    box-shadow: 0 0 0 7px rgb(241 196 107 / 0%);
+  }
+}

@@ -1,0 +1,160 @@
+.tela {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  grid-template-columns: minmax(360px, 1fr) minmax(0, 1.4fr);
+  gap: 48px;
+  padding: 36px 48px;
+  overflow: auto;
+}
+
+.tela h2 {
+  margin: 0 0 14px;
+  font: 700 26px/1 var(--serifa);
+  color: var(--latao);
+}
+
+.versoes {
+  display: grid;
+  gap: 6px;
+}
+
+.versoes button {
+  text-align: left;
+  padding: 8px 14px;
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-left-width: 4px;
+  border-radius: 2px;
+}
+
+.versoes button:hover {
+  border-color: var(--latao);
+}
+
+.versoes button[aria-checked='true'] {
+  border-color: var(--latao);
+  background: rgb(216 166 74 / 10%);
+}
+
+.versoes strong {
+  display: block;
+  font-size: 17px;
+}
+
+.versoes span {
+  color: var(--nevoa);
+}
+
+.medidas {
+  list-style: none;
+  padding: 0;
+  margin: 16px 0;
+  columns: 2;
+  column-gap: 28px;
+}
+
+.medidas li {
+  display: flex;
+  justify-content: space-between;
+  padding: 3px 0;
+  border-bottom: 1px dotted var(--linha);
+  break-inside: avoid;
+}
+
+.medidas b {
+  font-weight: 500;
+  color: var(--nevoa);
+}
+
+.medidas b[data-peso='3'] {
+  color: var(--latao-forte);
+  font-weight: 700;
+}
+
+.medidas select {
+  background: var(--mar);
+  border: 1px solid var(--linha);
+}
+
+.criar {
+  width: 100%;
+  padding: 11px;
+  background: var(--latao);
+  color: var(--noite);
+  border: 0;
+  border-radius: 2px;
+  font-weight: 700;
+  font-size: 17px;
+}
+
+.criar:hover {
+  background: var(--latao-forte);
+}
+
+.lista form {
+  display: flex;
+  gap: 8px;
+  margin-bottom: 10px;
+}
+
+.lista input {
+  flex: 1;
+  background: var(--mar);
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 6px 10px;
+}
+
+.lista ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.lista li {
+  display: flex;
+  align-items: flex-start;
+  gap: 8px;
+  padding: 10px 0;
+  border-bottom: 1px solid var(--linha);
+}
+
+.lista li > div {
+  flex: 1;
+  min-width: 0;
+}
+
+.lista small,
+.lista code {
+  display: block;
+  color: var(--nevoa);
+}
+
+.lista code {
+  font: 400 11px/1.6 var(--mono);
+  color: var(--fundo-texto);
+}
+
+.lista button {
+  background: transparent;
+  border: 1px solid var(--linha);
+  border-radius: 2px;
+  padding: 4px 12px;
+}
+
+.lista button:hover:not(:disabled) {
+  border-color: var(--latao);
+}
+
+.lista li > div button {
+  margin: 6px 6px 0 0;
+  color: var(--latao-forte);
+}
+
+@media (width < 1000px) {
+  .tela {
+    grid-template-columns: 1fr;
+    padding: 24px;
+  }
+}

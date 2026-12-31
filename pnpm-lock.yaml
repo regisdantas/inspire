@@ -215,6 +215,15 @@ importers:
 
   apps/debug:
     dependencies:
+      '@fontsource-variable/martian-mono':
+        specifier: ^6.0.2
+        version: 6.0.2
+      '@fontsource/alegreya':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/alegreya-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@inspire/cliente':
         specifier: workspace:*
         version: link:../../pacotes/cliente
@@ -894,6 +903,15 @@ packages:
 
   '@fastify/websocket@11.3.8':
     resolution: {integrity: sha512-S4FhzLUOl0RNz0/sk93TP1DX4vhObG4y9nG3RzTH2O/iyrVhJm1uSxvYbpj8EGI1pCfFOz0BUOBR9I1aOwqy3g==}
+
+  '@fontsource-variable/martian-mono@6.0.2':
+    resolution: {integrity: sha512-ch5HpZ3BIAAxg6IOJYUD5di6KfloA15HppLGjx0HaQLbPZ8TF21yaIxvWXdwuRzhKA/s/XO2sTY4jdFRxDFPZQ==}
+
+  '@fontsource/alegreya-sans@6.0.1':
+    resolution: {integrity: sha512-6kjiTzMDz/L4an4IWoQFHiVgZlvfWCT9pAIK+u82nNy54SmISE61wT44D0LKGdJOw9OFpwO1gpI5u+Lpw2lylg==}
+
+  '@fontsource/alegreya@6.0.1':
+    resolution: {integrity: sha512-VJKJb6D4/w0E3B+3AUp1v6Zvb3/eNXjYjoehU+7F6NBoC4cJCOgCVxI6LU6uzu6mHk0UjhHjUq1BAY5IWrAoKg==}
 
   '@humanfs/core@0.19.2':
     resolution: {integrity: sha512-UhXNm+CFMWcbChXywFwkmhqjs3PRCmcSa/hfBgLIb7oQ5HNb1wS0icWsGtSAUNgefHeI+eBrA8I1fxmbHsGdvA==}
@@ -2610,6 +2628,12 @@ snapshots:
     transitivePeerDependencies:
       - bufferutil
       - utf-8-validate
+
+  '@fontsource-variable/martian-mono@6.0.2': {}
+
+  '@fontsource/alegreya-sans@6.0.1': {}
+
+  '@fontsource/alegreya@6.0.1': {}
 
   '@humanfs/core@0.19.2':
     dependencies:

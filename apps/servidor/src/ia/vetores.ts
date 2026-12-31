@@ -5,7 +5,7 @@ import type { ProvedorIA, Uso } from './provedor.ts';
 /** Vetores dos textos, pagando só pelos que ainda não existem. */
 export async function obterVetores(
   repositorio: Repositorio,
-  ia: ProvedorIA,
+  ia: Pick<ProvedorIA, 'embutir'>,
   modelo: string,
   textos: readonly string[],
 ): Promise<{ vetores: Map<string, number[]>; uso: Uso | null }> {

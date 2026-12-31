@@ -1,0 +1,27 @@
+.faixas {
+  flex: 1;
+  min-height: 0;
+  display: grid;
+  padding: 8px;
+}
+
+.divisa {
+  cursor: row-resize;
+  touch-action: none;
+  display: grid;
+  place-items: center;
+}
+
+.divisa::after {
+  content: '';
+  width: 56px;
+  height: 3px;
+  border-radius: 2px;
+  background: var(--linha);
+  transition: background 0.2s;
+}
+
+.divisa:hover::after,
+.divisa:focus-visible::after {
+  background: var(--latao);
+}

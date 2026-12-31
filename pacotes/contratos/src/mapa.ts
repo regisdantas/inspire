@@ -290,6 +290,7 @@ export const VozSintetica = z.strictObject({
   ritmo: z.number().min(0.5).max(1.5).default(1),
   filtro: z.enum(['nenhum', 'telefone']).default('nenhum'),
 });
+export type VozSintetica = z.infer<typeof VozSintetica>;
 
 export const PersonagemMapa = z.strictObject({
   id: Id,

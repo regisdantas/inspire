@@ -1,0 +1,153 @@
+.corpo {
+  display: flex;
+  flex-direction: column;
+  padding: 0;
+  overflow: hidden;
+}
+
+.abas {
+  display: flex;
+  flex-wrap: wrap;
+  border-bottom: 1px solid var(--linha);
+  padding: 0 6px;
+}
+
+.abas button {
+  background: none;
+  border: 0;
+  border-bottom: 2px solid transparent;
+  padding: 5px 8px 4px;
+  color: var(--nevoa);
+}
+
+.abas button:hover {
+  color: var(--espuma);
+}
+
+.abas button[aria-selected='true'] {
+  color: var(--latao-forte);
+  border-color: var(--latao);
+}
+
+.conteudo {
+  flex: 1;
+  min-height: 0;
+  overflow: auto;
+  padding: 8px 12px;
+}
+
+.medidas {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  columns: 210px;
+  column-gap: 28px;
+}
+
+.medidas li {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  padding: 2px 0;
+  break-inside: avoid;
+  border-bottom: 1px dotted var(--linha);
+}
+
+.medidas li::first-letter {
+  text-transform: uppercase;
+}
+
+.medidas b {
+  color: var(--nevoa);
+  font-weight: 500;
+  text-align: right;
+}
+
+.medidas b[data-peso='3'] {
+  color: var(--latao-forte);
+  font-weight: 700;
+}
+
+.medidas b[data-peso='1'] {
+  color: var(--fundo-texto);
+}
+
+.itens {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+}
+
+.itens li {
+  padding: 4px 0;
+  border-bottom: 1px dotted var(--linha);
+}
+
+.itens small {
+  display: block;
+  color: var(--fundo-texto);
+  font-size: 13px;
+}
+
+.npcs {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(230px, 1fr));
+  gap: 18px;
+}
+
+.npcs h3 {
+  margin: 0 0 4px;
+  font: 700 16px/1.2 var(--serifa);
+}
+
+.npcs h3 small {
+  font: 400 14px/1 var(--sem);
+  color: var(--nevoa);
+}
+
+.npcs h4,
+.sub {
+  margin: 10px 0 2px;
+  font-size: 14px;
+  color: var(--latao);
+}
+
+.npcs p {
+  margin: 0;
+  display: flex;
+  justify-content: space-between;
+}
+
+.relacoes {
+  border-collapse: collapse;
+}
+
+.relacoes th,
+.relacoes td {
+  padding: 6px 14px 6px 0;
+  text-align: left;
+  font-weight: 500;
+}
+
+.relacoes thead th {
+  color: var(--nevoa);
+}
+
+.mundo {
+  margin: 0;
+}
+
+.mundo div {
+  display: grid;
+  grid-template-columns: 9.5em 1fr;
+  padding: 2px 0;
+}
+
+.mundo dt {
+  color: var(--nevoa);
+}
+
+.mundo dd {
+  margin: 0;
+}

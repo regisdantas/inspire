@@ -1,0 +1,77 @@
+.caixa {
+  margin: 4px 12px 10px 46px;
+  padding: 10px;
+  background: var(--noite);
+  border: 1px solid var(--linha);
+  overflow-x: auto;
+}
+
+.caixa p {
+  margin: 6px 0 0;
+  color: var(--nevoa);
+}
+
+.regua {
+  position: relative;
+  display: flex;
+  gap: 1px;
+  height: 10px;
+  margin-bottom: 10px;
+}
+
+.regua i {
+  background: var(--linha);
+}
+
+.regua .sorteada {
+  background: var(--latao);
+}
+
+.regua b {
+  position: absolute;
+  top: -4px;
+  bottom: -4px;
+  width: 2px;
+  background: var(--espuma);
+}
+
+.caixa table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.caixa th {
+  text-align: left;
+  font-weight: 500;
+  color: var(--nevoa);
+  padding: 0 12px 4px 0;
+}
+
+.caixa td {
+  padding: 5px 12px 5px 0;
+  vertical-align: top;
+  border-top: 1px dotted var(--linha);
+  font-variant-numeric: tabular-nums;
+}
+
+.caixa td > * {
+  display: block;
+}
+
+.caixa q {
+  font: italic 400 15px/1.3 var(--serifa);
+}
+
+.caixa small {
+  color: var(--fundo-texto);
+  max-width: 60ch;
+}
+
+.escolhida strong {
+  color: var(--latao-forte);
+}
+
+.fora {
+  opacity: 0.55;
+}

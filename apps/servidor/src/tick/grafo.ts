@@ -4,7 +4,7 @@ import type { EstadoSessao } from '../motor/estado.ts';
 import { aprofundamento, decisao, execucao, npcs } from './acao.ts';
 import { direcao, retroalimentacao } from './fecho.ts';
 import { inconsciente, iniciarTick, pensamentos, subconsciente } from './mente.ts';
-import type { DepsTick, ResultadoTick, TickEmCurso } from './tipos.ts';
+import { registrar, type DepsTick, type ResultadoTick, type TickEmCurso } from './tipos.ts';
 
 interface Pedido {
   antes: EstadoSessao;
@@ -21,6 +21,15 @@ type Etapa = (t: TickEmCurso, d: DepsTick) => Promise<void> | void;
 const no = (nome: EtapaTick, etapa: Etapa) => async (s: typeof Estado.State) => {
   s.pedido.deps.andamento(nome);
   await etapa(s.t, s.pedido.deps);
+  for (const c of s.pedido.deps.chamador.colher()) {
+    const medida = `${(c.latencia_ms / 1000).toFixed(1)} s, ${c.tokens_entrada} + ${c.tokens_saida} tokens, US$ ${c.custo_usd.toFixed(5)}`;
+    registrar(
+      s.t,
+      'ia',
+      null,
+      `${c.agente} v${c.versao}: ${c.erro ? `falhou (${c.erro})` : medida}`,
+    );
+  }
   return { t: s.t };
 };
 

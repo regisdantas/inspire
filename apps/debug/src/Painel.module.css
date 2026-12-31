@@ -1,0 +1,33 @@
+.painel {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  background:
+    radial-gradient(120% 80% at 85% -10%, #1b3a45 0%, transparent 60%),
+    repeating-radial-gradient(
+      circle at 88% 110%,
+      transparent 0 38px,
+      rgb(116 179 148 / 5%) 38px 39px
+    ),
+    var(--noite);
+}
+
+.tres,
+.duas {
+  display: grid;
+  gap: 8px;
+  height: 100%;
+  min-height: 0;
+}
+
+.tres {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) minmax(300px, 0.95fr);
+}
+
+.duas {
+  grid-template-columns: minmax(0, 1.55fr) minmax(0, 1fr);
+}
+
+.duas:nth-child(1) {
+  grid-template-columns: minmax(0, 1fr) minmax(0, 1.2fr);
+}

@@ -1,0 +1,39 @@
+.roteiro {
+  max-width: 68ch;
+}
+
+.roteiro p {
+  margin: 0 0 7px;
+  padding-left: 11px;
+  border-left: 2px solid transparent;
+  transition: border-color 0.2s;
+}
+
+.roteiro b {
+  margin-right: 8px;
+  color: var(--latao);
+}
+
+.roteiro .agora {
+  border-left-color: var(--latao-forte);
+}
+
+.pensamento {
+  font: italic 400 17px/1.35 var(--serifa);
+}
+
+.pensamento b {
+  font: 700 15px/1 var(--sem);
+}
+
+.fala {
+  font-size: 17px;
+}
+
+.acao {
+  color: var(--nevoa);
+}
+
+.historia {
+  color: var(--verde);
+}
