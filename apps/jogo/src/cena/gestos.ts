@@ -551,8 +551,8 @@ export const CLIPES: Record<string, Clipe> = {
     ],
     { repete: true, contato: 0.5 },
   ),
-  andar: clipe(1.0, [[0, {}]]),
-  correr: clipe(0.8, [[0, {}]]),
+  andar: clipe(1.0, [[0, {}]], { repete: true }),
+  correr: clipe(0.8, [[0, {}]], { repete: true }),
 };
 
 export const clipeDe = (id: string | null): Clipe | null => (id ? (CLIPES[id] ?? null) : null);

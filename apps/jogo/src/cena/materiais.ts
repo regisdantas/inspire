@@ -6,7 +6,9 @@ import {
   LinearFilter,
   MeshToonMaterial,
   RedFormat,
+  type IUniform,
   type Side,
+  type Texture,
 } from 'three';
 
 /** Luz em faixas suaves: quatro patamares com transição curta, como tinta sobreposta. */
@@ -121,4 +123,34 @@ export function pintar(m: MeshToonMaterial, material: string, local: boolean): v
       );
   };
   m.customProgramCacheKey = () => `tinta:${material}:${local}`;
+}
+
+/** Tinta de quem tem pele pintada à mão. O rubor sobe onde a máscara do modelo (R) manda. */
+export function tintaDeGente(mapa: Texture | null): {
+  material: MeshToonMaterial;
+  rubor: IUniform<number>;
+} {
+  const rubor: IUniform<number> = { value: 0 };
+  const material = new MeshToonMaterial({ map: mapa, gradientMap: RAMPA });
+  material.onBeforeCompile = (s) => {
+    s.uniforms.uRubor = rubor;
+    s.vertexShader = s.vertexShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nattribute vec4 rubor;\nvarying float vRubor;',
+      )
+      .replace('#include <begin_vertex>', '#include <begin_vertex>\nvRubor = rubor.r;');
+    s.fragmentShader = s.fragmentShader
+      .replace(
+        '#include <common>',
+        '#include <common>\nuniform float uRubor;\nvarying float vRubor;',
+      )
+      .replace(
+        '#include <map_fragment>',
+        `#include <map_fragment>
+        diffuseColor.rgb = mix(diffuseColor.rgb, diffuseColor.rgb * vec3(1.22, 0.62, 0.56), vRubor * uRubor);`,
+      );
+  };
+  material.customProgramCacheKey = () => 'gente';
+  return { material, rubor };
 }

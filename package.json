@@ -26,6 +26,7 @@
     "teste:ia": "pnpm --filter @inspire/servidor teste:ia",
     "build": "pnpm --parallel --filter \"./apps/**\" build",
     "fotografar": "tsx infra/fotografar.ts",
+    "vitrine": "tsx infra/vitrine.ts",
     "verificar": "node infra/verificar.mjs"
   },
   "devDependencies": {

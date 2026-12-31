@@ -1,14 +1,13 @@
 /**
  * Ensaio fotográfico do jogo: uma imagem por enquadramento, sem servidor nem IA.
- * Uso: pnpm fotografar [filtro] [--saida=pasta] [--qualidade=media] [--webp]
+ * Uso: pnpm fotografar [filtro] [--saida=pasta] [--qualidade=media] [--webp] [--simples]
  */
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { chromium } from '@playwright/test';
 import type { Batida } from '@inspire/contratos';
-import { createServer } from 'vite';
 import { carregarMapas } from '../apps/servidor/src/mapa/carregar.ts';
 import { cenarioDe } from '../apps/servidor/src/rede/retratos.ts';
+import { abrirEnsaio } from './ensaio.ts';
 
 type Ambiente = Batida['ambiente'];
 type Pose = [personagem: string, ponto: string, postura?: string, expressao?: string];
@@ -309,59 +308,55 @@ function batidaDe(f: Foto): Batida {
   } as unknown as Batida;
 }
 
-const vite = await createServer({
-  root: resolve('apps/jogo'),
-  logLevel: 'error',
-  server: { port: 5192, strictPort: true, hmr: false, watch: null },
-  cacheDir: resolve('node_modules/.cache/vite-ensaio'),
-});
-await vite.listen();
-const navegador = await chromium.launch({
-  args: ['--use-angle=swiftshader', '--enable-unsafe-swiftshader'],
-});
-const pagina = await navegador.newPage({ viewport: { width: 1280, height: 720 } });
-pagina.on(
-  'console',
-  (m) =>
-    m.type() !== 'debug' &&
-    !/GPU stall|vite/.test(m.text()) &&
-    console.log(`[${m.type()}] ${m.text()}`),
+/** Páginas lado a lado: cada uma monta o mundo uma vez e tira a sua parte das fotos. */
+const JUNTAS = 2;
+
+const { pagina, navegador, abrir, fechar } = await abrirEnsaio(
+  `qualidade=${opcao('qualidade') ?? 'media'}${args.includes('--simples') ? '&simples' : ''}`,
 );
-pagina.on('pageerror', (e) => console.log('ERRO', e.message));
 try {
-  await pagina.goto(`http://localhost:5192/ensaio.html?qualidade=${opcao('qualidade') ?? 'media'}`);
-  await pagina.waitForFunction('typeof montar === "function"');
-  await pagina.evaluate(
-    (c) => (window as never as { montar(c: unknown): void }).montar(c),
-    cenario,
+  const escolhidas = FOTOS.filter(
+    (x) => !filtros.length || filtros.some((q) => x.nome.includes(q)),
   );
-  const tiradas: { nome: string; imagem: string }[] = [];
-  for (const f of FOTOS.filter((x) => !filtros.length || filtros.some((q) => x.nome.includes(q)))) {
-    const comeco = Date.now();
-    const m = await pagina.evaluate(
-      ([b, s]) =>
-        (
-          window as never as { fotografar(b: unknown, s: unknown): Record<string, string> }
-        ).fotografar(b, s),
-      [batidaDe(f), 1.6] as const,
-    );
-    const imagem = await pagina.screenshot({ path: `${saida}/${f.nome}.png` });
-    if (process.argv.includes('--webp'))
-      await pagina.screenshot({ path: `${saida}/${f.nome}.webp`, type: 'webp', quality: 82 });
-    tiradas.push({ nome: f.nome, imagem: imagem.toString('base64') });
-    console.log(
-      f.nome.padEnd(16),
-      `${m.chamadas ?? '?'} chamadas`,
-      `${m.triangulos ?? '?'} triângulos`,
-      `${Date.now() - comeco} ms`,
-    );
-  }
+  const tiradas = new Map<string, string>();
+  const fila = [...escolhidas];
+  const fotografar = async (p: typeof pagina) => {
+    await p.evaluate((c) => (window as never as { montar(c: unknown): void }).montar(c), cenario);
+    for (let f = fila.shift(); f; f = fila.shift()) {
+      const comeco = Date.now();
+      const m = await p.evaluate(
+        ([b, s]) =>
+          (
+            window as never as { fotografar(b: unknown, s: unknown): Record<string, string> }
+          ).fotografar(b, s),
+        [batidaDe(f), 1.6] as const,
+      );
+      const imagem = await p.screenshot({ path: `${saida}/${f.nome}.png` });
+      if (args.includes('--webp'))
+        await p.screenshot({ path: `${saida}/${f.nome}.webp`, type: 'webp', quality: 82 });
+      tiradas.set(f.nome, imagem.toString('base64'));
+      console.log(
+        f.nome.padEnd(16),
+        `${m.chamadas ?? '?'} chamadas`,
+        `${m.triangulos ?? '?'} triângulos`,
+        `${Date.now() - comeco} ms`,
+      );
+    }
+  };
+  const outras = Math.min(JUNTAS, Math.ceil(escolhidas.length / 3)) - 1;
+  await Promise.all([
+    fotografar(pagina),
+    ...Array.from({ length: outras }, async () => fotografar(await abrir())),
+  ]);
   // Folhas de contato: doze por página, para olhar tudo de uma vez.
   const folha = await navegador.newPage({ viewport: { width: 1920, height: 1440 } });
-  for (let i = 0; i * 12 < tiradas.length; i++) {
-    const celulas = tiradas
+  const nomes = escolhidas.map((f) => f.nome);
+  for (let i = 0; i * 12 < nomes.length; i++) {
+    const celulas = nomes
       .slice(i * 12, i * 12 + 12)
-      .map((t) => `<figure><img src="data:image/png;base64,${t.imagem}"><b>${t.nome}</b></figure>`);
+      .map(
+        (n) => `<figure><img src="data:image/png;base64,${tiradas.get(n)}"><b>${n}</b></figure>`,
+      );
     await folha.setContent(
       `<style>body{margin:0;display:grid;grid-template-columns:repeat(3,640px);background:#000}
        figure{margin:0;position:relative}img{width:640px;height:360px;display:block}
@@ -370,6 +365,5 @@ try {
     await folha.screenshot({ path: `${saida}/folha-${i + 1}.png` });
   }
 } finally {
-  await navegador.close();
-  await vite.close();
+  await fechar();
 }

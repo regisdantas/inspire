@@ -42,7 +42,7 @@ export class Palco implements Encenador {
   readonly tela3d = document.createElement('canvas');
   private readonly voz: ServicoDeVoz;
   private readonly som: Sonoplastia;
-  private readonly fabrica: Fabrica;
+  private fabrica: Fabrica;
   private readonly pressa: number;
   private readonly placa: WebGLRenderer;
   private readonly pintura: Pintura;
@@ -98,6 +98,13 @@ export class Palco implements Encenador {
     this.escuroAlvo = 1;
     this.pintura.imagem.escuro = 1;
     tela.setState({ legenda: null, cartao: null });
+  }
+
+  /** Troca as formas simples pela arte final. Vale para o próximo mundo montado. */
+  vestir(fabrica: Fabrica): void {
+    this.fabrica = fabrica;
+    this.mundo?.descartar();
+    this.mundo = null;
   }
 
   configurar(o: { qualidade: Qualidade; reduzido: boolean }): void {

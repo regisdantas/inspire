@@ -39,3 +39,9 @@ Thumbs.db
 
 # Claude Code (preferências locais)
 .claude/settings.local.json
+
+# Arte comprimida para a web: gerada a partir de arte/exportados
+apps/jogo/public/arte/
+
+# Python
+__pycache__/
