@@ -26,6 +26,8 @@ const v3 = (p: Vetor3) => new Vector3(...p);
 const PERDIDO_S = 0.5;
 /** Entre um corte de socorro e outro, para não virar pisca-pisca. */
 const SOCORRO_S = 1.4;
+/** Quanto a câmera anda, no máximo, ao aproximar ou afastar: de longe, 20% do caminho atravessaria a cena. */
+const PASSEIO_M = 1.8;
 
 /** Opera a câmera: corta para cada plano, move devagar dentro dele e nunca perde o alvo. */
 export class Cinegrafista {
@@ -177,10 +179,10 @@ export class Cinegrafista {
     const ate = posicao.clone().sub(foco);
     switch (this.movimento) {
       case 'aproximar':
-        ate.multiplyScalar(1 - 0.2 * s * calma);
+        ate.multiplyScalar(1 - Math.min(0.2, PASSEIO_M / ate.length()) * s * calma);
         break;
       case 'afastar':
-        ate.multiplyScalar(1 + 0.18 * s * calma);
+        ate.multiplyScalar(1 + Math.min(0.18, PASSEIO_M / ate.length()) * s * calma);
         break;
       case 'orbitar':
         ate.applyAxisAngle(new Vector3(0, 1, 0), this.lado * 0.3 * s * calma);

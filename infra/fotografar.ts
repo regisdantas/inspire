@@ -1,6 +1,7 @@
 /**
  * Ensaio fotográfico do jogo: uma imagem por enquadramento, sem servidor nem IA.
- * Uso: pnpm fotografar [filtro] [--saida=pasta] [--qualidade=media] [--webp] [--simples]
+ * Uso: pnpm fotografar [filtro] [--saida=pasta] [--qualidade=media] [--webp] [--simples] [--pesos]
+ *      --mira=x,y,z/x,y,z[/abertura] põe toda câmera fixa num ponto livre, para investigar.
  */
 import { mkdirSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -161,7 +162,6 @@ const FOTOS: Foto[] = [
     luz: 'noite',
     chuva: 2,
     camera: 'fora',
-    elenco: [[H, 'porta']],
     objetos: { luz_do_farol: 'acesa', lente: 'acesa' },
   },
   {
@@ -206,7 +206,38 @@ const FOTOS: Foto[] = [
     camera: 'horizonte',
     elenco: [[H, 'mar']],
   },
+  {
+    nome: 'corredor',
+    lugar: 'cozinha',
+    luz: 'crepusculo',
+    camera: 'corredor',
+    elenco: [[H, 'corredor', 'de_costas']],
+  },
+  {
+    nome: 'quarto-mesa',
+    lugar: 'quarto_anselmo',
+    luz: 'noite',
+    camera: 'escrivaninha',
+    objetos: { diario: 'lido', porta_quarto: 'aberta' },
+  },
+  { nome: 'bancada', lugar: 'galpao', luz: 'tarde', camera: 'bancada' },
+  { nome: 'pier-tarde', lugar: 'pier', luz: 'tarde', camera: 'geral', elenco: [[H, 'meio']] },
+  {
+    nome: 'lente',
+    lugar: 'sala_lanterna',
+    luz: 'crepusculo',
+    camera: 'lente',
+    elenco: [[H, 'marcas']],
+  },
+  { nome: 'vao', lugar: 'farol_escada', luz: 'noite', camera: 'vao', elenco: [[H, 'alto']] },
   { nome: 'estrada', lugar: 'estrada', luz: 'tarde', camera: 'geral' },
+  {
+    nome: 'vila',
+    lugar: 'varandim',
+    luz: 'crepusculo',
+    elenco: [[H, 'vila']],
+    plano: ['olhos', 'olhar', H],
+  },
   {
     nome: 'retrovisor',
     lugar: 'estrada',
@@ -241,6 +272,12 @@ mkdirSync(saida, { recursive: true });
 
 const [mapa] = [...(await carregarMapas(resolve('mapas'))).values()];
 const cenario = cenarioDe(mapa!);
+const mira = opcao('mira')
+  ?.split('/')
+  .map((p) => p.split(',').map(Number));
+if (mira)
+  for (const c of cenario.lugares.flatMap((l) => l.cameras))
+    Object.assign(c, { posicao: mira[0], alvo: mira[1], abertura: mira[2]?.[0] ?? 50 });
 const iniciais = Object.fromEntries(mapa!.mapa.objetos.map((o) => [o.id, o.estado_inicial]));
 
 function batidaDe(f: Foto): Batida {
@@ -309,7 +346,7 @@ function batidaDe(f: Foto): Batida {
 }
 
 /** Páginas lado a lado: cada uma monta o mundo uma vez e tira a sua parte das fotos. */
-const JUNTAS = 2;
+const JUNTAS = 4;
 
 const { pagina, navegador, abrir, fechar } = await abrirEnsaio(
   `qualidade=${opcao('qualidade') ?? 'media'}${args.includes('--simples') ? '&simples' : ''}`,
@@ -331,6 +368,12 @@ try {
           ).fotografar(b, s),
         [batidaDe(f), 1.6] as const,
       );
+      if (args.includes('--pesos'))
+        console.log(
+          (await p.evaluate(() => (window as never as { pesos(): string[] }).pesos()))
+            .slice(0, 26)
+            .join('\n'),
+        );
       const imagem = await p.screenshot({ path: `${saida}/${f.nome}.png` });
       if (args.includes('--webp'))
         await p.screenshot({ path: `${saida}/${f.nome}.webp`, type: 'webp', quality: 82 });
@@ -338,7 +381,8 @@ try {
       console.log(
         f.nome.padEnd(16),
         `${m.chamadas ?? '?'} chamadas`,
-        `${m.triangulos ?? '?'} triângulos`,
+        `${m.visiveis ?? '?'} triângulos à vista`,
+        `${m.triangulos ?? '?'} com sombras`,
         `${Date.now() - comeco} ms`,
       );
     }

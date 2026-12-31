@@ -92,6 +92,7 @@ export class Palco implements Encenador {
       this.mundo?.descartar();
       this.mundo = new Mundo(cenario, this.fabrica);
       this.mundo.clima.aoTrovejar = () => this.som.trovao();
+      this.mundo.aliviar(this.qualidade === 'baixa');
     }
     for (const id of this.mundo.presentes()) this.mundo.retirar(id);
     this.cena = null;
@@ -112,6 +113,7 @@ export class Palco implements Encenador {
     this.cine.movimentoReduzido = o.reduzido;
     if (o.qualidade === this.qualidade) return;
     this.qualidade = o.qualidade;
+    this.mundo?.aliviar(o.qualidade === 'baixa');
     this.redimensionar(true);
   }
 
@@ -629,7 +631,13 @@ export class Palco implements Encenador {
     for (let t = 0; t < segundos; t += 1 / 30) this.avancar(1 / 30);
     this.desenhar(1 / 30);
     this.anotarCusto();
-    return { ...this.tela3d.dataset };
+    const tudo = { ...this.tela3d.dataset };
+    // De novo, sem refazer as sombras: sobra o que a câmera de fato vê.
+    this.placa.shadowMap.autoUpdate = false;
+    this.desenhar(0);
+    this.anotarCusto();
+    this.placa.shadowMap.autoUpdate = true;
+    return { ...tudo, visiveis: this.tela3d.dataset.triangulos };
   }
 }
 

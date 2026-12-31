@@ -41,6 +41,9 @@ casa=[
  cx('folhinha',-1.43,9.3,2.6,-1.42,9.75,2.95,'#e2dccb','papel',colide=False),
  # quarto
  cx('escrivaninha',-4.4,8,-1.5,-3.0,8.76,-0.85,ESC),
+ cx('geladeira',0.72,8,-1.46,1.36,9.58,-0.88,'#9dbab6','ferro'),
+ cx('criado_mudo',-5.99,8,1.32,-5.52,8.55,1.81,ESC),
+ cx('bau',-5.93,8,-0.03,-5.32,8.46,0.88,'#6b4c30'),
  cx('estante',-5.95,8,-1.45,-5.3,9.9,-0.9,ESC),
  # varanda
  cx('piso_varanda',-6.15,7.86,4.15,6.15,8,7.1,'#8b735a',colide=False),
@@ -92,10 +95,10 @@ estrada=[
 ]
 CASA=['tarde','crepusculo','noite']; SEMPRE=['tarde','crepusculo','noite','vela','tempestade']
 luzes=[
- dict(id='cozinha',conjunto='casa',posicao=[3.2,10.35,1.6],cor='#ffe0b8',intensidade=6,alcance=9,acesa_em=CASA),
- dict(id='corredor',conjunto='casa',posicao=[-0.6,10.3,1.5],cor='#ffd9a8',intensidade=3,alcance=5,acesa_em=CASA),
- dict(id='quarto',conjunto='casa',posicao=[-3.8,10.2,1.2],cor='#f0cfa0',intensidade=5,alcance=7,acesa_em=CASA),
- dict(id='varanda',conjunto='casa',posicao=[1.9,10.2,4.6],cor='#ffd29a',intensidade=5,alcance=7,acesa_em=CASA),
+ dict(id='cozinha',conjunto='casa',posicao=[3.2,9.94,1.75],cor='#ffe0b8',intensidade=4.6,alcance=9,acesa_em=CASA),
+ dict(id='corredor',conjunto='casa',posicao=[-0.6,10.12,1.5],cor='#ffd9a8',intensidade=3,alcance=5,acesa_em=CASA),
+ dict(id='quarto',conjunto='casa',posicao=[-3.8,9.97,1.2],cor='#f0cfa0',intensidade=5,alcance=7,acesa_em=CASA),
+ dict(id='varanda',conjunto='casa',posicao=[1.9,10.16,4.5],cor='#ffd29a',intensidade=5,alcance=7,acesa_em=CASA),
  dict(id='galpao',conjunto='cais',posicao=[-27,4.1,43],cor='#ffdba8',intensidade=8,alcance=9,acesa_em=SEMPRE),
  dict(id='pier',conjunto='cais',posicao=[-19,4.6,48],cor='#ffcc90',intensidade=9,alcance=12,acesa_em=['crepusculo','noite']),
  dict(id='farol_base',conjunto='farol',posicao=[60,14.4,10],cor='#f2b36b',intensidade=6,alcance=7,acesa_em=SEMPRE),

@@ -4,6 +4,8 @@ import { MeshoptDecoder } from 'three/addons/libs/meshopt_decoder.module.js';
 import { FORMAS_SIMPLES, type Fabrica } from '../cena/mundo.ts';
 import { AtorModelado, type Jeito, type ModeloDePersonagem } from './ator-modelado.ts';
 import { lerAnimacoes } from './pose.ts';
+import { criarNatureza } from './natureza.ts';
+import { acender, criarTintas, vestirModelo } from './tinta-da-arte.ts';
 
 const RAIZ = `${import.meta.env.BASE_URL}arte/`;
 const ANIMACOES = 'personagens/animacoes.glb';
@@ -84,8 +86,29 @@ export async function carregarAcervo(
       });
     }
   }
+  const tintas = criarTintas();
+  /** Modelos de uma pasta da arte, já com a tinta do jogo. */
+  const daPasta = (pasta: string) =>
+    new Map(
+      [...lidos]
+        .filter(([nome]) => nome.startsWith(`${pasta}/`))
+        .map(([nome, { cena }]) => [
+          nome.slice(pasta.length + 1, -4),
+          vestirModelo(cena, tintas),
+        ]),
+    );
+  const conjuntos = daPasta('conjuntos');
+  const terreno = daPasta('terreno');
+  const objetos = daPasta('objetos');
   return {
-    ...FORMAS_SIMPLES,
+    modelo: (id, aceso) => {
+      const m = objetos.get(id.replace('objetos/', ''))?.clone();
+      if (m) acender(m, aceso);
+      return m ?? null;
+    },
+    arredores: () => criarNatureza(terreno),
+    porta: (id) => conjuntos.get(id)?.clone() ?? null,
+    conjunto: (planta, id) => conjuntos.get(id)?.clone() ?? FORMAS_SIMPLES.conjunto(planta, id),
     ator: (id, modelo) => {
       const m = modelo ? pessoas.get(modelo) : undefined;
       return m ? new AtorModelado(id, m) : FORMAS_SIMPLES.ator(id, modelo);

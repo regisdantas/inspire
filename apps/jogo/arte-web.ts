@@ -2,7 +2,7 @@ import { createHash } from 'node:crypto';
 import { existsSync } from 'node:fs';
 import { mkdir, readdir, readFile, rm, stat, writeFile } from 'node:fs/promises';
 import { dirname, join, relative } from 'node:path';
-import { NodeIO } from '@gltf-transform/core';
+import { NodeIO, PropertyType } from '@gltf-transform/core';
 import { ALL_EXTENSIONS } from '@gltf-transform/extensions';
 import { dedup, meshopt, prune, resample, textureCompress } from '@gltf-transform/functions';
 import { MeshoptDecoder, MeshoptEncoder } from 'meshoptimizer';
@@ -10,7 +10,7 @@ import sharp from 'sharp';
 import type { Plugin } from 'vite';
 
 /** Muda quando a receita muda: refaz tudo na próxima construção. */
-const RECEITA = 'v1';
+const RECEITA = 'v3';
 const LADO_DA_TEXTURA = 1536;
 const INDICE = 'indice.json';
 
@@ -21,7 +21,7 @@ async function listar(pasta: string): Promise<string[]> {
 }
 
 /** GLB da arte → GLB leve: malha quantizada e comprimida (meshopt), textura em WebP. */
-async function comprimir(origem: string): Promise<Uint8Array> {
+export async function comprimir(origem: string): Promise<Uint8Array> {
   await Promise.all([MeshoptDecoder.ready, MeshoptEncoder.ready]);
   const io = new NodeIO().registerExtensions(ALL_EXTENSIONS).registerDependencies({
     'meshopt.decoder': MeshoptDecoder,
@@ -29,7 +29,8 @@ async function comprimir(origem: string): Promise<Uint8Array> {
   });
   const doc = await io.read(origem);
   await doc.transform(
-    dedup(),
+    // Materiais ficam de fora: o jogo os distingue pelo nome, e o dedup não olha o nome.
+    dedup({ propertyTypes: [PropertyType.ACCESSOR, PropertyType.MESH, PropertyType.TEXTURE] }),
     prune({ keepAttributes: true, keepLeaves: true, keepExtras: true }),
     resample(),
     textureCompress({
@@ -38,7 +39,7 @@ async function comprimir(origem: string): Promise<Uint8Array> {
       quality: 88,
       resize: [LADO_DA_TEXTURA, LADO_DA_TEXTURA],
     }),
-    meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14 }),
+    meshopt({ encoder: MeshoptEncoder, level: 'high', quantizePosition: 14, quantizeColor: 12 }),
   );
   return io.writeBinary(doc);
 }

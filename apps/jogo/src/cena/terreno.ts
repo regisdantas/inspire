@@ -1,6 +1,6 @@
 import type { BufferGeometry } from 'three';
-import { BufferAttribute, Color, Mesh, PlaneGeometry } from 'three';
-import { suave } from './geometria.ts';
+import { BufferAttribute, Color, Mesh } from 'three';
+import { cortes, grade, suave } from './geometria.ts';
 import { tinta } from './materiais.ts';
 
 const mistura = (a: number, b: number, t: number) => a + (b - a) * t;
@@ -42,8 +42,19 @@ const TERRA = new Color('#7d6a4d');
 const ROCHA = new Color('#5f6260');
 const AREIA = new Color('#8f8368');
 
+/** O que fica bem abaixo d'água ninguém vê. */
+function descartarFundo(g: BufferGeometry, p: BufferAttribute): void {
+  const i = g.index!;
+  const fica: number[] = [];
+  for (let t = 0; t < i.count; t += 3) {
+    const [a, b, c] = [i.getX(t), i.getX(t + 1), i.getX(t + 2)];
+    if (Math.max(p.getY(a), p.getY(b), p.getY(c)) > -2.6) fica.push(a, b, c);
+  }
+  g.setIndex(fica);
+}
+
 export function criarTerreno(): Mesh {
-  const g = new PlaneGeometry(260, 190, 208, 152).rotateX(-Math.PI / 2).translate(20, 0, -20);
+  const g = grade(cortes(-110, 150, -36, 74, 1.2, 5), cortes(-115, 75, -32, 50, 1.2, 5));
   const p = g.getAttribute('position') as BufferAttribute;
   const cores = new Float32Array(p.count * 3);
   const c = new Color();
@@ -60,6 +71,7 @@ export function criarTerreno(): Mesh {
   }
   g.setAttribute('color', new BufferAttribute(cores, 3));
   g.computeVertexNormals();
+  descartarFundo(g, p);
   const m = new Mesh(
     g as BufferGeometry,
     tinta('#ffffff', { material: 'terra', corDeVertice: true }),
@@ -70,7 +82,7 @@ export function criarTerreno(): Mesh {
 }
 
 /** Trilhas de terra batida: casa ao cais, casa ao farol, estrada atrás. */
-function trilha(x: number, z: number): number {
+export function trilha(x: number, z: number): number {
   const perto = (pontos: [number, number][], largura: number) => {
     let d = Infinity;
     for (let i = 0; i < pontos.length - 1; i++) {

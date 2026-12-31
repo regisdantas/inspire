@@ -15,6 +15,8 @@ import {
   SpotLight,
   Vector3,
 } from 'three';
+import type { Arredores } from '../arte/natureza.ts';
+import { tempo, vento } from '../arte/tinta-da-arte.ts';
 import { AtorSimples, type Ator } from './ator.ts';
 import { caminhar } from './caminho.ts';
 import { construirConjunto } from './cenarios.ts';
@@ -23,8 +25,15 @@ import { Mar } from './mar.ts';
 import { tinta } from './materiais.ts';
 import { Objetos, type FabricaDeModelos } from './objetos.ts';
 import type { Corpo, Set as Cena } from './planos.ts';
-import { colisoesDe, plantaDe, type Caixa, type LuzFixa, type Planta } from './planta.ts';
-import { criarTerreno } from './terreno.ts';
+import {
+  colisoesDe,
+  plantaDe,
+  type Caixa,
+  type LuzFixa,
+  type Peca,
+  type Planta,
+} from './planta.ts';
+import { altura, criarTerreno } from './terreno.ts';
 
 type Lugar = Cenario['lugares'][number];
 
@@ -33,11 +42,16 @@ export interface Fabrica {
   ator(id: string, modelo: string | null): Ator;
   modelo: FabricaDeModelos;
   conjunto(planta: Planta, id: string): Object3D;
+  /** Folha de porta com a dobradiça na origem, voltada para +X. */
+  porta(id: string): Object3D | null;
+  arredores(): Arredores | null;
 }
 export const FORMAS_SIMPLES: Fabrica = {
   ator: (id, modelo) => new AtorSimples(id, modelo),
   modelo: () => null,
   conjunto: construirConjunto,
+  porta: () => null,
+  arredores: () => null,
 };
 
 /** Luz própria de um objeto aceso, por modelo. */
@@ -47,8 +61,8 @@ const LUZ_DE_OBJETO: Record<
 > = {
   'objetos/vela': { cor: '#ffb25a', intensidade: 7, alcance: 7, sobe: 0.3 },
   'objetos/lampiao': { cor: '#ffb862', intensidade: 6, alcance: 7, sobe: 0 },
-  'objetos/lente': { cor: '#ffe2a6', intensidade: 26, alcance: 14, sobe: 1.4 },
-  'objetos/holofote': { cor: '#fff0cf', intensidade: 16, alcance: 14, sobe: 1.4 },
+  'objetos/lente': { cor: '#ffdc9a', intensidade: 9, alcance: 12, sobe: 1.35 },
+  'objetos/holofote': { cor: '#fff0cf', intensidade: 7, alcance: 14, sobe: 1.5 },
   'objetos/radio': { cor: '#ffa04a', intensidade: 1, alcance: 2.5, sobe: 0.3 },
   'objetos/celular': { cor: '#bcd6ea', intensidade: 0.8, alcance: 1.6, sobe: 0.1 },
 };
@@ -56,6 +70,14 @@ interface Porta {
   eixo: Object3D;
   vao: Vector3;
   abre: number;
+}
+function folhaSimples(p: Extract<Peca, { forma: 'porta' }>): Object3D {
+  const folha = new Mesh(
+    new BoxGeometry(p.largura - 0.02, p.altura, 0.05).translate(p.largura / 2, p.altura / 2, 0),
+    tinta(p.cor, { material: p.material, local: true }),
+  );
+  folha.castShadow = folha.receiveShadow = true;
+  return folha;
 }
 const PONTUAIS = 5;
 const graus = (g: number) => (g * Math.PI) / 180;
@@ -81,6 +103,11 @@ export class Mundo {
   );
   private readonly principal = new SpotLight('#fff', 0, 14, 1.25, 0.7, 1.4);
   private readonly portas: Porta[];
+  private readonly arredores: Arredores | null;
+  /** Miolo de cada conjunto: só existe para quem está nele. */
+  private readonly miolos = new Map<string, Object3D>();
+  private readonly telhados = new Map<string, Object3D>();
+  private readonly flutuam: Object3D[] = [];
   private readonly facho = new Group();
   private farol: 'apagado' | 'aceso' | 'sinal' = 'apagado';
   private relogio = 0;
@@ -96,7 +123,14 @@ export class Mundo {
     this.clima = new Clima(this.cena, this.mar);
     this.objetos = new Objetos(cenario, fabrica.modelo);
     for (const id of Object.keys(this.planta.conjuntos)) {
-      this.cena.add(fabrica.conjunto(this.planta, id));
+      const conjunto = fabrica.conjunto(this.planta, id);
+      this.cena.add(conjunto);
+      const miolo = conjunto.getObjectByName('miolo');
+      if (miolo) this.miolos.set(id, miolo);
+      conjunto.traverse((o) => {
+        if (o.name === 'telhado') this.telhados.set(id, o);
+        if (o.name.startsWith('flutua_')) this.flutuam.push(o);
+      });
       this.colisoes.set(id, colisoesDe(this.planta, id));
     }
     this.cena.add(
@@ -113,9 +147,20 @@ export class Mundo {
     this.principal.shadow.normalBias = 0.05;
     this.principal.shadow.radius = 3;
     this.principal.shadow.camera.near = 0.3;
+    this.arredores = fabrica.arredores();
+    if (this.arredores) this.cena.add(this.arredores.raiz);
     this.portas = this.criarPortas();
     this.criarFacho();
     this.irPara(cenario.lugares[0]!.id);
+  }
+
+  /** Placa fraca: sem capim, sem sombra das lâmpadas e com a do sol mais grossa. */
+  aliviar(leve: boolean): void {
+    this.principal.castShadow = !leve;
+    this.clima.engrossarSombra(leve);
+    this.arredores?.raiz.traverse((o) => {
+      if (o.name.startsWith('capim')) o.visible = !leve;
+    });
   }
 
   // ------------------------------------------------------------ lugares
@@ -138,6 +183,10 @@ export class Mundo {
 
   irPara(lugar: string): void {
     this.lugar = this.lugarDe(lugar);
+    for (const [id, m] of this.miolos) m.visible = id === this.lugar.conjunto;
+    const fechado = this.lugar.exposicao === 0;
+    for (const [id, t] of this.telhados) t.visible = !fechado || id !== this.lugar.conjunto;
+    this.clima.prenderSombra(fechado);
     this.arrumarLuzes(true);
     if (this.ambiente) this.definirAmbiente(this.ambiente, false);
   }
@@ -145,6 +194,7 @@ export class Mundo {
   definirAmbiente(a: Ambiente, imediato: boolean): void {
     this.ambiente = a;
     this.clima.definir(a, this.lugar.exposicao <= 1, this.abrigos(), imediato);
+    this.acenderLampadas();
     this.arrumarLuzes(imediato);
   }
 
@@ -308,6 +358,21 @@ export class Mundo {
 
   // ------------------------------------------------------------ luz
 
+  private get luzDoDia(): Ambiente['luz'] {
+    return this.ambiente?.luz ?? 'tarde';
+  }
+
+  /** Lâmpadas do cenário: o bulbo claro acompanha a luz que ele dá. */
+  private acenderLampadas(): void {
+    this.arredores?.acender(this.luzDoDia);
+    for (const l of this.planta.luzes) {
+      const bulbo = this.cena.getObjectByName(`luz_${l.id}`);
+      if (!(bulbo instanceof Mesh)) continue;
+      const m = bulbo.material as { emissiveIntensity?: number };
+      m.emissiveIntensity = l.acesa_em.includes(this.luzDoDia) ? 2.2 : 0;
+    }
+  }
+
   private luzesAcesas(): {
     posicao: Vector3;
     cor: string;
@@ -315,7 +380,7 @@ export class Mundo {
     alcance: number;
     fixa: boolean;
   }[] {
-    const luz = this.ambiente?.luz ?? 'tarde';
+    const luz = this.luzDoDia;
     const fixas = this.planta.luzes
       .filter((l: LuzFixa) => l.conjunto === this.lugar.conjunto && l.acesa_em.includes(luz))
       .map((l) => ({
@@ -357,6 +422,7 @@ export class Mundo {
     const maior = luzes.find((l) => l.fixa && l.posicao.distanceTo(centro) < l.alcance);
     const p = this.principal;
     p.userData.alvo = maior ? maior.intensidade * 4.5 : 0;
+    p.shadow.autoUpdate = !!maior;
     if (maior) {
       p.color.set(maior.cor);
       p.position.copy(maior.posicao);
@@ -380,15 +446,7 @@ export class Mundo {
         if (p.forma !== 'porta') return [];
         const eixo = new Object3D();
         eixo.position.set(...p.eixo);
-        const folha = new Mesh(
-          new BoxGeometry(p.largura - 0.02, p.altura, 0.05).translate(
-            p.largura / 2,
-            p.altura / 2,
-            0,
-          ),
-          tinta(p.cor, { material: p.material, local: true }),
-        );
-        folha.castShadow = folha.receiveShadow = true;
+        const folha = this.fabrica.porta(p.id) ?? folhaSimples(p);
         eixo.add(folha);
         this.cena.add(eixo);
         const vao = new Vector3(p.eixo[0] + p.largura / 2, p.eixo[1], p.eixo[2]);
@@ -444,8 +502,23 @@ export class Mundo {
     this.relogio += dt;
     this.mar.atualizar(dt);
     this.clima.atualizar(dt, camera, foco);
-    const vento = this.lugar.exposicao >= 3 ? this.clima.forcaDoVento : 0.3;
-    for (const a of this.atores.values()) if (a.raiz.visible) a.atualizar(dt, vento);
+    if (this.lugar.exposicao > 0)
+      this.clima.alargarSombra(
+        Math.max(camera.distanceTo(foco), (foco.y - altura(foco.x, foco.z)) * 1.3),
+      );
+    tempo.value += dt;
+    vento.value = this.clima.forcaDoVento * 0.35;
+    const sopro = this.lugar.exposicao >= 3 ? this.clima.forcaDoVento : 0.3;
+    for (const a of this.atores.values()) if (a.raiz.visible) a.atualizar(dt, sopro);
+    for (const o of this.flutuam) {
+      const { x, z } = o.position;
+      o.position.y = this.mar.alturaEm(x, z);
+      o.rotation.set(
+        Math.sin(this.relogio * 0.8) * 0.14,
+        0,
+        Math.sin(this.relogio * 1.1 + 1) * 0.16,
+      );
+    }
     for (const { eixo, vao, abre } of this.portas) {
       const passando = [...this.atores.values()].some(
         (a) => a.raiz.visible && a.andando && a.raiz.position.distanceTo(vao) < 1.6,

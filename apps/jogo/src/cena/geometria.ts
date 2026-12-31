@@ -1,4 +1,5 @@
 import type { Vetor3 } from '@inspire/contratos';
+import { BufferAttribute, BufferGeometry } from 'three';
 import type { Caixa } from './planta.ts';
 
 /** Distância até a caixa ao longo do raio (direção normalizada), ou null se não toca. */
@@ -48,3 +49,44 @@ export const suave = (a: number, b: number, x: number): number => {
   const t = Math.min(1, Math.max(0, (x - a) / (b - a)));
   return t * t * (3 - 2 * t);
 };
+
+/** Cortes de `a` a `b`: passo fino entre `perto0` e `perto1`, largo no resto. */
+export function cortes(
+  a: number,
+  b: number,
+  perto0: number,
+  perto1: number,
+  fino: number,
+  largo: number,
+): number[] {
+  const tramo = (de: number, ate: number, passo: number) => {
+    const n = Math.max(1, Math.round((ate - de) / passo));
+    return Array.from({ length: n }, (_, i) => de + ((ate - de) * i) / n);
+  };
+  return [
+    ...tramo(a, perto0, largo),
+    ...tramo(perto0, perto1, fino),
+    ...tramo(perto1, b, largo),
+    b,
+  ];
+}
+
+/** Chão ou água em grade, no plano XZ, com a normal para cima. */
+export function grade(xs: number[], zs: number[]): BufferGeometry {
+  const p = new Float32Array(xs.length * zs.length * 3);
+  const indices: number[] = [];
+  zs.forEach((z, j) =>
+    xs.forEach((x, i) => {
+      const k = j * xs.length + i;
+      p.set([x, 0, z], k * 3);
+      if (i && j) {
+        const [a, b, c] = [k - xs.length - 1, k - xs.length, k - 1];
+        indices.push(a, c, b, b, c, k);
+      }
+    }),
+  );
+  const g = new BufferGeometry();
+  g.setAttribute('position', new BufferAttribute(p, 3));
+  g.setIndex(indices);
+  return g;
+}

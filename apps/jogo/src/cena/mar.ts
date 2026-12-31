@@ -1,4 +1,5 @@
-import { Color, Mesh, PlaneGeometry, ShaderMaterial, Vector3 } from 'three';
+import { Color, Mesh, ShaderMaterial, Vector3 } from 'three';
+import { cortes, grade } from './geometria.ts';
 
 const VERTICE = /* glsl */ `
 uniform float uTempo;
@@ -100,8 +101,10 @@ export class Mar {
       },
     });
     this.u = material.uniforms as Record<string, { value: never }>;
-    this.malha = new Mesh(new PlaneGeometry(420, 260, 210, 130).rotateX(-Math.PI / 2), material);
-    this.malha.position.set(10, 0, 140);
+    this.malha = new Mesh(
+      grade(cortes(-200, 220, -55, 85, 2, 7), cortes(10, 270, 40, 125, 2, 7)),
+      material,
+    );
     this.malha.name = 'mar';
   }
 

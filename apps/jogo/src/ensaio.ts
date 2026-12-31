@@ -5,11 +5,14 @@ import {
   Color,
   DirectionalLight,
   HemisphereLight,
+  Mesh,
   Object3D,
   PCFShadowMap,
   PerspectiveCamera,
   Scene,
+  Vector3,
   WebGLRenderer,
+  type BufferGeometry,
 } from 'three';
 import { carregarAcervo } from './arte/acervo.ts';
 import { FORMAS_SIMPLES } from './cena/mundo.ts';
@@ -86,7 +89,34 @@ function vitrine(
   return imagem;
 }
 
+/** Triângulos por malha à vista, para saber onde cortar. */
+function pesos(): string[] {
+  const { cena } = (palco as unknown as { mundo: { cena: Object3D } }).mundo;
+  const conta = new Map<string, number>();
+  cena.traverseVisible((o) => {
+    if (!(o instanceof Mesh)) return;
+    const g = o.geometry as BufferGeometry;
+    const n =
+      ((g.index ?? g.getAttribute('position')).count / 3) * ((o as { count?: number }).count ?? 1);
+    let dono: Object3D = o;
+    while (dono.parent && dono.parent !== cena && dono.parent.name !== 'arredores')
+      dono = dono.parent;
+    const nome = `${dono.name || dono.type}/${(o.material as { name?: string }).name ?? ''}${o.castShadow ? ' +sombra' : ''}`;
+    conta.set(nome, (conta.get(nome) ?? 0) + n);
+  });
+  return [...conta].sort((a, b) => b[1] - a[1]).map(([k, v]) => `${Math.round(v)} ${k}`);
+}
+
+/** Onde a câmera do último quadro ficou de verdade, depois das correções. */
+function camera(): Record<string, number[]> {
+  const c = (palco as unknown as { cine: { camera: PerspectiveCamera } }).cine.camera;
+  const mira = c.getWorldDirection(new Vector3());
+  return { posicao: c.position.toArray(), direcao: mira.toArray(), abertura: [c.fov] };
+}
+
 Object.assign(window, {
+  camera,
+  pesos,
   montar: (c: Cenario) => palco.montar(c),
   fotografar: (b: Batida, segundos: number) => palco.fotografar(b, segundos),
   vitrine,

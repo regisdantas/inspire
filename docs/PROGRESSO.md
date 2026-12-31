@@ -60,6 +60,12 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 25. **Interface do jogo some em 4 s**, mas fica acordada com o mouse ou o foco do teclado sobre os comandos.
 26. **"Uma cena" depois de uma pausa** termina a cena interrompida antes de avançar.
 27. **Nos testes o jogo desenha duas imagens por segundo** (`pressa` acima de 1): a placa simulada não acompanha a história acelerada.
+28. **Cenários sem textura:** a cor fica nos vértices e a pincelada é calculada na placa. Uma malha só leva tudo que é opaco, e o tipo de pintura (madeira, reboco, ferro...) viaja no alfa da cor. Por isso a casa inteira custa poucas chamadas de desenho.
+29. **Só o interior onde a cena está é desenhado** (nós `miolo` e `telhado` dos GLB); por fora ele some.
+30. **Imagem fixa anda no máximo 1,8 m** ao aproximar ou afastar. Com 20% da distância, a câmera da estrada passava por cima do carro.
+31. **Sombra do sol** cresce com a distância do plano e some aos poucos na borda. Antes terminava em um corte reto no chão.
+32. **Compressão da arte para a web não funde materiais:** eles só diferem no nome, e o `dedup` os juntava, apagando lâmpadas e o piso da escada do farol. Há teste para isso.
+33. **Qualidade baixa** tira o capim e a sombra das lâmpadas e usa metade da resolução na sombra do sol.
 
 ## Medições
 
@@ -108,6 +114,21 @@ Imagem 1280×720, qualidade média, placa simulada: serve para contar, não para
 | cozinha à vela, 3 pessoas | 308 (**acima da meta de 250**) | 130 a 211 mil |
 
 Cada pessoa de formas simples custa cerca de 25 malhas; os modelos finais devem resolver.
+
+### Jogo com a arte final (31/12/2026)
+
+Mesmas condições. "À vista" é o que a câmera desenha; "com sombras" soma os passes de sombra do sol e da lâmpada (dentro de casa, a do sol só é refeita ao entrar).
+
+| Cena | Chamadas | Triângulos à vista | Com sombras |
+|---|---|---|---|
+| varanda com o farol ao fundo, 2 pessoas | 133 | 339 mil | 792 mil |
+| vila vista do varandim | 138 | 334 mil | 597 mil |
+| cozinha, 2 pessoas | 113 | 308 mil | 692 mil |
+| varanda, 1 pessoa | 117 | 303 mil | 661 mil |
+| galpão, 2 pessoas | 78 | 203 mil | 501 mil |
+| varanda em qualidade baixa | 77 | 264 mil | 444 mil |
+
+Dentro das metas de 250 chamadas e 500 mil triângulos visíveis. A arte para a web pesa 6,1 MB, de 60 permitidos.
 
 ## Pendências do usuário
 

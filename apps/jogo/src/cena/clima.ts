@@ -10,6 +10,7 @@ import {
   HemisphereLight,
   LineSegments,
   Mesh,
+  ShaderChunk,
   ShaderMaterial,
   SphereGeometry,
   Vector3,
@@ -20,6 +21,23 @@ import type { Caixa } from './planta.ts';
 import type { Mar } from './mar.ts';
 
 type Luz = Ambiente['luz'];
+
+// A sombra do sol some aos poucos na borda da área calculada, em vez de acabar num corte reto.
+const FIM_DA_SOMBRA = 'return mix( 1.0, shadow, shadowIntensity );';
+{
+  const [antes, ...resto] = ShaderChunk.shadowmap_pars_fragment.split('float getPointShadow(');
+  ShaderChunk.shadowmap_pars_fragment = [
+    antes!.replaceAll(
+      FIM_DA_SOMBRA,
+      `vec2 daBorda = abs( shadowCoord.xy - 0.5 );
+       return mix( 1.0, shadow, shadowIntensity * ( 1.0 - smoothstep( 0.4, 0.5, max( daBorda.x, daBorda.y ) ) ) );`,
+    ),
+    ...resto,
+  ].join('float getPointShadow(');
+}
+
+/** Meia largura da área com sombra do sol, em metros: de perto é nítida; de longe, ampla. */
+const ALCANCES_DA_SOMBRA = [16, 28, 44] as const;
 
 export interface Paleta {
   alto: Color;
@@ -290,9 +308,37 @@ export class Clima {
     this.sol.shadow.bias = -0.0006;
     this.sol.shadow.normalBias = 0.04;
     const s = this.sol.shadow.camera;
-    [s.left, s.right, s.top, s.bottom, s.near, s.far] = [-16, 16, 16, -16, 1, 90];
+    [s.left, s.right, s.top, s.bottom, s.near, s.far] = [-16, 16, 16, -16, 1, 110];
     cena.fog = this.neblina;
     cena.add(this.ceu, this.hemisferio, this.emocao, this.sol, this.sol.target, this.chuva);
+  }
+
+  /**
+   * Entre quatro paredes o sol não alcança ninguém: a sombra dele é calculada uma vez,
+   * na entrada, em vez de a cada quadro.
+   */
+  prenderSombra(presa: boolean): void {
+    if (presa) this.alargarSombra(0);
+    this.sol.shadow.autoUpdate = !presa;
+    this.sol.shadow.needsUpdate = true;
+  }
+
+  engrossarSombra(sim: boolean): void {
+    const { shadow } = this.sol;
+    shadow.mapSize.setScalar(sim ? 1024 : 2048);
+    shadow.map?.dispose();
+    shadow.map = null;
+    shadow.needsUpdate = true;
+  }
+
+  /** `raio` é a distância que a cena mostra: a do alvo da câmera ou a do chão lá embaixo. */
+  alargarSombra(raio: number): void {
+    const alcance = ALCANCES_DA_SOMBRA.find((x) => x >= raio) ?? ALCANCES_DA_SOMBRA.at(-1)!;
+    const s = this.sol.shadow.camera;
+    if (s.right === alcance) return;
+    [s.left, s.right, s.top, s.bottom] = [-alcance, alcance, alcance, -alcance];
+    s.updateProjectionMatrix();
+    this.sol.shadow.needsUpdate = true;
   }
 
   definir(a: Ambiente, interior: boolean, abrigos: readonly Caixa[], imediato: boolean): void {
@@ -380,7 +426,7 @@ export class Clima {
     this.sol.color.copy(p.sol);
     this.sol.intensity = p.forcaSol + this.clarao * 3;
     this.sol.target.position.copy(foco);
-    this.sol.position.copy(foco).addScaledVector(p.direcao, 42);
+    this.sol.position.copy(foco).addScaledVector(p.direcao, 52);
     this.mar.colorir(p.fundo, p.raso, this.neblina.color, p.direcao, p.sol);
 
     const g = this.gotas;
