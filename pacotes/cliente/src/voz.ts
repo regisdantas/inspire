@@ -8,6 +8,8 @@ export interface PedidoDeVoz {
   modo: ModoDeVoz;
   /** Endereço de uma gravação que substitui a voz sintética. */
   audio?: string | null;
+  /** Avisa cada trecho quando a voz chega nele: a legenda anda junto. */
+  aoTrecho?: (trecho: string) => void;
 }
 
 /** Tudo o que fala passa por aqui. Trocar o motor de voz não muda o resto. */
@@ -32,6 +34,8 @@ const MODO: Record<ModoDeVoz, { volume: number; velocidade: number }> = {
 const LETRAS_POR_SEGUNDO = 14.5;
 const PAUSA_MS = 180;
 const MAXIMO_DO_TRECHO_MS = 12_000;
+/** O que cabe em três linhas de legenda. Só mensagens longas passam disso. */
+const LETRAS_NA_LEGENDA = 170;
 
 export function ritmoDe(voz: VozSintetica, modo: ModoDeVoz, velocidade: number): number {
   return velocidade * voz.ritmo * MODO[modo].velocidade;
@@ -41,12 +45,13 @@ export function estimarFala(texto: string, ritmo: number): number {
   return Math.round((texto.length / (LETRAS_POR_SEGUNDO * ritmo)) * 1000 + PAUSA_MS);
 }
 
-/** Corta em trechos curtos, de preferência na pontuação: o Chrome interrompe falas longas. */
+/**
+ * Corta em trechos curtos, de preferência na pontuação: o Chrome interrompe falas longas, e a
+ * legenda não pode cobrir a cena.
+ */
 export function dividirTexto(texto: string, ritmo: number, limite = MAXIMO_DO_TRECHO_MS): string[] {
-  const maximo = Math.max(
-    20,
-    Math.floor(((limite - PAUSA_MS) / 1000) * LETRAS_POR_SEGUNDO * ritmo),
-  );
+  const cabe = Math.floor(((limite - PAUSA_MS) / 1000) * LETRAS_POR_SEGUNDO * ritmo);
+  const maximo = Math.max(20, Math.min(LETRAS_NA_LEGENDA, cabe));
   const trechos: string[] = [];
   let resto = texto.trim();
   while (resto.length > maximo) {
@@ -104,6 +109,22 @@ export const dormir = (ms: number, sinal?: AbortSignal) =>
     sinal?.addEventListener('abort', fim);
   });
 
+/** Passa os trechos no tempo que cada um tomaria, repartindo a duração pelo tamanho deles. */
+async function lerEmSilencio(
+  p: PedidoDeVoz,
+  ritmo: number,
+  dura_ms: number,
+  sinal?: AbortSignal,
+): Promise<void> {
+  const trechos = dividirTexto(p.texto, ritmo);
+  const letras = trechos.reduce((s, t) => s + t.length, 0);
+  for (const trecho of trechos) {
+    if (sinal?.aborted) return;
+    p.aoTrecho?.(trecho);
+    await dormir((dura_ms * trecho.length) / letras, sinal);
+  }
+}
+
 /** Sem som: cada fala dura o tempo de ser lida. Usada nos testes e quando não há voz. */
 export class VozSilenciosa implements ServicoDeVoz {
   velocidade: number = VELOCIDADE.padrao;
@@ -116,7 +137,7 @@ export class VozSilenciosa implements ServicoDeVoz {
     return estimarFala(texto, ritmoDe(voz, modo, this.velocidade)) / this.aceleracao;
   }
   falar(p: PedidoDeVoz, sinal?: AbortSignal): Promise<void> {
-    return dormir(this.estimar(p), sinal);
+    return lerEmSilencio(p, ritmoDe(p.voz, p.modo, this.velocidade), this.estimar(p), sinal);
   }
   calar(): void {}
   async preparar(): Promise<void> {}
@@ -167,14 +188,15 @@ export class VozDoNavegador implements ServicoDeVoz {
 
   async falar(pedido: PedidoDeVoz, sinal?: AbortSignal): Promise<void> {
     if (sinal?.aborted) return;
+    const ritmo = ritmoDe(pedido.voz, pedido.modo, this.velocidade);
     if (!this.ligada || (!pedido.audio && !this.disponivel)) {
-      await dormir(this.estimar(pedido), sinal);
+      await lerEmSilencio(pedido, ritmo, this.estimar(pedido), sinal);
       return;
     }
-    if (pedido.audio && (await this.tocarGravacao(pedido.audio, sinal))) return;
-    const ritmo = ritmoDe(pedido.voz, pedido.modo, this.velocidade);
+    if (pedido.audio && (await this.tocarGravacao(pedido, pedido.audio, sinal))) return;
     for (const trecho of dividirTexto(pedido.texto, ritmo)) {
       if (sinal?.aborted) return;
+      pedido.aoTrecho?.(trecho);
       await this.dizer(trecho, pedido, ritmo, sinal);
     }
   }
@@ -208,7 +230,11 @@ export class VozDoNavegador implements ServicoDeVoz {
     });
   }
 
-  private async tocarGravacao(endereco: string, sinal?: AbortSignal): Promise<boolean> {
+  private async tocarGravacao(
+    pedido: PedidoDeVoz,
+    endereco: string,
+    sinal?: AbortSignal,
+  ): Promise<boolean> {
     const audio = new Audio(endereco);
     audio.volume = this.volume;
     this.gravacao = audio;
@@ -217,7 +243,8 @@ export class VozDoNavegador implements ServicoDeVoz {
     } catch {
       return false;
     }
-    await new Promise<void>((ok) => {
+    const acabou = new AbortController();
+    const fim = new Promise<void>((ok) => {
       audio.onended = () => ok();
       audio.onerror = () => ok();
       sinal?.addEventListener('abort', () => {
@@ -225,6 +252,12 @@ export class VozDoNavegador implements ServicoDeVoz {
         ok();
       });
     });
+    const dura = Number.isFinite(audio.duration)
+      ? audio.duration * 1000
+      : estimarFala(pedido.texto, pedido.voz.ritmo);
+    void lerEmSilencio(pedido, pedido.voz.ritmo, dura, acabou.signal);
+    await fim;
+    acabou.abort();
     this.gravacao = null;
     return true;
   }

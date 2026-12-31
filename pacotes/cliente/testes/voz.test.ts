@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import type { VozSintetica } from '@inspire/contratos';
-import { dividirTexto, escolherVoz, estimarFala, ritmoDe } from '../src/index.ts';
+import { dividirTexto, escolherVoz, estimarFala, ritmoDe, VozSilenciosa } from '../src/index.ts';
 
 const helena: VozSintetica = {
   genero: 'feminina',
@@ -56,5 +56,22 @@ describe('trechos e tempo', () => {
   it('o pensamento é mais lento que a fala', () => {
     expect(ritmoDe(helena, 'pensamento', 2)).toBeCloseTo(1.8);
     expect(ritmoDe(helena, 'fala', 2)).toBe(2);
+  });
+  it('a legenda recebe um trecho por vez, na ordem, e nenhum cobre a cena', async () => {
+    const voz = new VozSilenciosa();
+    voz.aceleracao = 1000;
+    const longo =
+      'Helena, é o pai. Não precisa ligar de volta, não. É que eu acendi a luz grande hoje. ' +
+      'O Tomé tá lá fora, cabeça-dura. Dez anos que eu não acendia, você precisava ver. ' +
+      'Lembrei de você pequena, contando o tempo entre um clarão e outro.';
+    const trechos: string[] = [];
+    const pedido = { voz: tome, modo: 'fala' as const, aoTrecho: (t: string) => trechos.push(t) };
+    await voz.falar({ ...pedido, texto: longo });
+    expect(trechos.length).toBeGreaterThan(1);
+    expect(trechos.join(' ')).toBe(longo);
+    for (const t of trechos) expect(t.length).toBeLessThanOrEqual(171);
+    trechos.length = 0;
+    await voz.falar({ ...pedido, texto: 'Tem café.' });
+    expect(trechos).toEqual(['Tem café.']);
   });
 });

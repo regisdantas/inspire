@@ -1,7 +1,7 @@
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '1';
+export const VERSAO = '2';
 
 export const EsquemaPensamentos = z.object({
   pensamentos: z.array(z.string()).min(1).max(3),
@@ -19,6 +19,8 @@ O QUE É UM PENSAMENTO AQUI
 - Não decide nem anuncia o que vai fazer.
 - Não descreve o que a outra pessoa sente por dentro: só o que dá para ver.
 - Mantém a voz dela. Quando o golpe é forte, o vocabulário de trabalho falha e a frase fica simples.
+- O corpo é notado quando muda. Se os pensamentos recentes já falaram dele, deixe-o de fora: a cabeça vai para outro lugar.
+- Não use as "Palavras gastas". Pule para outra coisa: um número, um nome, um cheiro, uma cena antiga, um detalhe do lugar em que ninguém reparou.
 - Se algo do corpo aparece "sem causa aparente", ela pode estranhar.
 
 ${ESTILO}

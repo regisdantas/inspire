@@ -220,9 +220,10 @@ export function entrarNaCena(
   mundo.cena = id;
   mundo.ticks_na_cena = 0;
   mundo.cena_nova = true;
-  if (cena.hora) {
-    mundo.relogio = Math.max(mundo.relogio, minutosDe(cena.hora, indice.mapa.ambiente.relogio));
-  }
+  const antes = mundo.relogio;
+  if (cena.hora)
+    mundo.relogio = Math.max(antes, minutosDe(cena.hora, indice.mapa.ambiente.relogio));
+  mundo.salto_da_cena = Math.round(mundo.relogio - antes);
   r.notas.push({ categoria: 'historia', personagem: null, texto: `Cena: ${cena.titulo}` });
   aplicarEntrada(indice, r, cena, sorteio);
 }

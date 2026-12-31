@@ -24,10 +24,17 @@ export interface Enquadramento {
   primeira_pessoa?: true;
 }
 
+/** Um objeto visto pela câmera: o meio dele, não o ponto em que se apoia. */
+export interface Volume {
+  centro: Vetor3;
+  /** Metade da maior medida, em metros. */
+  raio: number;
+}
+
 export interface Set {
   lugar: Cenario['lugares'][number];
   corpos: ReadonlyMap<string, Corpo>;
-  objetos: ReadonlyMap<string, Vetor3>;
+  objetos: ReadonlyMap<string, Volume>;
   protagonista: string;
   /** Com quem ela contracena: define o eixo da conversa. */
   parceiro: string | null;
@@ -101,6 +108,9 @@ const GIROS = [
 /** Mais perto que isto, um objeto visto pelos olhos dela vira uma mancha. */
 const VISTA_MINIMA = 0.55;
 
+/** Objeto grande pede distância, mas daqui para mais o detalhe deixa de ser detalhe. */
+const AFASTA_NO_MAXIMO = 2.1;
+
 /** Traduz o plano da Diretora em câmera, corrigindo parede no caminho e alvo perdido. */
 export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
   const heroi = set.corpos.get(set.protagonista)!;
@@ -109,7 +119,8 @@ export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
   const reserva = () => cameraFixa(set, corpo.peito);
   if (plano.angulo === 'geral') return reserva();
 
-  const objeto = plano.alvo === 'objeto' ? set.objetos.get(plano.alvo_id) : undefined;
+  const volume = plano.alvo === 'objeto' ? set.objetos.get(plano.alvo_id) : undefined;
+  const objeto = volume?.centro;
   if (plano.angulo === 'olhos') {
     const alvo =
       objeto ??
@@ -170,10 +181,8 @@ export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
       olhar: set.olhar ?? corpo.olhos,
     }[plano.alvo];
   const ehRosto = !objeto && ['rosto', 'olhos', 'personagem'].includes(plano.alvo);
-  const longe = objeto
-    ? detalhe
-      ? 0.95
-      : 1.8
+  const longe = volume
+    ? Math.max(detalhe ? 0.95 : 1.8, Math.min(volume.raio * 3.4, AFASTA_NO_MAXIMO))
     : detalhe
       ? plano.alvo === 'olhos'
         ? 0.8

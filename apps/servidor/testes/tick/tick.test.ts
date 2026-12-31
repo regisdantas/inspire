@@ -167,5 +167,11 @@ describe('episódio inteiro com a IA simulada', () => {
     expect(ultima!.numero).toBeGreaterThanOrEqual(50);
     expect(ultima!.numero).toBeLessThanOrEqual(90);
     expect((await repo.buscarSessao(s.id))?.situacao).toBe('encerrada');
+
+    // A noite passou entre a ressaca e o amanhecer: o que era urgente vira passado.
+    const decisoes = s.ia.vistos.filter((v) => v.agente === 'decisao').map((v) => v.entrada);
+    const antes = /## Antes, há cerca de \d+ horas .*\n\[r1\]/;
+    expect(decisoes[0]).not.toMatch(/## Antes, há/);
+    expect(decisoes.some((d) => antes.test(d))).toBe(true);
   }, 60_000);
 });

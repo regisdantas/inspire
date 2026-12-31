@@ -414,18 +414,19 @@ export class Palco implements Encenador {
     if (!p.texto) return;
     const dono = this.mundo?.cenario.personagens.find((x) => x.id === p.personagem);
     const tipo: Legenda['tipo'] = this.falada(p) ? (p.tipo as 'fala' | 'pensamento') : 'narracao';
-    const legenda: Legenda = {
-      tipo,
-      nome: tipo === 'fala' ? (dono?.nome ?? null) : null,
-      texto: p.texto,
+    let legenda: Legenda | null = null;
+    const mostrar = (texto: string) => {
+      legenda = { tipo, nome: tipo === 'fala' ? (dono?.nome ?? null) : null, texto };
+      tela.setState({ legenda });
     };
-    tela.setState({ legenda });
-    if (tipo === 'narracao') await this.esperar(this.leitura(p), sinal);
-    else {
+    if (tipo === 'narracao') {
+      mostrar(p.texto);
+      await this.esperar(this.leitura(p), sinal);
+    } else {
       const ator = p.personagem ? this.mundo?.atores.get(p.personagem) : undefined;
       this.som.sobVoz(tipo);
       if (tipo === 'fala') ator?.falar(true);
-      await this.voz.falar(this.pedidoDeVoz(p), sinal);
+      await this.voz.falar({ ...this.pedidoDeVoz(p), aoTrecho: mostrar }, sinal);
       ator?.falar(false);
       this.som.sobVoz(null);
     }

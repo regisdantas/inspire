@@ -21,13 +21,14 @@ import { tempo, vento } from '../arte/tinta-da-arte.ts';
 import { AtorSimples, type Ator } from './ator.ts';
 import { caminhar } from './caminho.ts';
 import { construirConjunto } from './cenarios.ts';
-import { Clima } from './clima.ts';
+import { Clima, forcaDaLuz } from './clima.ts';
 import { Mar } from './mar.ts';
 import { tinta } from './materiais.ts';
 import { Objetos, type FabricaDeModelos } from './objetos.ts';
-import type { Corpo, Set as Cena } from './planos.ts';
+import type { Corpo, Set as Cena, Volume } from './planos.ts';
 import {
   colisoesDe,
+  folhaFechada,
   plantaDe,
   type Caixa,
   type LuzFixa,
@@ -71,6 +72,8 @@ const LUZ_DE_OBJETO: Record<
   'objetos/celular': { cor: '#bcd6ea', intensidade: 0.8, alcance: 1.6, sobe: 0.1 },
 };
 interface Porta {
+  conjunto: string;
+  folha: Caixa;
   eixo: Object3D;
   vao: Vector3;
   abre: number;
@@ -83,11 +86,10 @@ function folhaSimples(p: Extract<Peca, { forma: 'porta' }>): Object3D {
   folha.castShadow = folha.receiveShadow = true;
   return folha;
 }
+/** Daqui para mais, a folha já deixa ver do outro lado. */
+const ENTREABERTA = 0.35;
 const PONTUAIS = 5;
-/**
- * Mais suave que a física: quem está debaixo da lâmpada ou perto da chama não estoura, e o canto
- * da sala não some.
- */
+/** Mais suave que a física, para o canto da sala não sumir. */
 const QUEDA_DA_LUZ = 1;
 const graus = (g: number) => (g * Math.PI) / 180;
 
@@ -344,11 +346,11 @@ export class Mundo {
     return { modelo: e?.modelo ?? o?.modelo ?? null, aceso: e?.aceso ?? false };
   }
 
-  posicaoDoObjeto(id: string): Vetor3 | null {
+  volumeDoObjeto(id: string): Volume | null {
     const o = this.objetos.de(id);
-    if (!o) return null;
-    if (!o.portador) return o.posicao;
-    return this.atores.get(o.portador)?.corpo().maos ?? null;
+    if (!o?.portador) return o?.volume ?? null;
+    const maos = this.atores.get(o.portador)?.corpo().maos;
+    return maos ? { centro: maos, raio: 0 } : null;
   }
 
   /** Ponto do mundo que alguém olha. */
@@ -361,7 +363,7 @@ export class Mundo {
           ? (this.atores.get(alvo.id)?.corpo().olhos ?? null)
           : null;
       case 'objeto':
-        return alvo.id ? this.posicaoDoObjeto(alvo.id) : null;
+        return alvo.id ? (this.volumeDoObjeto(alvo.id)?.centro ?? null) : null;
       case 'ponto': {
         const p = this.lugar.pontos.find((x) => x.id === alvo.id)?.posicao;
         return p ? [p[0], p[1] + 1.3, p[2]] : null;
@@ -401,22 +403,27 @@ export class Mundo {
       const a = this.atores.get(id);
       if (a?.raiz.visible) corpos.set(id, a.corpo());
     }
-    const objetos = new Map<string, Vetor3>();
+    const objetos = new Map<string, Volume>();
     const tapado: Caixa[] = [];
     for (const o of this.objetos.todos()) {
       if (o.tapa.length && this.lugarDe(o.lugar).conjunto === this.lugar.conjunto) {
         tapado.push(...o.tapa);
       }
-      const p = this.posicaoDoObjeto(o.id);
-      if (p) objetos.set(o.id, p);
+      const v = this.volumeDoObjeto(o.id);
+      if (v) objetos.set(o.id, v);
     }
+    const portas = this.portas
+      .filter(
+        (p) => p.conjunto === this.lugar.conjunto && Math.abs(p.eixo.rotation.y) < ENTREABERTA,
+      )
+      .map((p) => p.folha);
     return {
       lugar: this.comodo(),
       corpos,
       objetos,
       protagonista: this.cenario.protagonista,
       parceiro: this.parceiro && corpos.has(this.parceiro) ? this.parceiro : null,
-      colisoes: [...(this.colisoes.get(this.lugar.conjunto) ?? []), ...tapado],
+      colisoes: [...(this.colisoes.get(this.lugar.conjunto) ?? []), ...tapado, ...portas],
       olhar: this.olhar,
     };
   }
@@ -486,7 +493,7 @@ export class Mundo {
     );
     const maior = luzes.find((l) => l.fixa && l.posicao.distanceTo(centro) < l.alcance);
     const p = this.principal;
-    p.userData.alvo = maior ? maior.intensidade * 3.1 : 0;
+    p.userData.alvo = maior ? forcaDaLuz(maior.intensidade) * 3.1 : 0;
     p.shadow.autoUpdate = !!maior;
     if (maior) {
       p.color.set(maior.cor);
@@ -496,7 +503,9 @@ export class Mundo {
     }
     this.pontuais.forEach((luz, i) => {
       const l = luzes[i];
-      luz.userData.alvo = l ? l.intensidade * (l === maior ? 0.32 : 0.59) * (l.fixa ? 1 : 1.3) : 0;
+      luz.userData.alvo = l
+        ? forcaDaLuz(l.intensidade) * (l === maior ? 0.32 : 0.59) * (l.fixa ? 1 : 1.3)
+        : 0;
       if (!l) return;
       luz.color.set(l.cor);
       luz.position.copy(l.posicao);
@@ -506,7 +515,7 @@ export class Mundo {
   }
 
   private criarPortas(): Porta[] {
-    return Object.values(this.planta.conjuntos).flatMap((pecas) =>
+    return Object.entries(this.planta.conjuntos).flatMap(([conjunto, pecas]) =>
       pecas.flatMap((p): Porta[] => {
         if (p.forma !== 'porta') return [];
         const eixo = new Object3D();
@@ -515,7 +524,7 @@ export class Mundo {
         eixo.add(folha);
         this.cena.add(eixo);
         const vao = new Vector3(p.eixo[0] + p.largura / 2, p.eixo[1], p.eixo[2]);
-        return [{ eixo, vao, abre: graus(p.abre) }];
+        return [{ conjunto, folha: folhaFechada(p), eixo, vao, abre: graus(p.abre) }];
       }),
     );
   }

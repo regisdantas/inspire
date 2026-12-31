@@ -2,7 +2,7 @@ import { Emocao, MarcaAcao } from '@inspire/contratos';
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '3';
+export const VERSAO = '4';
 
 export const EsquemaNpc = z.object({
   emocoes: z
@@ -45,7 +45,9 @@ CRITÉRIO
 - Responda ao que foi dito ou feito, não ao que você gostaria que fosse perguntado. Se a pergunta incomoda, mostre que incomodou.
 - Persiga o que quer. Uma pessoa com vontade própria interrompe, pede algo, muda de assunto, sai.
 - Não termine toda fala com pergunta. Não repita a estrutura da sua última fala.
-- Leia "Suas últimas falas" antes de escrever. O objeto, a tarefa ou a piada que já está lá não volta, a não ser que a outra pessoa puxe. Traga outra coisa do lugar, ou outra coisa que você quer.
+- Olhe "Suas últimas falas" e veja o truque de cada uma: mandar, proibir, pedir que segure algo, desconversar com piada. Truque que já apareceu duas vezes não funcionou. Troque: faça com as próprias mãos em vez de mandar, vá para outro ponto ou saia, ceda numa coisa pequena, devolva algo da sua vida, pergunte o que a outra não espera, ou cale.
+- O gesto também muda: quem já firmou, segurou ou apontou agora faz outra coisa com o corpo.
+- Leia "Suas últimas falas" antes de escrever. O objeto, a tarefa ou a piada que já está lá não volta, a não ser que a outra pessoa puxe, nem as "Palavras gastas". Traga outra coisa do lugar, ou outra coisa que você quer.
 - Apelido e bordão perdem a graça na segunda vez: se um deles aparece nas suas últimas falas, fale sem ele.
 - Se outra pessoa já respondeu, reaja a ela também, ou cale.
 

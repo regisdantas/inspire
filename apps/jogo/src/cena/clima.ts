@@ -38,6 +38,15 @@ const FIM_DA_SOMBRA = 'return mix( 1.0, shadow, shadowIntensity );';
   ].join('float getPointShadow(');
 }
 
+/** Metros: lâmpada e chama têm corpo, então chegar bem perto não estoura ninguém. */
+const CORPO_DA_LUZ = 0.9;
+ShaderChunk.lights_pars_begin = ShaderChunk.lights_pars_begin.replace(
+  'pow( lightDistance, decayExponent )',
+  `pow( lightDistance + ${CORPO_DA_LUZ}, decayExponent )`,
+);
+/** Compensa o corpo da luz: a dois metros dela, a força é a pedida. */
+export const forcaDaLuz = (pedida: number) => pedida * (1 + CORPO_DA_LUZ / 2);
+
 /** Meia largura da área com sombra do sol, em metros: de perto é nítida; de longe, ampla. */
 const ALCANCES_DA_SOMBRA = [16, 28, 44] as const;
 
@@ -461,7 +470,7 @@ export class Clima {
       foco.z + (z * 1.2 - x * 1.5) / d,
     );
     const perto = 1 - suave(3, 9, camera.distanceTo(foco));
-    this.retrato.intensity = this.paleta.retrato * perto * (this.interior ? 0.3 : 1);
+    this.retrato.intensity = forcaDaLuz(this.paleta.retrato) * perto * (this.interior ? 0.3 : 1);
   }
 
   get forcaDoVento(): number {

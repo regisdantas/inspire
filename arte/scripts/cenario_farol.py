@@ -216,7 +216,7 @@ def lanterna(o):
             metal = k == 10  # a parede dos riscos de lápis
             chapa = 2.35 if metal else 0.55
             if not tem_porta:
-                o.bloco((0.03, 0, -0.02), (L - 0.03, chapa, 0.015), '#8b948c' if metal else '#7d8a86', 'esmalte' if metal else 'ferro', 0.006, 0.4)
+                o.bloco((0.03, 0, -0.02), (L - 0.03, chapa, 0.015), '#b7bdaf' if metal else '#7d8a86', 'esmalte' if metal else 'ferro', 0.006, 0.4)
                 for x in np.arange(0.1, L - 0.05, 0.15):
                     for y in (0.05, chapa - 0.05):
                         o.torno([(0.011, 0.0), (0.008, 0.006), (0.0, 0.008)], '#6d777a', 'ferro', 6, (x, y, 0.015), 'z')

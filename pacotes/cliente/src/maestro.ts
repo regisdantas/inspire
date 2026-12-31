@@ -45,6 +45,8 @@ interface EmCena {
 }
 
 const CONFERIR_A_CADA_MS = 200;
+/** Pausa mais longa entre duas partes: acima disso parece defeito, não respiração. */
+const RESPIRO_MAXIMO_MS = 1800;
 
 /** Fila de batidas: exibe na ordem, pede a próxima na hora certa e para onde mandarem. */
 export class Maestro {
@@ -57,6 +59,7 @@ export class Maestro {
   private tocando = false;
   private esperando = false;
   private pedida = 0;
+  private pedida_em = 0;
   private acordar: (() => void) | null = null;
   private corte = new AbortController();
   private readonly agora: () => number;
@@ -187,6 +190,8 @@ export class Maestro {
       }
       if (signal.aborted) return;
       cena.i += 1;
+      await this.respirar(cena);
+      if (signal.aborted) return;
     }
     if (cena.i < cena.grupos.length) return;
     this.atual = null;
@@ -202,11 +207,36 @@ export class Maestro {
   private pedirSeForHora(cena: EmCena, decorrido_ms: number): void {
     // No Passo, tudo para depois da cena: não há por que calcular adiante.
     if (this.modo !== 'corrida' || cena.batida.desfecho) return;
+    if (this.ritmo.horaDePedir(this.restante(cena, decorrido_ms))) this.pedirProxima();
+  }
+
+  private restante(cena: EmCena, decorrido_ms: number): number {
     const duracao = (g: Passo[]) => Math.max(0, ...g.map((p) => p.estimar()));
     const [atual, ...depois] = cena.grupos.slice(cena.i);
-    const restante =
-      Math.max(0, duracao(atual ?? []) - decorrido_ms) + depois.reduce((s, g) => s + duracao(g), 0);
-    if (this.ritmo.horaDePedir(restante)) this.pedirProxima();
+    return (
+      Math.max(0, duracao(atual ?? []) - decorrido_ms) + depois.reduce((s, g) => s + duracao(g), 0)
+    );
+  }
+
+  /**
+   * Se a próxima cena vai demorar mais que o resto desta, a espera se reparte em pausas entre as
+   * partes, em vez de virar um buraco no fim. Chegando a cena, a pausa acaba na hora.
+   */
+  private async respirar(cena: EmCena): Promise<void> {
+    const partes = cena.grupos.length - cena.i;
+    if (this.modo !== 'corrida' || !partes || this.pedida !== cena.batida.numero + 1) return;
+    if (this.guardadas.has(this.pedida)) return;
+    const calculo = this.ritmo.media_ms - (this.agora() - this.pedida_em);
+    const pausa = Math.min(RESPIRO_MAXIMO_MS, (calculo - this.restante(cena, 0)) / (partes + 1));
+    if (pausa < CONFERIR_A_CADA_MS) return;
+    await new Promise<void>((ok) => {
+      const relogio = setTimeout(ok, pausa);
+      this.acordar = () => {
+        clearTimeout(relogio);
+        ok();
+      };
+    });
+    this.acordar = null;
   }
 
   private pedirProxima(): void {
@@ -214,6 +244,7 @@ export class Maestro {
     const numero = (this.atual?.batida.numero ?? this.exibida) + 1;
     if (this.pedida === numero || this.guardadas.has(numero)) return;
     this.pedida = numero;
+    this.pedida_em = this.agora();
     this.l.pedir(numero);
   }
 

@@ -69,3 +69,29 @@ export function acertarGrafia<T>(dados: T): T {
   }
   return dados;
 }
+
+const VAZIAS = new Set(
+  (
+    'para pelo pela pelos pelas como mais mesmo mesma isso isto esse essa esses essas este esta aqui ' +
+    'dele dela deles delas quando onde quem qual porque ainda agora depois antes também cada nada tudo ' +
+    'você vocês minha minhas meus seus suas nossa nosso eles elas numa num sobre entre sem com até ' +
+    'está estou estava estão tenho tinha tem têm vou vai vamos foi fui era seria devia pode posso ' +
+    'fazer fica ficar disse dizer então muito muita pouco outra outro alguém ninguém coisa'
+  ).split(' '),
+);
+/** Porta e portas, aperta e apertou: o começo basta para saber que é a mesma palavra. */
+const raiz = (p: string) => p.slice(0, Math.max(4, Math.min(5, p.length - 1)));
+
+/** Palavras fortes que já estão em dois ou mais dos textos recentes, na forma mais nova. */
+export function palavrasGastas(textos: readonly string[], minimo = 2): string[] {
+  const vistas = new Map<string, { vezes: number; forma: string }>();
+  for (const t of textos) {
+    const doTexto = new Map(
+      [...palavras(t)].filter((p) => !VAZIAS.has(p)).map((p) => [raiz(p), p] as const),
+    );
+    for (const [r, forma] of doTexto) {
+      vistas.set(r, { vezes: (vistas.get(r)?.vezes ?? 0) + 1, forma });
+    }
+  }
+  return [...vistas.values()].filter((v) => v.vezes >= minimo).map((v) => v.forma);
+}

@@ -1,5 +1,6 @@
 import type { Cenario, Vetor3 } from '@inspire/contratos';
 import {
+  Box3,
   BoxGeometry,
   CapsuleGeometry,
   CatmullRomCurve3,
@@ -18,6 +19,7 @@ import {
 } from 'three';
 import { fundirTudo } from './fundir.ts';
 import { tinta, type OpcoesDeTinta } from './materiais.ts';
+import type { Volume } from './planos.ts';
 import type { Caixa } from './planta.ts';
 
 type Construtor = (aceso: boolean) => Object3D;
@@ -450,12 +452,12 @@ export interface ObjetoEmCena {
   /** Quem carrega, se alguém. */
   portador: string | null;
   posicao: Vetor3;
+  volume: Volume;
   lugar: string;
   /** O que ele esconde da câmera. */
   tapa: Caixa[];
 }
 
-/** Fábrica trocável: a arte final registra GLBs aqui, por id lógico. */
 /**
  * Objetos altos o bastante para esconder um rosto: a câmera desvia deles, quem anda não.
  * Caixas no espaço do modelo.
@@ -484,7 +486,15 @@ export function tapadoPor(modelo: string | null, posicao: Vetor3, rotacao: numbe
   });
 }
 
+/** Fábrica trocável: a arte final registra GLBs aqui, por id lógico. */
 export type FabricaDeModelos = (modelo: string, aceso: boolean) => Object3D | null;
+
+function volumeDe(raiz: Object3D, posicao: Vetor3): Volume {
+  const caixa = new Box3().setFromObject(raiz);
+  if (caixa.isEmpty()) return { centro: posicao, raio: 0 };
+  const medidas = caixa.getSize(new Vector3()).toArray();
+  return { centro: caixa.getCenter(new Vector3()).toArray(), raio: Math.max(...medidas) / 2 };
+}
 
 export class Objetos {
   readonly raiz = new Group();
@@ -529,6 +539,7 @@ export class Objetos {
       raiz,
       portador: v.portador,
       posicao,
+      volume: volumeDe(raiz, posicao),
       lugar: v.lugar ?? o.lugar,
       tapa: v.portador ? [] : tapadoPor(nome, posicao, o.rotacao),
       chave,

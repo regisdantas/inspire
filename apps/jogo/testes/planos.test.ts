@@ -5,7 +5,7 @@ import { livreAte, voltaCurta } from '../src/cena/geometria.ts';
 import { cameraFixa, enquadrar, escolherLado, serve } from '../src/cena/planos.ts';
 import { Cinegrafista } from '../src/cena/camera.ts';
 import type { Corpo } from '../src/cena/planos.ts';
-import { cenaEm, corpoEm, lugar, mapa } from './cenario.ts';
+import { cenaEm, corpoEm, lugar, mapa, planta } from './cenario.ts';
 
 const plano = (angulo: Plano['angulo'], alvo: Plano['alvo'], alvo_id = 'helena'): Plano => ({
   parte: 'p1',
@@ -44,6 +44,32 @@ describe('todo ponto do mapa dá bons planos', () => {
     expect(livreAte(q.posicao, q.alvo, cena.colisoes)).toBeGreaterThan(
       distancia(q.posicao, q.alvo) - 0.3,
     );
+  });
+});
+
+describe('porta fechada', () => {
+  it('quem está do lado de fora é filmado do lado de fora', () => {
+    const cena = cenaEm('varanda', ['porta']);
+    const { olhos } = cena.corpos.get('helena')!;
+    const porta = planta.conjuntos.casa!.find((p) => p.forma === 'porta')!;
+    const z = (porta as { eixo: Vetor3 }).eixo[2];
+    for (const angulo of ['medio', 'detalhe', 'ombro'] as const) {
+      const q = enquadrar(plano(angulo, 'personagem'), cena, escolherLado(cena));
+      expect(Math.sign(q.posicao[2] - z), angulo).toBe(Math.sign(olhos[2] - z));
+    }
+  });
+});
+
+describe('objeto em detalhe', () => {
+  it('mira o meio dele e recua se ele for grande', () => {
+    const cena = cenaEm('sala_lanterna', ['chegada']);
+    const objetos = cena.objetos as Map<string, { centro: Vetor3; raio: number }>;
+    objetos.set('pequeno', { centro: [60.6, 34.2, 11.2], raio: 0.1 });
+    objetos.set('grande', { centro: [60.6, 34.2, 11.2], raio: 0.6 });
+    const ver = (id: string) => enquadrar(plano('detalhe', 'objeto', id), cena, escolherLado(cena));
+    expect(ver('pequeno').alvo).toEqual([60.6, 34.2, 11.2]);
+    const longe = (id: string) => distancia(ver(id).posicao, ver(id).alvo);
+    expect(longe('grande')).toBeGreaterThan(longe('pequeno') * 1.3);
   });
 });
 

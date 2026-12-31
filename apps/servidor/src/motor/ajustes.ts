@@ -70,6 +70,8 @@ export const AJUSTES = {
   memoria: {
     curta_maximo: 20,
     curta_ticks: 12,
+    /** Minutos pulados entre cenas que separam "há pouco" de "antes". */
+    salto_que_separa: 60,
     recuperar: { memorias: 6, conhecimentos: 4, crencas: 4 },
     pontuacao: { semelhanca: 0.6, importancia: 0.2, recencia: 0.2 },
     /** Ticks até a recência cair pela metade. */

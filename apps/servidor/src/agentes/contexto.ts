@@ -25,6 +25,7 @@ import { exigir, type MapaIndexado } from '../motor/mapa-indexado.ts';
 import { curtas, type Recuperados } from '../motor/memoria.ts';
 import type { ItemPercebido, Percepcao } from '../motor/percepcao.ts';
 import { disposicaoDe } from '../motor/relacoes.ts';
+import { palavrasGastas } from './texto.ts';
 
 /** Referência citável em um contexto: o apelido curto que a IA vê e o que ele representa. */
 export interface Referencia {
@@ -114,16 +115,28 @@ export function contextoDe(quem: string, agente: NomeAgente, d: DadosContexto): 
   secao('O que lembra', itens('m', d.recuperados.memorias));
   const agora = new Set(p.acontecimentos.map((a) => a.descricao));
   const recentes = curtas(estado.itens[quem] ?? []).filter((i) => !agora.has(i.texto));
+  const vividas = recentes
+    .filter((i) => i.origem !== 'pensamento')
+    .map((i, n) => ({ i, linha: `${citavel(`r${n + 1}`, i.id, i.texto)} ${i.texto}` }));
+  const { tick, ticks_na_cena, salto_da_cena } = estado.mundo;
+  // Horas passaram entre as cenas: o que era urgente lá atrás não acontece mais agora.
+  const separa = salto_da_cena >= AJUSTES.memoria.salto_que_separa;
+  const deAntes = (i: ItemMente) => separa && i.criada_no_tick <= tick - ticks_na_cena;
+  secao(
+    `Antes, há cerca de ${horas(salto_da_cena)} (já acabou; as pessoas não estão mais naquela situação)`,
+    vividas.filter((v) => deAntes(v.i)).map((v) => v.linha),
+  );
   secao(
     'Há pouco, do mais antigo ao mais novo',
-    recentes
-      .filter((i) => i.origem !== 'pensamento')
-      .map((i, n) => `${citavel(`r${n + 1}`, i.id, i.texto)} ${i.texto}`),
+    vividas.filter((v) => !deAntes(v.i)).map((v) => v.linha),
   );
+  const pensados = recentes.filter((i) => i.origem === 'pensamento').map((i) => i.texto);
   secao(
     'Pensamentos recentes (não repetir)',
-    recentes.filter((i) => i.origem === 'pensamento').map((i) => `- ${i.texto}`),
+    pensados.map((t) => `- ${t}`),
   );
+  if (agente === 'pensamentos')
+    secao('Palavras gastas', palavrasGastas(pensados.slice(-6)).join(', '));
 
   // ---- agora
   secao('Onde está', [
@@ -157,13 +170,15 @@ export function contextoDe(quem: string, agente: NomeAgente, d: DadosContexto): 
       (d.marcantes ?? []).map((m) => `- ${m}`),
     );
   } else if (agente === 'npc') {
+    const ditas = recentes
+      .filter((i) => i.texto.startsWith('Eu disse'))
+      .slice(-4)
+      .map((i) => i.texto.replace(/^Eu disse[^:]*: /, ''));
     secao(
       'Suas últimas falas (não volte a elas)',
-      recentes
-        .filter((i) => i.texto.startsWith('Eu disse'))
-        .slice(-4)
-        .map((i) => `- ${i.texto.replace(/^Eu disse[^:]*: /, '')}`),
+      ditas.map((t) => `- ${t}`),
     );
+    secao('Palavras gastas', palavrasGastas(ditas).join(', '));
     secao('Como está por dentro (nunca diga em voz alta)', emocoesEmPalavras(eu.emocoes));
     secao(
       'Confiança nos outros',
@@ -220,6 +235,11 @@ export function contextoDe(quem: string, agente: NomeAgente, d: DadosContexto): 
   }
   if (d.correcao) secao('Corrija a resposta anterior', d.correcao);
   return { texto: secoes.join('\n\n'), refs };
+}
+
+function horas(minutos: number): string {
+  const h = Math.max(1, Math.round(minutos / 60));
+  return h === 1 ? 'uma hora' : `${h} horas`;
 }
 
 function emocoesEmPalavras(niveis: NiveisEmocao): string {

@@ -999,7 +999,7 @@ objetos:
   - id: marcas_na_parede
     nome: riscos na parede
     lugar: sala_lanterna
-    posicao: [62.1, 34.4, 8.5]
+    posicao: [61.79, 34.6, 8.21]
     estado_inicial: a_lapis
     descricao: riscos de lápis na parede de metal, com letras e datas
     detalhe: >-

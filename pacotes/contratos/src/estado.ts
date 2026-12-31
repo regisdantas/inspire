@@ -83,6 +83,8 @@ export const EstadoMundo = z.object({
   tick: z.number().int().min(0),
   cena: z.string(),
   ticks_na_cena: z.number().int().min(0),
+  /** Minutos que o relógio pulou ao entrar nesta cena. */
+  salto_da_cena: z.number().int().min(0).default(0),
   /** Minutos desde a meia-noite do primeiro dia da história. */
   relogio: z.number().int(),
   ambiente: Ambiente,

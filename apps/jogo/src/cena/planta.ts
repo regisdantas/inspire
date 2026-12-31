@@ -115,3 +115,9 @@ export function colisoesDe(planta: Planta, conjunto: string): Caixa[] {
     return [];
   });
 }
+
+/** Folha encostada no batente. Quem anda abre e passa; a câmera, não. */
+export function folhaFechada(p: Extract<Peca, { forma: 'porta' }>): Caixa {
+  const [x, y, z] = p.eixo;
+  return { min: [x, y, z - 0.04], max: [x + p.largura, y + p.altura, z + 0.04] };
+}

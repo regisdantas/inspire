@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { acertarGrafia, copiaGesto, semRepetir } from '../../src/agentes/texto.ts';
+import { acertarGrafia, copiaGesto, palavrasGastas, semRepetir } from '../../src/agentes/texto.ts';
 
 describe('texto da IA', () => {
   it('conserta cedilha antes de E e I, em qualquer campo, sem tocar no resto', () => {
@@ -22,5 +22,16 @@ describe('texto da IA', () => {
 
   it('tira só as frases já ditas', () => {
     expect(semRepetir('A luz apagou. Quem acendeu?', ['A luz apagou!'])).toBe('Quem acendeu?');
+  });
+
+  it('aponta a palavra forte que volta, mesmo flexionada, e ignora as que não dizem nada', () => {
+    expect(
+      palavrasGastas([
+        'O peito apertou. Ela não me deu um nome.',
+        'Meu peito ainda aperta, e agora isso.',
+        'Agora a lata está pela metade.',
+      ]),
+    ).toEqual(['peito', 'aperta']);
+    expect(palavrasGastas(['Tem café.'])).toEqual([]);
   });
 });

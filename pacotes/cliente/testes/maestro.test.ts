@@ -90,6 +90,24 @@ describe('Run', () => {
     expect(m.situacao).toMatchObject({ esperando: false, em_cena: 2 });
   });
 
+  it('se a próxima vai demorar, a espera se reparte entre as partes', async () => {
+    const { m, ditas } = montar();
+    for (let i = 0; i < 5; i++) m.ritmo.anotar(12_000);
+    m.tocar('corrida');
+    m.chegou(batida(1), 12_000);
+    // 9 s de cena para 12 s de cálculo: 1 s de pausa depois da primeira parte, e não 3 s no fim.
+    await passar(3900);
+    expect(ditas).toEqual(['1.0']);
+    await passar(200);
+    expect(ditas).toEqual(['1.0', '1.1']);
+    // Chegou durante a pausa: a cena segue na hora.
+    await passar(3000);
+    expect(ditas).toHaveLength(2);
+    m.chegou(batida(2), 12_000);
+    await passar(10);
+    expect(ditas).toHaveLength(4);
+  });
+
   it('para sozinho no fim do episódio', async () => {
     const { m, pedidos } = montar();
     m.tocar('corrida');

@@ -191,6 +191,7 @@ export function criarEstadoInicial(
       tick: 0,
       cena: mapa.cena_inicial,
       ticks_na_cena: 0,
+      salto_da_cena: 0,
       relogio: minutosDe(mapa.ambiente.relogio, mapa.ambiente.relogio),
       ambiente: { ...mapa.ambiente.inicial },
       objetos: Object.fromEntries(mapa.objetos.map((o) => [o.id, o.estado_inicial])),
