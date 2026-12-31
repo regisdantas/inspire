@@ -1,0 +1,141 @@
+.cena {
+  position: fixed;
+  inset: 0;
+  background: #000;
+}
+.cena:not([data-acordada='true']) {
+  cursor: none;
+}
+.quadro,
+.quadro canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+.interface {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0;
+  transition: opacity 0.7s;
+}
+.interface > * {
+  pointer-events: auto;
+}
+.cena[data-acordada='true'] .interface {
+  opacity: 1;
+  transition-duration: 0.2s;
+}
+.onde {
+  position: absolute;
+  top: 1.4rem;
+  left: 1.8rem;
+  font: 500 1.15rem/1.2 var(--serifa);
+  text-shadow: 0 1px 10px #000;
+  pointer-events: none;
+}
+.onde span {
+  color: var(--nevoa);
+  margin-left: 0.4rem;
+}
+.onde b {
+  color: var(--latao-forte);
+  margin-right: 0.7rem;
+}
+.legenda {
+  position: absolute;
+  left: 50%;
+  bottom: clamp(5.4rem, 13vh, 8.5rem);
+  transform: translateX(-50%);
+  width: min(46rem, calc(100% - 3rem));
+  text-align: center;
+  text-wrap: balance;
+  font: 500 clamp(1.25rem, 2.1vw, 1.75rem) / 1.32 var(--serifa);
+  text-shadow:
+    0 0 3px #000,
+    0 1px 14px rgb(0 0 0 / 0.95),
+    0 0 34px rgb(0 0 0 / 0.75);
+  pointer-events: none;
+}
+.legenda b {
+  display: block;
+  font: 700 1.05rem/1.5 var(--sem);
+  color: #ffd98c;
+}
+.legenda[data-tipo='pensamento'] {
+  font-style: italic;
+  font-weight: 400;
+  color: #d5e3e6;
+}
+.legenda[data-tipo='narracao'] {
+  font: 400 clamp(1rem, 1.4vw, 1.2rem) / 1.4 var(--sem);
+  color: #d0d6cf;
+}
+.cartao {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  text-align: center;
+  animation: surgir 2.1s both;
+  pointer-events: none;
+}
+.cartao h2 {
+  font: 800 clamp(2.2rem, 5.4vw, 4.2rem) / 1.05 var(--serifa);
+  letter-spacing: -0.01em;
+}
+.cartao p {
+  font: 400 italic 1.4rem/1.6 var(--serifa);
+  color: var(--nevoa);
+}
+@keyframes surgir {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  22%,
+  78% {
+    opacity: 1;
+    transform: none;
+  }
+  100% {
+    opacity: 0;
+  }
+}
+.comecar {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: 1.4rem;
+  background: radial-gradient(circle at center, rgb(8 18 22 / 0.72), rgb(8 18 22 / 0.35));
+}
+.comecar[data-nova='true'] {
+  background:
+    radial-gradient(circle at center, rgb(8 18 22 / 0.85), rgb(8 18 22 / 0.45)),
+    url('/abertura.webp') center / cover;
+}
+.comecar button {
+  font: 500 2rem/1 var(--serifa);
+  padding: 1.1rem 2.6rem;
+  background: var(--latao);
+  color: #1a1206;
+}
+.comecar button:hover {
+  background: var(--latao-forte);
+}
+.comecar p {
+  max-width: 26rem;
+  text-align: center;
+  font: 400 italic 1.2rem/1.45 var(--serifa);
+  color: #d5ddd6;
+}
+.sobre {
+  position: absolute;
+  inset: 0;
+  overflow: auto;
+  background: rgb(8 18 22 / 0.93);
+}

@@ -1,0 +1,76 @@
+.versoes {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(10.5rem, 1fr));
+  gap: 0.6rem;
+}
+.versoes button {
+  display: flex;
+  flex-direction: column;
+  text-align: left;
+  padding: 1rem 1.1rem 1.2rem;
+  border-top: 3px solid var(--linha);
+  background: rgb(15 33 41 / 0.72);
+  transition: background 0.2s;
+}
+.versoes button:hover {
+  background: rgb(23 48 59 / 0.9);
+}
+.versoes button[aria-checked='true'] {
+  border-color: var(--latao);
+  background: rgb(33 58 66 / 0.95);
+}
+.versoes strong {
+  display: block;
+  font: 500 1.45rem/1.2 var(--serifa);
+  margin-bottom: 0.35rem;
+}
+.versoes span {
+  color: var(--nevoa);
+  font-size: 0.98rem;
+  line-height: 1.35;
+}
+.tracos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(17rem, 1fr));
+  gap: 0.5rem 2.4rem;
+  margin: 2rem 0;
+}
+.tracos li {
+  display: grid;
+  grid-template-columns: 1fr auto 3.4rem;
+  align-items: center;
+  gap: 0.8rem;
+  min-height: 2rem;
+}
+.tracos em {
+  font: 400 italic 1rem/1 var(--serifa);
+  color: var(--nevoa);
+}
+.peso {
+  display: flex;
+  gap: 4px;
+}
+.peso > * {
+  width: 1.7rem;
+  height: 0.55rem;
+  background: var(--linha);
+}
+.peso > button {
+  height: 1.5rem;
+  background: linear-gradient(var(--linha), var(--linha)) center / 100% 0.55rem no-repeat;
+}
+.peso > [data-cheio='true'] {
+  background-color: var(--latao);
+}
+.peso > button[data-cheio='true'] {
+  background: linear-gradient(var(--latao), var(--latao)) center / 100% 0.55rem no-repeat;
+}
+.criar {
+  font: 500 1.4rem/1 var(--serifa);
+  padding: 1rem 1.8rem;
+  background: var(--latao);
+  color: #1a1206;
+}
+.criar:hover {
+  background: var(--latao-forte);
+}

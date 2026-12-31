@@ -1,0 +1,63 @@
+.capa {
+  position: fixed;
+  inset: 0;
+  overflow: auto;
+  background:
+    linear-gradient(90deg, rgb(8 18 22 / 0.92) 0%, rgb(8 18 22 / 0.72) 34%, transparent 68%),
+    url('/abertura.webp') center / cover,
+    var(--noite);
+}
+.capa[data-pagina='novo'],
+.capa[data-pagina='carregar'],
+.capa[data-pagina='configurar'] {
+  background:
+    linear-gradient(90deg, rgb(8 18 22 / 0.94), rgb(8 18 22 / 0.8)),
+    url('/abertura.webp') center / cover,
+    var(--noite);
+}
+.coluna {
+  min-height: 100%;
+  width: min(34rem, 100%);
+  padding: clamp(1.5rem, 6vw, 5.5rem);
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+}
+.episodio {
+  color: var(--latao-forte);
+  font-size: 1.05rem;
+}
+.coluna h1 {
+  font: 800 clamp(3rem, 7vw, 5.4rem) / 0.95 var(--serifa);
+  letter-spacing: -0.02em;
+  margin: 0.2rem 0 1rem;
+}
+.premissa {
+  max-width: 30rem;
+  color: var(--nevoa);
+  font-size: 1.1rem;
+}
+.coluna nav {
+  display: grid;
+  gap: 0.15rem;
+  margin-top: 2.4rem;
+}
+.coluna nav button {
+  text-align: left;
+  font: 500 1.6rem/1.3 var(--serifa);
+  padding: 0.35rem 0;
+  border-bottom: 1px solid transparent;
+  transition:
+    padding 0.25s,
+    color 0.25s;
+}
+.coluna nav button:hover,
+.coluna nav button:focus-visible {
+  color: var(--latao-forte);
+  padding-left: 0.7rem;
+}
+.coluna nav small {
+  display: block;
+  font: 400 0.95rem/1.3 var(--sem);
+  color: var(--nevoa);
+}

@@ -1,0 +1,74 @@
+:root {
+  --noite: #081216;
+  --mar: #0f2129;
+  --linha: #2b4a54;
+  --espuma: #ece6d6;
+  --nevoa: #a9b8b4;
+  --latao: #d8a64a;
+  --latao-forte: #f1c46b;
+  --brasa: #d9553b;
+  --serifa: 'Alegreya', Georgia, serif;
+  --sem: 'Alegreya Sans', 'Segoe UI', sans-serif;
+  color-scheme: dark;
+}
+
+* {
+  box-sizing: border-box;
+  scrollbar-color: var(--linha) transparent;
+  scrollbar-width: thin;
+}
+
+html,
+body,
+#raiz {
+  height: 100%;
+  margin: 0;
+}
+
+body {
+  background: var(--noite);
+  color: var(--espuma);
+  font: 500 17px/1.45 var(--sem);
+  overflow: hidden;
+}
+
+h1,
+h2,
+h3,
+p,
+ul {
+  margin: 0;
+  padding: 0;
+}
+ul {
+  list-style: none;
+}
+
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  cursor: pointer;
+  background: none;
+  border: 0;
+  padding: 0;
+}
+button:disabled {
+  cursor: not-allowed;
+  opacity: 0.4;
+}
+
+:focus-visible {
+  outline: 2px solid var(--latao-forte);
+  outline-offset: 3px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  * {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,84 @@
+.uuid {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0.3rem 0.8rem;
+  margin-bottom: 1.6rem;
+}
+.uuid label {
+  grid-column: 1 / -1;
+  color: var(--nevoa);
+  font-size: 0.95rem;
+}
+.uuid input {
+  background: rgb(15 33 41 / 0.8);
+  border: 1px solid var(--linha);
+  padding: 0.55rem 0.7rem;
+  min-width: 0;
+}
+.uuid button {
+  padding: 0 1.2rem;
+  border: 1px solid var(--latao);
+  color: var(--latao-forte);
+}
+.vazio {
+  color: var(--nevoa);
+}
+.lista > li {
+  padding: 1rem 0 1.1rem;
+  border-top: 1px solid var(--linha);
+}
+.lista h3 {
+  font: 500 1.4rem/1.25 var(--serifa);
+}
+.lista h3 span,
+.lista p {
+  color: var(--nevoa);
+}
+.lista h3 span {
+  font: 400 1.1rem/1.3 var(--sem);
+  margin-left: 0.4rem;
+}
+.lista code {
+  font:
+    0.78rem/1.4 ui-monospace,
+    monospace;
+  color: #7f979a;
+  user-select: all;
+}
+.acoes {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.3rem 1.2rem;
+  margin-top: 0.5rem;
+}
+.acoes button,
+.pontos button {
+  color: var(--latao-forte);
+  text-align: left;
+}
+.acoes button:hover,
+.pontos button:hover {
+  text-decoration: underline;
+}
+.acoes .perigo {
+  color: #ff9d85;
+}
+.pontos {
+  margin: 0.8rem 0 0 1rem;
+  border-left: 2px solid var(--linha);
+  padding-left: 1rem;
+  display: grid;
+  gap: 0.6rem;
+}
+.pontos li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  gap: 0 1rem;
+}
+.pontos small {
+  display: block;
+  color: var(--nevoa);
+}
+.pontos code {
+  grid-column: 1 / -1;
+}

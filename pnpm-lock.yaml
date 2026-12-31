@@ -206,6 +206,9 @@ importers:
       typescript-eslint:
         specifier: ^8.79.0
         version: 8.79.0(eslint@10.17.0)(typescript@6.0.3)
+      vite:
+        specifier: ^8.4.6
+        version: 8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.18)(yaml@2.9.1)
       vitest:
         specifier: ^5.1.2
         version: 5.1.2(@types/node@22.20.8)(vite@8.4.6(@types/node@22.20.8)(esbuild@0.28.2)(tsx@4.23.18)(yaml@2.9.1))
@@ -255,6 +258,12 @@ importers:
 
   apps/jogo:
     dependencies:
+      '@fontsource/alegreya':
+        specifier: ^6.0.1
+        version: 6.0.1
+      '@fontsource/alegreya-sans':
+        specifier: ^6.0.1
+        version: 6.0.1
       '@inspire/cliente':
         specifier: workspace:*
         version: link:../../pacotes/cliente
@@ -352,7 +361,7 @@ importers:
         version: link:../contratos
       zustand:
         specifier: ^5.1.1
-        version: 5.1.1
+        version: 5.1.1(@types/react@19.3.4)(react@19.3.1)
 
   pacotes/contratos:
     dependencies:
@@ -3765,8 +3774,6 @@ snapshots:
   yocto-queue@0.1.0: {}
 
   zod@4.6.7: {}
-
-  zustand@5.1.1: {}
 
   zustand@5.1.1(@types/react@19.3.4)(react@19.3.1):
     optionalDependencies:

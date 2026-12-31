@@ -37,12 +37,19 @@ export default defineConfig({
       env,
     },
     { command: tela('debug'), url: `http://localhost:${DEBUG}`, env },
+    { command: tela('jogo'), url: `http://localhost:${JOGO}`, env },
   ],
   projects: [
     {
       name: 'debug',
       testDir: 'apps/debug/e2e',
       use: { baseURL: `http://localhost:${DEBUG}` },
+    },
+    {
+      name: 'jogo',
+      testDir: 'apps/jogo/e2e',
+      // A placa de vídeo do teste é simulada por software: tela pequena, para sobrar máquina.
+      use: { baseURL: `http://localhost:${JOGO}`, viewport: { width: 1100, height: 620 } },
     },
   ],
 });
