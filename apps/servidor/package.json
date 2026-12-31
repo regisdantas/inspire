@@ -6,7 +6,6 @@
   "scripts": {
     "dev": "tsx watch src/principal.ts",
     "iniciar": "tsx src/principal.ts",
-    "build": "tsc -p .",
     "tipos": "tsc -p .",
     "banco:gerar": "drizzle-kit generate",
     "banco:migrar": "tsx scripts/migrar.ts",
