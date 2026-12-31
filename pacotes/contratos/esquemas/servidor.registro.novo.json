@@ -1,0 +1,210 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "registros": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string",
+            "format": "uuid",
+            "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "ordem": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "categoria": {
+            "type": "string",
+            "enum": [
+              "historia",
+              "percepcao",
+              "emocao",
+              "sensacao",
+              "pensamento",
+              "decisao",
+              "acao",
+              "fala",
+              "memoria",
+              "npc",
+              "gatilho",
+              "direcao",
+              "inspiracao",
+              "ia",
+              "sistema"
+            ]
+          },
+          "personagem": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "texto": {
+            "type": "string"
+          },
+          "decisao": {
+            "anyOf": [
+              {
+                "type": "object",
+                "properties": {
+                  "racionalidade": {
+                    "type": "number"
+                  },
+                  "opcoes": {
+                    "type": "array",
+                    "items": {
+                      "type": "object",
+                      "properties": {
+                        "tipo": {
+                          "type": "string"
+                        },
+                        "acao": {
+                          "type": "string"
+                        },
+                        "alvo": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "texto": {
+                          "type": "string"
+                        },
+                        "fala": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "intencao": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        },
+                        "coerencia": {
+                          "type": "number"
+                        },
+                        "motivos": {
+                          "type": "array",
+                          "items": {
+                            "type": "object",
+                            "properties": {
+                              "id": {
+                                "type": "string"
+                              },
+                              "texto": {
+                                "type": "string"
+                              }
+                            },
+                            "required": [
+                              "id",
+                              "texto"
+                            ],
+                            "additionalProperties": false
+                          }
+                        },
+                        "fatores": {
+                          "type": "object",
+                          "properties": {
+                            "coerencia": {
+                              "type": "number"
+                            },
+                            "temperamento": {
+                              "type": "number"
+                            },
+                            "instinto": {
+                              "type": "number"
+                            },
+                            "repeticao": {
+                              "type": "number"
+                            }
+                          },
+                          "required": [
+                            "coerencia",
+                            "temperamento",
+                            "instinto",
+                            "repeticao"
+                          ],
+                          "additionalProperties": false
+                        },
+                        "peso": {
+                          "type": "number"
+                        },
+                        "chance": {
+                          "type": "number"
+                        },
+                        "descartada_por": {
+                          "type": [
+                            "string",
+                            "null"
+                          ]
+                        }
+                      },
+                      "required": [
+                        "tipo",
+                        "acao",
+                        "alvo",
+                        "texto",
+                        "fala",
+                        "intencao",
+                        "coerencia",
+                        "motivos",
+                        "fatores",
+                        "peso",
+                        "chance",
+                        "descartada_por"
+                      ],
+                      "additionalProperties": false
+                    }
+                  },
+                  "sorteio": {
+                    "type": "number"
+                  },
+                  "escolhida": {
+                    "type": "integer",
+                    "minimum": -9007199254740991,
+                    "maximum": 9007199254740991
+                  }
+                },
+                "required": [
+                  "racionalidade",
+                  "opcoes",
+                  "sorteio",
+                  "escolhida"
+                ],
+                "additionalProperties": false
+              },
+              {
+                "type": "null"
+              }
+            ]
+          }
+        },
+        "required": [
+          "id",
+          "tick",
+          "ordem",
+          "categoria",
+          "personagem",
+          "texto",
+          "decisao"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "registros"
+  ],
+  "additionalProperties": false
+}

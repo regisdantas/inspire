@@ -1,0 +1,754 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mundo": {
+      "type": "object",
+      "properties": {
+        "tick": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "cena": {
+          "type": "string"
+        },
+        "ticks_na_cena": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        },
+        "relogio": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "ambiente": {
+          "type": "object",
+          "properties": {
+            "chuva": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "vento": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "mar": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "trovoada": {
+              "type": "boolean"
+            },
+            "temperatura": {
+              "type": "string",
+              "enum": [
+                "fria",
+                "amena",
+                "quente"
+              ]
+            },
+            "luz": {
+              "type": "string",
+              "enum": [
+                "tarde",
+                "crepusculo",
+                "noite",
+                "vela",
+                "tempestade",
+                "amanhecer"
+              ]
+            }
+          },
+          "required": [
+            "chuva",
+            "vento",
+            "mar",
+            "trovoada",
+            "temperatura",
+            "luz"
+          ],
+          "additionalProperties": false
+        },
+        "objetos": {
+          "type": "object",
+          "propertyNames": {
+            "type": "string"
+          },
+          "additionalProperties": {
+            "type": "string"
+          }
+        },
+        "observados": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "marcadores": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "apoios": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "pecas": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "gatilhos": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "segredos_revelados": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "acoes_recentes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "tick": {
+                "type": "integer",
+                "minimum": -9007199254740991,
+                "maximum": 9007199254740991
+              },
+              "tipo": {
+                "type": "string"
+              },
+              "acao": {
+                "type": "string"
+              },
+              "alvo": {
+                "type": [
+                  "string",
+                  "null"
+                ]
+              },
+              "novidade": {
+                "type": "boolean"
+              }
+            },
+            "required": [
+              "tick",
+              "tipo",
+              "acao",
+              "alvo",
+              "novidade"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "planos_recentes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "angulo": {
+                "type": "string"
+              },
+              "alvo": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "angulo",
+              "alvo"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "inspiracoes": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "type": "string",
+                "format": "uuid",
+                "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+              },
+              "emocao": {
+                "type": "string"
+              },
+              "forca_original": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "idade": {
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              }
+            },
+            "required": [
+              "id",
+              "emocao",
+              "forca_original",
+              "idade"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "final": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "cena_nova": {
+          "type": "boolean"
+        }
+      },
+      "required": [
+        "tick",
+        "cena",
+        "ticks_na_cena",
+        "relogio",
+        "ambiente",
+        "objetos",
+        "observados",
+        "marcadores",
+        "apoios",
+        "pecas",
+        "gatilhos",
+        "segredos_revelados",
+        "acoes_recentes",
+        "planos_recentes",
+        "inspiracoes",
+        "final",
+        "cena_nova"
+      ],
+      "additionalProperties": false
+    },
+    "relogio": {
+      "type": "string"
+    },
+    "personagens": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "temperamento": {
+            "type": "object",
+            "properties": {
+              "sensibilidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "impulsividade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "agressividade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "coragem": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "curiosidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "sociabilidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "empatia": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "reflexao": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "persistencia": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "required": [
+              "sensibilidade",
+              "impulsividade",
+              "agressividade",
+              "coragem",
+              "curiosidade",
+              "sociabilidade",
+              "empatia",
+              "reflexao",
+              "persistencia"
+            ],
+            "additionalProperties": false
+          },
+          "personalidade": {
+            "type": "object",
+            "properties": {
+              "confianca_nos_outros": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "seguranca_de_si": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "otimismo": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "honestidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "generosidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "responsabilidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "autocontrole": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "flexibilidade": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "independencia": {
+                "$ref": "#/$defs/__schema1"
+              }
+            },
+            "required": [
+              "confianca_nos_outros",
+              "seguranca_de_si",
+              "otimismo",
+              "honestidade",
+              "generosidade",
+              "responsabilidade",
+              "autocontrole",
+              "flexibilidade",
+              "independencia"
+            ],
+            "additionalProperties": false
+          },
+          "emocoes": {
+            "type": "object",
+            "properties": {
+              "alegria": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "ternura": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "esperanca": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "coragem": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "curiosidade": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "serenidade": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "tristeza": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "raiva": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "saudade": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "medo": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "aversao": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "culpa": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "alegria",
+              "ternura",
+              "esperanca",
+              "coragem",
+              "curiosidade",
+              "serenidade",
+              "tristeza",
+              "raiva",
+              "saudade",
+              "medo",
+              "aversao",
+              "culpa"
+            ],
+            "additionalProperties": false
+          },
+          "instintos": {
+            "type": "object",
+            "properties": {
+              "fugir": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "enfrentar": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "proteger": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "aproximar_se": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "esconder": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "paralisar": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "explorar": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "desabafar": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "fugir",
+              "enfrentar",
+              "proteger",
+              "aproximar_se",
+              "esconder",
+              "paralisar",
+              "explorar",
+              "desabafar"
+            ],
+            "additionalProperties": false
+          },
+          "sensacoes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "nome": {
+                  "type": "string",
+                  "enum": [
+                    "coracao_acelerado",
+                    "aperto_no_peito",
+                    "no_na_garganta",
+                    "frio_na_barriga",
+                    "calor_no_rosto",
+                    "maos_tremulas",
+                    "musculos_tensos",
+                    "respiracao_curta",
+                    "peso_no_corpo",
+                    "olhos_marejados",
+                    "arrepio",
+                    "corpo_leve",
+                    "frio",
+                    "calor",
+                    "pele_molhada",
+                    "vento_no_corpo",
+                    "barulho_ensurdecedor",
+                    "vista_ofuscada",
+                    "vertigem",
+                    "cansaco",
+                    "dor"
+                  ]
+                },
+                "intensidade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "causa": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "nome",
+                "intensidade",
+                "causa"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "estranhamento": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "confianca": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "posicao": {
+            "type": "object",
+            "properties": {
+              "lugar": {
+                "type": "string"
+              },
+              "ponto": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "lugar",
+              "ponto"
+            ],
+            "additionalProperties": false
+          },
+          "postura": {
+            "type": "string"
+          },
+          "fazendo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "ferimento": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "esforco": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "ticks_sem_causa": {
+            "type": "object",
+            "propertyNames": {
+              "type": "string"
+            },
+            "additionalProperties": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "temperamento",
+          "personalidade",
+          "emocoes",
+          "instintos",
+          "sensacoes",
+          "estranhamento",
+          "confianca",
+          "posicao",
+          "postura",
+          "fazendo",
+          "ferimento",
+          "esforco",
+          "ticks_sem_causa"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "itens": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "array",
+        "items": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string",
+              "format": "uuid",
+              "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+            },
+            "especie": {
+              "type": "string",
+              "enum": [
+                "curta",
+                "longa",
+                "crenca",
+                "conhecimento"
+              ]
+            },
+            "chave": {
+              "type": [
+                "string",
+                "null"
+              ]
+            },
+            "origem": {
+              "type": "string"
+            },
+            "texto": {
+              "type": "string"
+            },
+            "importancia": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "versao": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "trauma": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "gatilhos": {
+                      "type": "array",
+                      "items": {
+                        "type": "string"
+                      }
+                    },
+                    "instinto": {
+                      "type": "string",
+                      "enum": [
+                        "fugir",
+                        "enfrentar",
+                        "proteger",
+                        "aproximar_se",
+                        "esconder",
+                        "paralisar",
+                        "explorar",
+                        "desabafar"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "gatilhos",
+                    "instinto"
+                  ],
+                  "additionalProperties": false
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "criada_no_tick": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "lembrada_no_tick": {
+              "type": "integer",
+              "minimum": -9007199254740991,
+              "maximum": 9007199254740991
+            },
+            "expira_no_tick": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "encerrada_no_tick": {
+              "anyOf": [
+                {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "substitui_id": {
+              "anyOf": [
+                {
+                  "type": "string",
+                  "format": "uuid",
+                  "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+                },
+                {
+                  "type": "null"
+                }
+              ]
+            },
+            "motivo": {
+              "type": [
+                "string",
+                "null"
+              ]
+            }
+          },
+          "required": [
+            "id",
+            "especie",
+            "chave",
+            "origem",
+            "texto",
+            "importancia",
+            "versao",
+            "trauma",
+            "criada_no_tick",
+            "lembrada_no_tick",
+            "expira_no_tick",
+            "encerrada_no_tick",
+            "substitui_id",
+            "motivo"
+          ],
+          "additionalProperties": false
+        }
+      }
+    },
+    "efetivas": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "$ref": "#/$defs/__schema0"
+      }
+    },
+    "rotulos": {
+      "type": "object",
+      "propertyNames": {
+        "type": "string"
+      },
+      "additionalProperties": {
+        "type": "string"
+      }
+    }
+  },
+  "required": [
+    "mundo",
+    "relogio",
+    "personagens",
+    "itens",
+    "efetivas",
+    "rotulos"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "__schema1": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  }
+}

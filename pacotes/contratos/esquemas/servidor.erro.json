@@ -1,0 +1,36 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "codigo": {
+      "type": "string",
+      "enum": [
+        "mensagem_invalida",
+        "sessao_inexistente",
+        "fora_de_sessao",
+        "nao_e_condutor",
+        "tick_fora_de_ordem",
+        "tick_em_andamento",
+        "adiantado_demais",
+        "ia_indisponivel",
+        "limite_de_gasto",
+        "sessao_encerrada",
+        "mapa_mudou",
+        "so_debug",
+        "interno"
+      ]
+    },
+    "mensagem": {
+      "type": "string"
+    },
+    "tentar_de_novo": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "codigo",
+    "mensagem",
+    "tentar_de_novo"
+  ],
+  "additionalProperties": false
+}

@@ -1,0 +1,39 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "emocao": {
+      "type": "string",
+      "enum": [
+        "alegria",
+        "ternura",
+        "esperanca",
+        "coragem",
+        "curiosidade",
+        "serenidade",
+        "tristeza",
+        "raiva",
+        "saudade",
+        "medo",
+        "aversao",
+        "culpa"
+      ]
+    },
+    "intensidade": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "cooldown_ms": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    }
+  },
+  "required": [
+    "emocao",
+    "intensidade",
+    "cooldown_ms"
+  ],
+  "additionalProperties": false
+}

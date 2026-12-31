@@ -1,0 +1,32 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "numero": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "etapa": {
+      "type": "string",
+      "enum": [
+        "cenario",
+        "subconsciente",
+        "inconsciente",
+        "pensamentos",
+        "decisao",
+        "aprofundamento",
+        "execucao",
+        "npcs",
+        "retroalimentacao",
+        "direcao",
+        "batida"
+      ]
+    }
+  },
+  "required": [
+    "numero",
+    "etapa"
+  ],
+  "additionalProperties": false
+}

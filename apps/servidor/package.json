@@ -1,0 +1,39 @@
+{
+  "name": "@inspire/servidor",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "dev": "tsx watch src/principal.ts",
+    "iniciar": "tsx src/principal.ts",
+    "build": "tsc -p .",
+    "tipos": "tsc -p .",
+    "banco:gerar": "drizzle-kit generate",
+    "banco:migrar": "tsx scripts/migrar.ts",
+    "banco:semear": "tsx scripts/semear.ts",
+    "banco:zerar": "tsx scripts/zerar.ts",
+    "mapa:validar": "tsx scripts/validar-mapa.ts",
+    "teste:ia": "tsx testes/ia-real/sessao.ts"
+  },
+  "dependencies": {
+    "@fastify/static": "^11.0.0",
+    "@fastify/websocket": "^11.3.8",
+    "@inspire/contratos": "workspace:*",
+    "@langchain/core": "^1.5.7",
+    "@langchain/langgraph": "^1.8.2",
+    "drizzle-orm": "^0.45.4",
+    "fastify": "^5.12.10",
+    "openai": "^7.82.1",
+    "postgres": "^4.4.0",
+    "yaml": "^2.9.1",
+    "zod": "^4.6.7"
+  },
+  "devDependencies": {
+    "@electric-sql/pglite": "^0.6.4",
+    "@electric-sql/pglite-pgvector": "^0.2.0",
+    "@types/ws": "^8.18.2",
+    "drizzle-kit": "^0.31.11",
+    "tsx": "^4.23.18",
+    "ws": "^8.23.4"
+  }
+}

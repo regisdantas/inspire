@@ -1,0 +1,129 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "sessoes": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema0"
+          },
+          "mapa": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "temperamento": {
+            "type": "string"
+          },
+          "situacao": {
+            "type": "string",
+            "enum": [
+              "ativa",
+              "pausada",
+              "erro",
+              "encerrada"
+            ]
+          },
+          "cena": {
+            "type": "string"
+          },
+          "hora": {
+            "type": "string"
+          },
+          "tick": {
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "criada_em": {
+            "type": "string"
+          },
+          "atualizada_em": {
+            "type": "string"
+          },
+          "origem": {
+            "anyOf": [
+              {
+                "$ref": "#/$defs/__schema0"
+              },
+              {
+                "type": "null"
+              }
+            ]
+          },
+          "continuavel": {
+            "type": "boolean"
+          },
+          "salvamentos": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "nome": {
+                  "type": "string"
+                },
+                "tick": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "cena": {
+                  "type": "string"
+                },
+                "hora": {
+                  "type": "string"
+                },
+                "criado_em": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "nome",
+                "tick",
+                "cena",
+                "hora",
+                "criado_em"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "mapa",
+          "titulo",
+          "temperamento",
+          "situacao",
+          "cena",
+          "hora",
+          "tick",
+          "criada_em",
+          "atualizada_em",
+          "origem",
+          "continuavel",
+          "salvamentos"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "sessoes"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    }
+  }
+}

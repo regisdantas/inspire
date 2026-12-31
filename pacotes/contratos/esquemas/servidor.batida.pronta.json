@@ -1,0 +1,555 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "batida": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "cena": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "type": "string"
+            },
+            "titulo": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "id",
+            "titulo"
+          ],
+          "additionalProperties": false
+        },
+        "relogio": {
+          "type": "string"
+        },
+        "transicao": {
+          "type": "string",
+          "enum": [
+            "nenhuma",
+            "corte",
+            "passagem_de_tempo",
+            "escurecer"
+          ]
+        },
+        "ambiente": {
+          "type": "object",
+          "properties": {
+            "chuva": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "vento": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "mar": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 5
+            },
+            "trovoada": {
+              "type": "boolean"
+            },
+            "temperatura": {
+              "type": "string",
+              "enum": [
+                "fria",
+                "amena",
+                "quente"
+              ]
+            },
+            "luz": {
+              "type": "string",
+              "enum": [
+                "tarde",
+                "crepusculo",
+                "noite",
+                "vela",
+                "tempestade",
+                "amanhecer"
+              ]
+            },
+            "trilha": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "som": {
+              "type": "string"
+            },
+            "objetos": {
+              "type": "object",
+              "propertyNames": {
+                "type": "string"
+              },
+              "additionalProperties": {
+                "type": "string"
+              }
+            }
+          },
+          "required": [
+            "chuva",
+            "vento",
+            "mar",
+            "trovoada",
+            "temperatura",
+            "luz",
+            "trilha",
+            "som",
+            "objetos"
+          ],
+          "additionalProperties": false
+        },
+        "elenco": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "personagem": {
+                "type": "string"
+              },
+              "posicao": {
+                "$ref": "#/$defs/__schema1"
+              },
+              "postura": {
+                "type": "string"
+              },
+              "expressao": {
+                "$ref": "#/$defs/__schema2"
+              }
+            },
+            "required": [
+              "personagem",
+              "posicao",
+              "postura",
+              "expressao"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "partes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema3"
+          }
+        },
+        "planos": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "parte": {
+                "type": "string"
+              },
+              "angulo": {
+                "type": "string",
+                "enum": [
+                  "olhos",
+                  "ombro",
+                  "medio",
+                  "geral",
+                  "detalhe"
+                ]
+              },
+              "alvo": {
+                "type": "string",
+                "enum": [
+                  "rosto",
+                  "olhos",
+                  "maos",
+                  "bracos",
+                  "pes",
+                  "objeto",
+                  "personagem",
+                  "olhar"
+                ]
+              },
+              "alvo_id": {
+                "type": "string"
+              },
+              "movimento": {
+                "type": "string",
+                "enum": [
+                  "parada",
+                  "seguir",
+                  "aproximar",
+                  "afastar",
+                  "orbitar",
+                  "acompanhar_olhar",
+                  "na_mao"
+                ]
+              }
+            },
+            "required": [
+              "parte",
+              "angulo",
+              "alvo",
+              "alvo_id",
+              "movimento"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "corpo": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "sensacao": {
+                "type": "string",
+                "enum": [
+                  "coracao_acelerado",
+                  "aperto_no_peito",
+                  "no_na_garganta",
+                  "frio_na_barriga",
+                  "calor_no_rosto",
+                  "maos_tremulas",
+                  "musculos_tensos",
+                  "respiracao_curta",
+                  "peso_no_corpo",
+                  "olhos_marejados",
+                  "arrepio",
+                  "corpo_leve",
+                  "frio",
+                  "calor",
+                  "pele_molhada",
+                  "vento_no_corpo",
+                  "barulho_ensurdecedor",
+                  "vista_ofuscada",
+                  "vertigem",
+                  "cansaco",
+                  "dor"
+                ]
+              },
+              "intensidade": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "efeito": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "sensacao",
+              "intensidade",
+              "efeito"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "pulso": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "emocao": {
+                "type": "string",
+                "enum": [
+                  "alegria",
+                  "ternura",
+                  "esperanca",
+                  "coragem",
+                  "curiosidade",
+                  "serenidade",
+                  "tristeza",
+                  "raiva",
+                  "saudade",
+                  "medo",
+                  "aversao",
+                  "culpa"
+                ]
+              },
+              "cor": {
+                "type": "string"
+              },
+              "forca": {
+                "$ref": "#/$defs/__schema0"
+              }
+            },
+            "required": [
+              "emocao",
+              "cor",
+              "forca"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "desfecho": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "final": {
+                  "type": "string"
+                },
+                "titulo": {
+                  "type": "string"
+                },
+                "escolhas": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "aprendeu": {
+                  "type": "array",
+                  "items": {
+                    "type": "string"
+                  }
+                },
+                "crencas": {
+                  "type": "array",
+                  "items": {
+                    "type": "object",
+                    "properties": {
+                      "antes": {
+                        "type": "string"
+                      },
+                      "depois": {
+                        "type": [
+                          "string",
+                          "null"
+                        ]
+                      }
+                    },
+                    "required": [
+                      "antes",
+                      "depois"
+                    ],
+                    "additionalProperties": false
+                  }
+                }
+              },
+              "required": [
+                "final",
+                "titulo",
+                "escolhas",
+                "aprendeu",
+                "crencas"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        }
+      },
+      "required": [
+        "numero",
+        "cena",
+        "relogio",
+        "transicao",
+        "ambiente",
+        "elenco",
+        "partes",
+        "planos",
+        "corpo",
+        "pulso",
+        "desfecho"
+      ],
+      "additionalProperties": false
+    },
+    "calculo_ms": {
+      "type": "integer",
+      "minimum": -9007199254740991,
+      "maximum": 9007199254740991
+    },
+    "replay": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "batida",
+    "calculo_ms",
+    "replay"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {
+        "lugar": {
+          "type": "string"
+        },
+        "ponto": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "lugar",
+        "ponto"
+      ],
+      "additionalProperties": false
+    },
+    "__schema2": {
+      "type": "string",
+      "enum": [
+        "neutra",
+        "atenta",
+        "tensa",
+        "triste",
+        "terna",
+        "assustada",
+        "dura",
+        "sorriso",
+        "surpresa",
+        "dor",
+        "cansada"
+      ]
+    },
+    "__schema3": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "type": "string"
+        },
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "pensamento",
+            "fala",
+            "acao",
+            "evento",
+            "silencio"
+          ]
+        },
+        "personagem": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "texto": {
+          "type": "string"
+        },
+        "olhar": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "tipo": {
+                  "type": "string",
+                  "enum": [
+                    "personagem",
+                    "objeto",
+                    "ponto",
+                    "longe"
+                  ]
+                },
+                "id": {
+                  "type": [
+                    "string",
+                    "null"
+                  ]
+                }
+              },
+              "required": [
+                "tipo",
+                "id"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "animacao": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "expressao": {
+          "$ref": "#/$defs/__schema2"
+        },
+        "destino": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema1"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "objeto": {
+          "anyOf": [
+            {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "estado": {
+                  "type": "string"
+                }
+              },
+              "required": [
+                "id",
+                "estado"
+              ],
+              "additionalProperties": false
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "som": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "audio": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "inicio": {
+          "type": "string",
+          "enum": [
+            "apos_anterior",
+            "junto"
+          ]
+        },
+        "duracao_minima_ms": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 9007199254740991
+        }
+      },
+      "required": [
+        "id",
+        "tipo",
+        "personagem",
+        "texto",
+        "olhar",
+        "animacao",
+        "expressao",
+        "destino",
+        "objeto",
+        "som",
+        "audio",
+        "inicio",
+        "duracao_minima_ms"
+      ],
+      "additionalProperties": false
+    }
+  }
+}

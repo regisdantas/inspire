@@ -1,0 +1,41 @@
+{
+  "name": "inspire",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Novela 3D interativa sobre mente, corpo e alma",
+  "packageManager": "pnpm@12.26.0",
+  "engines": {
+    "node": ">=22.12"
+  },
+  "scripts": {
+    "banco:subir": "docker compose -f infra/compose.yaml up -d --wait",
+    "banco:descer": "docker compose -f infra/compose.yaml stop",
+    "banco:gerar": "pnpm --filter @inspire/servidor banco:gerar",
+    "banco:migrar": "pnpm --filter @inspire/servidor banco:migrar",
+    "banco:semear": "pnpm --filter @inspire/servidor banco:semear",
+    "banco:zerar": "pnpm --filter @inspire/servidor banco:zerar",
+    "dev": "pnpm --parallel --filter \"./apps/**\" dev",
+    "mapa:validar": "pnpm --filter @inspire/servidor mapa:validar",
+    "contratos:gerar": "pnpm --filter @inspire/contratos gerar",
+    "lint": "eslint . --cache --cache-location node_modules/.cache/eslint/ && prettier --check . --cache --log-level warn",
+    "formatar": "prettier --write . --log-level warn",
+    "tipos": "pnpm -r --parallel tipos",
+    "teste": "vitest run",
+    "teste:e2e": "playwright test",
+    "teste:ia": "pnpm --filter @inspire/servidor teste:ia",
+    "build": "pnpm --parallel --filter \"./apps/**\" build",
+    "verificar": "node infra/verificar.mjs"
+  },
+  "devDependencies": {
+    "@playwright/test": "^1.66.1",
+    "@types/node": "^22.20.8",
+    "eslint": "^10.17.0",
+    "prettier": "^3.10.3",
+    "tsx": "^4.23.18",
+    "typescript": "6.0.3",
+    "typescript-eslint": "^8.79.0",
+    "vitest": "^5.1.2",
+    "yaml": "^2.9.1"
+  }
+}

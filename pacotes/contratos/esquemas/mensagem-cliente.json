@@ -1,0 +1,1073 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "oneOf": [
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "mapas.listar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "sessoes.listar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "sessao.criar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "mapa": {
+              "type": "string"
+            },
+            "temperamento": {
+              "anyOf": [
+                {
+                  "type": "object",
+                  "properties": {
+                    "versao": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "versao"
+                  ]
+                },
+                {
+                  "type": "object",
+                  "properties": {
+                    "customizada": {
+                      "type": "object",
+                      "properties": {
+                        "sensibilidade": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "impulsividade": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "agressividade": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "coragem": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "curiosidade": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "sociabilidade": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "empatia": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "reflexao": {
+                          "$ref": "#/$defs/__schema2"
+                        },
+                        "persistencia": {
+                          "$ref": "#/$defs/__schema2"
+                        }
+                      },
+                      "required": [
+                        "sensibilidade",
+                        "impulsividade",
+                        "agressividade",
+                        "coragem",
+                        "curiosidade",
+                        "sociabilidade",
+                        "empatia",
+                        "reflexao",
+                        "persistencia"
+                      ]
+                    }
+                  },
+                  "required": [
+                    "customizada"
+                  ]
+                }
+              ]
+            }
+          },
+          "required": [
+            "mapa",
+            "temperamento"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "sessao.entrar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "sessao_id": {
+              "$ref": "#/$defs/__schema0"
+            },
+            "papel": {
+              "type": "string",
+              "enum": [
+                "jogo",
+                "debug"
+              ]
+            }
+          },
+          "required": [
+            "sessao_id",
+            "papel"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "sessao.reiniciar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "sessao_id": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "sessao_id"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "sessao.excluir"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "sessao_id": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "sessao_id"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "salvamento.criar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "nome": {
+              "type": "string",
+              "minLength": 1,
+              "maxLength": 80
+            }
+          },
+          "required": [
+            "nome"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "salvamento.carregar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "salvamento_id": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "salvamento_id"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "salvamento.excluir"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "salvamento_id": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "salvamento_id"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "conducao.assumir"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "conducao.soltar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "tick.pedir"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "numero_esperado": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "confirmar_gasto": {
+              "default": false,
+              "type": "boolean"
+            }
+          },
+          "required": [
+            "numero_esperado"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "batida.concluida"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "numero": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "duracao_ms": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "numero",
+            "duracao_ms"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "inspiracao.enviar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "emocao": {
+              "type": "string",
+              "enum": [
+                "alegria",
+                "ternura",
+                "esperanca",
+                "coragem",
+                "curiosidade",
+                "serenidade",
+                "tristeza",
+                "raiva",
+                "saudade",
+                "medo",
+                "aversao",
+                "culpa"
+              ]
+            },
+            "intensidade": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 5
+            }
+          },
+          "required": [
+            "emocao",
+            "intensidade"
+          ]
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "replay.pedir"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "type": "object",
+          "properties": {
+            "a_partir_de": {
+              "default": 1,
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            },
+            "ate": {
+              "type": "integer",
+              "minimum": 1,
+              "maximum": 9007199254740991
+            }
+          }
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    },
+    {
+      "type": "object",
+      "properties": {
+        "v": {
+          "type": "number",
+          "const": 1
+        },
+        "tipo": {
+          "type": "string",
+          "const": "contexto.exportar"
+        },
+        "id": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "sessao_id": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "em": {
+          "type": "string",
+          "format": "date-time",
+          "pattern": "^(?:(?:\\d\\d[2468][048]|\\d\\d[13579][26]|\\d\\d0[48]|[02468][048]00|[13579][26]00)-02-29|\\d{4}-(?:(?:0[13578]|1[02])-(?:0[1-9]|[12]\\d|3[01])|(?:0[469]|11)-(?:0[1-9]|[12]\\d|30)|(?:02)-(?:0[1-9]|1\\d|2[0-8])))T(?:(?:[01]\\d|2[0-3]):[0-5]\\d:[0-5]\\d(?:\\.\\d+)?(?:Z))$"
+        },
+        "resposta_a": {
+          "anyOf": [
+            {
+              "$ref": "#/$defs/__schema0"
+            },
+            {
+              "type": "null"
+            }
+          ]
+        },
+        "dados": {
+          "$ref": "#/$defs/__schema1"
+        }
+      },
+      "required": [
+        "v",
+        "tipo",
+        "id",
+        "sessao_id",
+        "em",
+        "resposta_a",
+        "dados"
+      ]
+    }
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "format": "uuid",
+      "pattern": "^([0-9a-fA-F]{8}-[0-9a-fA-F]{4}-[1-8][0-9a-fA-F]{3}-[89abAB][0-9a-fA-F]{3}-[0-9a-fA-F]{12}|00000000-0000-0000-0000-000000000000|ffffffff-ffff-ffff-ffff-ffffffffffff)$"
+    },
+    "__schema1": {
+      "type": "object",
+      "properties": {}
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  }
+}

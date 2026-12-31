@@ -1,0 +1,86 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mapa": {
+      "type": "string"
+    },
+    "temperamento": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "versao": {
+              "type": "string"
+            }
+          },
+          "required": [
+            "versao"
+          ]
+        },
+        {
+          "type": "object",
+          "properties": {
+            "customizada": {
+              "type": "object",
+              "properties": {
+                "sensibilidade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "impulsividade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "agressividade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "coragem": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "curiosidade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "sociabilidade": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "empatia": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "reflexao": {
+                  "$ref": "#/$defs/__schema0"
+                },
+                "persistencia": {
+                  "$ref": "#/$defs/__schema0"
+                }
+              },
+              "required": [
+                "sensibilidade",
+                "impulsividade",
+                "agressividade",
+                "coragem",
+                "curiosidade",
+                "sociabilidade",
+                "empatia",
+                "reflexao",
+                "persistencia"
+              ]
+            }
+          },
+          "required": [
+            "customizada"
+          ]
+        }
+      ]
+    }
+  },
+  "required": [
+    "mapa",
+    "temperamento"
+  ],
+  "$defs": {
+    "__schema0": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  }
+}

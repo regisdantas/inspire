@@ -1,0 +1,121 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "mapas": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "string"
+          },
+          "versao": {
+            "type": "string"
+          },
+          "titulo": {
+            "type": "string"
+          },
+          "episodio": {
+            "type": "string"
+          },
+          "premissa": {
+            "type": "string"
+          },
+          "protagonista": {
+            "type": "string"
+          },
+          "versoes": {
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "string"
+                },
+                "nome": {
+                  "type": "string"
+                },
+                "descricao": {
+                  "type": "string"
+                },
+                "temperamento": {
+                  "type": "object",
+                  "properties": {
+                    "sensibilidade": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "impulsividade": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "agressividade": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "coragem": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "curiosidade": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "sociabilidade": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "empatia": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "reflexao": {
+                      "$ref": "#/$defs/__schema0"
+                    },
+                    "persistencia": {
+                      "$ref": "#/$defs/__schema0"
+                    }
+                  },
+                  "required": [
+                    "sensibilidade",
+                    "impulsividade",
+                    "agressividade",
+                    "coragem",
+                    "curiosidade",
+                    "sociabilidade",
+                    "empatia",
+                    "reflexao",
+                    "persistencia"
+                  ],
+                  "additionalProperties": false
+                }
+              },
+              "required": [
+                "id",
+                "nome",
+                "descricao",
+                "temperamento"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "versao",
+          "titulo",
+          "episodio",
+          "premissa",
+          "protagonista",
+          "versoes"
+        ],
+        "additionalProperties": false
+      }
+    }
+  },
+  "required": [
+    "mapas"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "integer",
+      "minimum": 1,
+      "maximum": 3
+    }
+  }
+}

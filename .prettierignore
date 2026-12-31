@@ -1,0 +1,11 @@
+node_modules
+dist
+pnpm-lock.yaml
+pacotes/contratos/esquemas
+apps/servidor/migracoes
+apps/jogo/public
+arte
+*.md
+mapas
+test-results
+playwright-report

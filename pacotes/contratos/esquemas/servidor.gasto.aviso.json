@@ -1,0 +1,25 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "usd": {
+      "type": "number"
+    },
+    "aviso_usd": {
+      "type": "number"
+    },
+    "limite_usd": {
+      "type": "number"
+    },
+    "bloqueado": {
+      "type": "boolean"
+    }
+  },
+  "required": [
+    "usd",
+    "aviso_usd",
+    "limite_usd",
+    "bloqueado"
+  ],
+  "additionalProperties": false
+}

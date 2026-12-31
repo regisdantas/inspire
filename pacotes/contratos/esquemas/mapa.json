@@ -1,0 +1,2073 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "type": "object",
+  "properties": {
+    "esquema": {
+      "type": "number",
+      "const": 1
+    },
+    "id": {
+      "type": "string",
+      "pattern": "^[a-z0-9-]+$"
+    },
+    "versao": {
+      "type": "string",
+      "pattern": "^\\d+\\.\\d+\\.\\d+$"
+    },
+    "titulo": {
+      "type": "string"
+    },
+    "episodio": {
+      "type": "object",
+      "properties": {
+        "numero": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "titulo": {
+          "type": "string"
+        }
+      },
+      "required": [
+        "numero",
+        "titulo"
+      ],
+      "additionalProperties": false
+    },
+    "premissa": {
+      "type": "string"
+    },
+    "tema": {
+      "type": "string"
+    },
+    "limites_de_conteudo": {
+      "type": "string"
+    },
+    "ambiente": {
+      "type": "object",
+      "properties": {
+        "relogio": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "inicial": {
+          "type": "object",
+          "properties": {
+            "chuva": {
+              "$ref": "#/$defs/__schema1"
+            },
+            "vento": {
+              "$ref": "#/$defs/__schema2"
+            },
+            "mar": {
+              "$ref": "#/$defs/__schema3"
+            },
+            "trovoada": {
+              "$ref": "#/$defs/__schema4"
+            },
+            "temperatura": {
+              "$ref": "#/$defs/__schema5"
+            },
+            "luz": {
+              "$ref": "#/$defs/__schema6"
+            }
+          },
+          "required": [
+            "chuva",
+            "vento",
+            "mar",
+            "trovoada",
+            "temperatura",
+            "luz"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "relogio",
+        "inicial"
+      ],
+      "additionalProperties": false
+    },
+    "cena_inicial": {
+      "$ref": "#/$defs/__schema7"
+    },
+    "protagonista": {
+      "$ref": "#/$defs/__schema7"
+    },
+    "versoes_da_protagonista": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema8"
+      }
+    },
+    "ajustes_de_personalidade": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "atributo": {
+            "$ref": "#/$defs/__schema12"
+          },
+          "valor": {
+            "$ref": "#/$defs/__schema11"
+          },
+          "traco": {
+            "type": "string",
+            "enum": [
+              "confianca_nos_outros",
+              "seguranca_de_si",
+              "otimismo",
+              "honestidade",
+              "generosidade",
+              "responsabilidade",
+              "autocontrole",
+              "flexibilidade",
+              "independencia"
+            ]
+          },
+          "soma": {
+            "type": "integer",
+            "minimum": -2,
+            "maximum": 2
+          }
+        },
+        "required": [
+          "atributo",
+          "valor",
+          "traco",
+          "soma"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "lugares": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema13"
+      }
+    },
+    "objetos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "lugar": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "posicao": {
+            "$ref": "#/$defs/__schema14"
+          },
+          "rotacao": {
+            "default": 0,
+            "type": "number"
+          },
+          "estado_inicial": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "estados": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "additionalProperties": {
+              "type": "object",
+              "properties": {
+                "descricao": {
+                  "type": "string"
+                },
+                "detalhe": {
+                  "type": "string"
+                },
+                "portador": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "lugar": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "posicao": {
+                  "$ref": "#/$defs/__schema14"
+                },
+                "oculto": {
+                  "type": "boolean"
+                },
+                "modelo": {
+                  "type": "string"
+                },
+                "aceso": {
+                  "type": "boolean"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "detalhe": {
+            "type": "string"
+          },
+          "ao_observar": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema15"
+            }
+          },
+          "notado_por": {
+            "type": "object",
+            "propertyNames": {
+              "$ref": "#/$defs/__schema12"
+            },
+            "additionalProperties": {
+              "$ref": "#/$defs/__schema11"
+            }
+          },
+          "visivel_de": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "modelo": {
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "acoes": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "rotulo": {
+                  "type": "string"
+                },
+                "quando": {
+                  "$ref": "#/$defs/__schema18"
+                },
+                "marcas": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "type": "string",
+                    "enum": [
+                      "agressiva",
+                      "arriscada",
+                      "social",
+                      "cuidadosa",
+                      "insistente"
+                    ]
+                  }
+                },
+                "animacao": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "efeitos": {
+                  "default": [],
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema15"
+                  }
+                },
+                "resultado": {
+                  "type": "string"
+                },
+                "quem": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema7"
+                  }
+                }
+              },
+              "required": [
+                "id",
+                "rotulo",
+                "animacao",
+                "resultado"
+              ],
+              "additionalProperties": false
+            }
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "lugar",
+          "posicao",
+          "estado_inicial",
+          "estados",
+          "descricao",
+          "detalhe",
+          "modelo"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "personagens": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema20"
+      }
+    },
+    "conhecimentos": {
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "peso": {
+            "default": "alto",
+            "$ref": "#/$defs/__schema11"
+          },
+          "decisivo": {
+            "default": true,
+            "type": "boolean"
+          },
+          "onde_se_aprende": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema22"
+            }
+          },
+          "libera": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "por_reflexao": {
+            "type": "object",
+            "properties": {
+              "quando": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "lembranca": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "quando",
+              "lembranca"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "required": [
+          "id",
+          "texto",
+          "onde_se_aprende"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "pecas": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "nome": {
+            "type": "string"
+          },
+          "texto": {
+            "type": "string"
+          },
+          "dono": {
+            "$ref": "#/$defs/__schema7"
+          }
+        },
+        "required": [
+          "id",
+          "nome",
+          "texto",
+          "dono"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "apoios": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "nome": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "nome"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "marcadores": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "decisivo": {
+            "type": "string"
+          }
+        },
+        "required": [
+          "id",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "cenas": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema23"
+      }
+    },
+    "gatilhos": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "quando": {
+            "$ref": "#/$defs/__schema18"
+          },
+          "efeitos": {
+            "minItems": 1,
+            "type": "array",
+            "items": {
+              "$ref": "#/$defs/__schema15"
+            }
+          },
+          "prioridade": {
+            "default": 0,
+            "type": "integer",
+            "minimum": -9007199254740991,
+            "maximum": 9007199254740991
+          },
+          "uma_vez": {
+            "default": true,
+            "type": "boolean"
+          }
+        },
+        "required": [
+          "id",
+          "quando",
+          "efeitos"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "finais": {
+      "minItems": 1,
+      "type": "array",
+      "items": {
+        "$ref": "#/$defs/__schema27"
+      }
+    },
+    "sons": {
+      "default": [],
+      "type": "array",
+      "items": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "descricao": {
+            "type": "string"
+          },
+          "fala": {
+            "type": "object",
+            "properties": {
+              "personagem": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "audio": {
+                "type": "string"
+              }
+            },
+            "required": [
+              "personagem",
+              "texto"
+            ],
+            "additionalProperties": false
+          },
+          "evoca": {
+            "default": [],
+            "type": "array",
+            "items": {
+              "type": "string"
+            }
+          }
+        },
+        "required": [
+          "id",
+          "descricao"
+        ],
+        "additionalProperties": false
+      }
+    },
+    "interacoes_do_espectador": {
+      "type": "array",
+      "items": {
+        "type": "string",
+        "enum": [
+          "inspiracao"
+        ]
+      }
+    }
+  },
+  "required": [
+    "esquema",
+    "id",
+    "versao",
+    "titulo",
+    "episodio",
+    "premissa",
+    "tema",
+    "limites_de_conteudo",
+    "ambiente",
+    "cena_inicial",
+    "protagonista",
+    "versoes_da_protagonista",
+    "lugares",
+    "objetos",
+    "personagens",
+    "conhecimentos",
+    "cenas",
+    "finais",
+    "interacoes_do_espectador"
+  ],
+  "additionalProperties": false,
+  "$defs": {
+    "__schema0": {
+      "type": "string",
+      "pattern": "^([01]\\d|2[0-3]):[0-5]\\d$"
+    },
+    "__schema1": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "__schema2": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "__schema3": {
+      "type": "integer",
+      "minimum": 0,
+      "maximum": 5
+    },
+    "__schema4": {
+      "type": "boolean"
+    },
+    "__schema5": {
+      "type": "string",
+      "enum": [
+        "fria",
+        "amena",
+        "quente"
+      ]
+    },
+    "__schema6": {
+      "type": "string",
+      "enum": [
+        "tarde",
+        "crepusculo",
+        "noite",
+        "vela",
+        "tempestade",
+        "amanhecer"
+      ]
+    },
+    "__schema7": {
+      "type": "string",
+      "pattern": "^[a-z0-9_]+$"
+    },
+    "__schema8": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "temperamento": {
+          "$ref": "#/$defs/__schema9"
+        }
+      },
+      "required": [
+        "id",
+        "nome",
+        "descricao",
+        "temperamento"
+      ],
+      "additionalProperties": false
+    },
+    "__schema9": {
+      "type": "object",
+      "properties": {
+        "sensibilidade": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "impulsividade": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "agressividade": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "coragem": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "curiosidade": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "sociabilidade": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "empatia": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "reflexao": {
+          "$ref": "#/$defs/__schema10"
+        },
+        "persistencia": {
+          "$ref": "#/$defs/__schema10"
+        }
+      },
+      "required": [
+        "sensibilidade",
+        "impulsividade",
+        "agressividade",
+        "coragem",
+        "curiosidade",
+        "sociabilidade",
+        "empatia",
+        "reflexao",
+        "persistencia"
+      ],
+      "additionalProperties": false
+    },
+    "__schema10": {
+      "$ref": "#/$defs/__schema11"
+    },
+    "__schema11": {
+      "type": "string",
+      "enum": [
+        "baixo",
+        "médio",
+        "alto"
+      ]
+    },
+    "__schema12": {
+      "type": "string",
+      "enum": [
+        "sensibilidade",
+        "impulsividade",
+        "agressividade",
+        "coragem",
+        "curiosidade",
+        "sociabilidade",
+        "empatia",
+        "reflexao",
+        "persistencia"
+      ]
+    },
+    "__schema13": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "conjunto": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "limites": {
+          "type": "object",
+          "properties": {
+            "minimo": {
+              "$ref": "#/$defs/__schema14"
+            },
+            "maximo": {
+              "$ref": "#/$defs/__schema14"
+            }
+          },
+          "required": [
+            "minimo",
+            "maximo"
+          ],
+          "additionalProperties": false
+        },
+        "descricao": {
+          "type": "string"
+        },
+        "detalhe": {
+          "type": "string"
+        },
+        "ao_observar": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema15"
+          }
+        },
+        "pontos": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema17"
+          }
+        },
+        "saidas": {
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "para": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "ponto": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "rotulo": {
+                "type": "string"
+              },
+              "quando": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "minutos": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 9007199254740991
+              },
+              "esforco": {
+                "default": 0,
+                "type": "integer",
+                "minimum": 0,
+                "maximum": 5
+              }
+            },
+            "required": [
+              "para",
+              "ponto",
+              "rotulo"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "exposicao": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "altura": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "ruido": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "cameras": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema19"
+          }
+        },
+        "som": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "escuta": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "lugar": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "quando": {
+                "$ref": "#/$defs/__schema18"
+              }
+            },
+            "required": [
+              "lugar",
+              "quando"
+            ],
+            "additionalProperties": false
+          }
+        }
+      },
+      "required": [
+        "id",
+        "nome",
+        "conjunto",
+        "limites",
+        "descricao",
+        "detalhe",
+        "pontos",
+        "saidas",
+        "exposicao",
+        "altura",
+        "ruido",
+        "cameras",
+        "som"
+      ],
+      "additionalProperties": false
+    },
+    "__schema14": {
+      "type": "array",
+      "prefixItems": [
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        },
+        {
+          "type": "number"
+        }
+      ],
+      "items": false,
+      "minItems": 3,
+      "maxItems": 3
+    },
+    "__schema15": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "mudar_objeto": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "para": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "mudar_objeto",
+            "para"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ensinar": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "a": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema7"
+                },
+                {
+                  "type": "string",
+                  "const": "presentes"
+                }
+              ]
+            }
+          },
+          "required": [
+            "ensinar"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mover": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "para": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "ponto": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "mover",
+            "para"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "mudar_clima": {
+              "type": "object",
+              "properties": {
+                "chuva": {
+                  "$ref": "#/$defs/__schema1"
+                },
+                "vento": {
+                  "$ref": "#/$defs/__schema2"
+                },
+                "mar": {
+                  "$ref": "#/$defs/__schema3"
+                },
+                "trovoada": {
+                  "$ref": "#/$defs/__schema4"
+                },
+                "temperatura": {
+                  "$ref": "#/$defs/__schema5"
+                },
+                "luz": {
+                  "$ref": "#/$defs/__schema6"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "mudar_clima"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "tocar_som": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "tocar_som"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "fato_marcante": {
+              "type": "string",
+              "minLength": 1
+            }
+          },
+          "required": [
+            "fato_marcante"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "marcar": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "marcar"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "somar_apoio": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "somar_apoio"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ferir": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "nivel": {
+              "$ref": "#/$defs/__schema16"
+            }
+          },
+          "required": [
+            "ferir",
+            "nivel"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "revelar_peca": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "revelar_peca"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ir_para_cena": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "ir_para_cena"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "encerrar": {
+              "type": "boolean",
+              "const": true
+            }
+          },
+          "required": [
+            "encerrar"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema16": {
+      "type": "string",
+      "enum": [
+        "ausente",
+        "muito baixa",
+        "baixa",
+        "média",
+        "alta",
+        "muito alta"
+      ]
+    },
+    "__schema17": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "posicao": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "rotacao": {
+          "type": "number"
+        }
+      },
+      "required": [
+        "id",
+        "nome",
+        "posicao",
+        "rotacao"
+      ],
+      "additionalProperties": false
+    },
+    "__schema18": {
+      "anyOf": [
+        {
+          "type": "object",
+          "properties": {
+            "todas": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema18"
+              }
+            }
+          },
+          "required": [
+            "todas"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "qualquer": {
+              "minItems": 1,
+              "type": "array",
+              "items": {
+                "$ref": "#/$defs/__schema18"
+              }
+            }
+          },
+          "required": [
+            "qualquer"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "nao": {
+              "$ref": "#/$defs/__schema18"
+            }
+          },
+          "required": [
+            "nao"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cena": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "cena"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "ticks_na_cena": {
+              "type": "integer",
+              "minimum": 0,
+              "maximum": 9007199254740991
+            }
+          },
+          "required": [
+            "ticks_na_cena"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "relogio_a_partir_de": {
+              "$ref": "#/$defs/__schema0"
+            }
+          },
+          "required": [
+            "relogio_a_partir_de"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "objeto": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "estado": {
+              "anyOf": [
+                {
+                  "$ref": "#/$defs/__schema7"
+                },
+                {
+                  "minItems": 1,
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/$defs/__schema7"
+                  }
+                }
+              ]
+            }
+          },
+          "required": [
+            "objeto",
+            "estado"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "presente": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "lugar": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "presente"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "conhece": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "personagem": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "conhece"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "cre": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "personagem": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "cre"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "confianca": {
+              "type": "object",
+              "properties": {
+                "de": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "em": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "minimo": {
+                  "$ref": "#/$defs/__schema16"
+                },
+                "maximo": {
+                  "$ref": "#/$defs/__schema16"
+                }
+              },
+              "required": [
+                "de",
+                "em"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "confianca"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "peca_revelada": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "peca_revelada"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "marcador": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "marcador"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "temperamento": {
+              "type": "object",
+              "properties": {
+                "atributo": {
+                  "$ref": "#/$defs/__schema12"
+                },
+                "personagem": {
+                  "$ref": "#/$defs/__schema7"
+                },
+                "minimo": {
+                  "$ref": "#/$defs/__schema11"
+                },
+                "maximo": {
+                  "$ref": "#/$defs/__schema11"
+                }
+              },
+              "required": [
+                "atributo"
+              ],
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "temperamento"
+          ],
+          "additionalProperties": false
+        },
+        {
+          "type": "object",
+          "properties": {
+            "apoios": {
+              "type": "object",
+              "properties": {
+                "minimo": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "maximo": {
+                  "type": "integer",
+                  "minimum": -9007199254740991,
+                  "maximum": 9007199254740991
+                },
+                "tem": {
+                  "$ref": "#/$defs/__schema7"
+                }
+              },
+              "additionalProperties": false
+            }
+          },
+          "required": [
+            "apoios"
+          ],
+          "additionalProperties": false
+        }
+      ]
+    },
+    "__schema19": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "posicao": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "alvo": {
+          "$ref": "#/$defs/__schema14"
+        },
+        "abertura": {
+          "default": 45,
+          "type": "number",
+          "minimum": 15,
+          "maximum": 100
+        }
+      },
+      "required": [
+        "id",
+        "posicao",
+        "alvo"
+      ],
+      "additionalProperties": false
+    },
+    "__schema20": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "nome": {
+          "type": "string"
+        },
+        "papel": {
+          "type": "string",
+          "enum": [
+            "protagonista",
+            "npc",
+            "ausente"
+          ]
+        },
+        "idade": {
+          "type": "integer",
+          "minimum": -9007199254740991,
+          "maximum": 9007199254740991
+        },
+        "aparencia": {
+          "type": "string"
+        },
+        "ficha": {
+          "type": "string"
+        },
+        "voz": {
+          "type": "string"
+        },
+        "falas_de_exemplo": {
+          "type": "array",
+          "items": {
+            "type": "string"
+          }
+        },
+        "temperamento": {
+          "$ref": "#/$defs/__schema9"
+        },
+        "personalidade": {
+          "type": "object",
+          "properties": {
+            "confianca_nos_outros": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "seguranca_de_si": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "otimismo": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "honestidade": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "generosidade": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "responsabilidade": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "autocontrole": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "flexibilidade": {
+              "$ref": "#/$defs/__schema10"
+            },
+            "independencia": {
+              "$ref": "#/$defs/__schema10"
+            }
+          },
+          "required": [
+            "confianca_nos_outros",
+            "seguranca_de_si",
+            "otimismo",
+            "honestidade",
+            "generosidade",
+            "responsabilidade",
+            "autocontrole",
+            "flexibilidade",
+            "independencia"
+          ],
+          "additionalProperties": false
+        },
+        "emocoes_iniciais": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "type": "string",
+            "enum": [
+              "alegria",
+              "ternura",
+              "esperanca",
+              "coragem",
+              "curiosidade",
+              "serenidade",
+              "tristeza",
+              "raiva",
+              "saudade",
+              "medo",
+              "aversao",
+              "culpa"
+            ]
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema16"
+          }
+        },
+        "crencas": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "peso": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "abalada_por": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "object",
+                  "properties": {
+                    "quando": {
+                      "$ref": "#/$defs/__schema18"
+                    },
+                    "contradicao": {
+                      "type": "string"
+                    }
+                  },
+                  "required": [
+                    "quando",
+                    "contradicao"
+                  ],
+                  "additionalProperties": false
+                }
+              }
+            },
+            "required": [
+              "id",
+              "texto",
+              "peso"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "memorias": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "texto": {
+                "type": "string"
+              },
+              "importancia": {
+                "$ref": "#/$defs/__schema11"
+              },
+              "trauma": {
+                "type": "object",
+                "properties": {
+                  "gatilhos": {
+                    "minItems": 1,
+                    "type": "array",
+                    "items": {
+                      "$ref": "#/$defs/__schema21"
+                    }
+                  },
+                  "instinto": {
+                    "type": "string",
+                    "enum": [
+                      "fugir",
+                      "enfrentar",
+                      "proteger",
+                      "aproximar_se",
+                      "esconder",
+                      "paralisar",
+                      "explorar",
+                      "desabafar"
+                    ]
+                  }
+                },
+                "required": [
+                  "gatilhos",
+                  "instinto"
+                ],
+                "additionalProperties": false
+              }
+            },
+            "required": [
+              "id",
+              "texto",
+              "importancia"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "sabe": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema7"
+          }
+        },
+        "objetivos": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "texto": {
+                "type": "string"
+              },
+              "quando": {
+                "$ref": "#/$defs/__schema18"
+              }
+            },
+            "required": [
+              "texto"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "segredos": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "id": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "tipo": {
+                "type": "string",
+                "enum": [
+                  "segredo",
+                  "ensinamento"
+                ]
+              },
+              "texto": {
+                "type": "string"
+              },
+              "disposicao": {
+                "type": "object",
+                "properties": {
+                  "se_acolhido": {
+                    "$ref": "#/$defs/__schema18"
+                  },
+                  "sim": {
+                    "$ref": "#/$defs/__schema18"
+                  }
+                },
+                "additionalProperties": false
+              },
+              "vazamentos": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "type": "string"
+                }
+              },
+              "efeitos": {
+                "default": [],
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema15"
+                }
+              }
+            },
+            "required": [
+              "id",
+              "tipo",
+              "texto",
+              "disposicao"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "confianca": {
+          "default": {},
+          "type": "object",
+          "propertyNames": {
+            "$ref": "#/$defs/__schema7"
+          },
+          "additionalProperties": {
+            "$ref": "#/$defs/__schema16"
+          }
+        },
+        "rotina": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "a_partir_de": {
+                "$ref": "#/$defs/__schema0"
+              },
+              "lugar": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "ponto": {
+                "$ref": "#/$defs/__schema7"
+              },
+              "fazendo": {
+                "type": "string"
+              },
+              "animacao": {
+                "$ref": "#/$defs/__schema7"
+              }
+            },
+            "required": [
+              "a_partir_de",
+              "lugar",
+              "ponto",
+              "fazendo",
+              "animacao"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "inicio": {
+          "type": "object",
+          "properties": {
+            "lugar": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "ponto": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "lugar",
+            "ponto"
+          ],
+          "additionalProperties": false
+        },
+        "modelo": {
+          "type": [
+            "string",
+            "null"
+          ]
+        },
+        "voz_sintetica": {
+          "type": "object",
+          "properties": {
+            "genero": {
+              "type": "string",
+              "enum": [
+                "feminina",
+                "masculina"
+              ]
+            },
+            "preferidas": {
+              "type": "array",
+              "items": {
+                "type": "string"
+              }
+            },
+            "ritmo": {
+              "default": 1,
+              "type": "number",
+              "minimum": 0.5,
+              "maximum": 1.5
+            },
+            "filtro": {
+              "default": "nenhum",
+              "type": "string",
+              "enum": [
+                "nenhum",
+                "telefone"
+              ]
+            }
+          },
+          "required": [
+            "genero",
+            "preferidas"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "id",
+        "nome",
+        "papel",
+        "idade",
+        "aparencia",
+        "ficha",
+        "voz",
+        "falas_de_exemplo",
+        "modelo",
+        "voz_sintetica"
+      ],
+      "additionalProperties": false
+    },
+    "__schema21": {
+      "type": "string"
+    },
+    "__schema22": {
+      "type": "string"
+    },
+    "__schema23": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "ato": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 3
+        },
+        "lugares": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema7"
+          }
+        },
+        "hora": {
+          "$ref": "#/$defs/__schema0"
+        },
+        "minutos_por_tick": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "minimo": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "maximo": {
+          "type": "integer",
+          "minimum": 1,
+          "maximum": 9007199254740991
+        },
+        "tensao": {
+          "type": "integer",
+          "minimum": 0,
+          "maximum": 5
+        },
+        "em_jogo": {
+          "type": "string"
+        },
+        "entrada": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "type": "object",
+            "properties": {
+              "quando": {
+                "$ref": "#/$defs/__schema18"
+              },
+              "efeitos": {
+                "type": "array",
+                "items": {
+                  "$ref": "#/$defs/__schema15"
+                }
+              }
+            },
+            "required": [
+              "efeitos"
+            ],
+            "additionalProperties": false
+          }
+        },
+        "abertura": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema24"
+          }
+        },
+        "avancos": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema26"
+          }
+        },
+        "garantido": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema26"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "ato",
+        "lugares",
+        "minutos_por_tick",
+        "minimo",
+        "maximo",
+        "tensao",
+        "em_jogo"
+      ],
+      "additionalProperties": false
+    },
+    "__schema24": {
+      "type": "object",
+      "properties": {
+        "quando": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "partes": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema25"
+          }
+        }
+      },
+      "required": [
+        "partes"
+      ],
+      "additionalProperties": false
+    },
+    "__schema25": {
+      "type": "object",
+      "properties": {
+        "tipo": {
+          "type": "string",
+          "enum": [
+            "fala",
+            "acao",
+            "evento"
+          ]
+        },
+        "personagem": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "texto": {
+          "type": "string"
+        },
+        "animacao": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "som": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "camera": {
+          "type": "object",
+          "properties": {
+            "lugar": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "camera": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "lugar",
+            "camera"
+          ],
+          "additionalProperties": false
+        },
+        "mudar_objeto": {
+          "type": "object",
+          "properties": {
+            "id": {
+              "$ref": "#/$defs/__schema7"
+            },
+            "para": {
+              "$ref": "#/$defs/__schema7"
+            }
+          },
+          "required": [
+            "id",
+            "para"
+          ],
+          "additionalProperties": false
+        }
+      },
+      "required": [
+        "tipo",
+        "texto"
+      ],
+      "additionalProperties": false
+    },
+    "__schema26": {
+      "type": "object",
+      "properties": {
+        "quando": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "fato": {
+          "type": "string"
+        },
+        "efeitos": {
+          "default": [],
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema15"
+          }
+        },
+        "para": {
+          "$ref": "#/$defs/__schema7"
+        }
+      },
+      "additionalProperties": false
+    },
+    "__schema27": {
+      "type": "object",
+      "properties": {
+        "id": {
+          "$ref": "#/$defs/__schema7"
+        },
+        "titulo": {
+          "type": "string"
+        },
+        "quando": {
+          "$ref": "#/$defs/__schema18"
+        },
+        "imagem": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema24"
+          }
+        },
+        "gancho": {
+          "minItems": 1,
+          "type": "array",
+          "items": {
+            "$ref": "#/$defs/__schema24"
+          }
+        }
+      },
+      "required": [
+        "id",
+        "titulo",
+        "imagem",
+        "gancho"
+      ],
+      "additionalProperties": false
+    }
+  }
+}
