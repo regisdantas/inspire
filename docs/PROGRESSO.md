@@ -95,6 +95,7 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 57. **Plano de rosto é refeito se ela se vira**, quando a câmera passaria a mostrar a nuca.
 58. **Plano geral nunca perde Helena:** se ela está fora do quadro, a câmera do mapa se vira o mínimo até ela. No começo do píer, o plano mostrava só o mar.
 59. **Porta do quarto e degraus do farol tapam a câmera.** Aberta, a porta escondia quem acabava de entrar; do alto do caracol, só se viam os degraus.
+60. **Terceira câmera na varanda, do lado do mar**, porque na grade Helena ficava longe e atrás do esteio. Entre as câmeras do lugar, o jogo agora evita as que ficam a mais de 8,5 m dela. O mapa mudou, então sessões antigas só podem ser revistas.
 
 ## Medições
 
@@ -178,7 +179,7 @@ A Impetuosa mostrou os defeitos das decisões 47 a 54, e a Acolhedora já rodou 
 
 **Leitura das falas:** na segunda, Iara varia de assunto e de gesto, o aperto no peito saiu dos pensamentos, e o amanhecer já trata a ressaca como passado. Ainda voltam muito "doze segundos" e "um minuto e doze"; ficou assim, por serem pistas da história.
 
-**Não conferido com IA real:** as decisões 55 a 59 vieram das fotos da Acolhedora e de episódios simulados, e só foram vistas em fotos de cena, testes e simulação.
+**Não conferido com IA real:** as decisões 55 a 60 vieram das fotos da Acolhedora e de episódios simulados, e só foram vistas em fotos de cena, testes e simulação.
 
 ## Pendências do usuário
 

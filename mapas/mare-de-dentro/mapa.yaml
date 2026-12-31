@@ -77,6 +77,7 @@ lugares:
     cameras:
       - { id: geral, posicao: [-5.2, 10.2, 11.5], alvo: [1.5, 9, 5], abertura: 50 }
       - { id: farol_ao_fundo, posicao: [-5.6, 9.7, 9.8], alvo: [14, 12.6, 7.4], abertura: 48 }
+      - { id: do_mar, posicao: [7.6, 9.7, 10.4], alvo: [1.6, 9.1, 5], abertura: 46 }
 
   - id: cozinha
     nome: cozinha e corredor

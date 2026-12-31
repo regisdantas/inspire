@@ -400,6 +400,26 @@ const FOTOS: Foto[] = [
     objetos: { porta_quarto: 'arrombada', lampiao: 'quebrado' },
   },
   {
+    nome: 'geral-varanda-tarde',
+    lugar: 'varanda',
+    luz: 'crepusculo',
+    elenco: [
+      [H, 'grade', 'em_pe', 'atenta'],
+      ['iara', 'porta', 'em_pe', 'tensa'],
+    ],
+    plano: ['geral', 'personagem', H],
+  },
+  {
+    nome: 'geral-varanda-fim',
+    lugar: 'varanda',
+    luz: 'amanhecer',
+    elenco: [
+      [H, 'grade', 'em_pe', 'atenta'],
+      ['iara', 'banco', 'sentada', 'tensa'],
+    ],
+    plano: ['geral', 'personagem', H],
+  },
+  {
     nome: 'geral-pier',
     lugar: 'pier',
     luz: 'tempestade',

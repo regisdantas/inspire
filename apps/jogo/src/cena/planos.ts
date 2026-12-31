@@ -101,6 +101,9 @@ function giroAte(c: Set['lugar']['cameras'][number], foco: Vetor3): [number, num
   ];
 }
 
+/** Daqui em diante, uma pessoa vira um pontinho: outra câmera do lugar pode servir melhor. */
+const LONGE_M = 8.5;
+
 /** A câmera fixa do lugar que melhor enxerga a personagem, virada até ela se preciso. */
 export function cameraFixa(set: Set, foco: Vetor3): Enquadramento {
   const melhor = set.lugar.cameras
@@ -109,7 +112,9 @@ export function cameraFixa(set: Set, foco: Vetor3): Enquadramento {
       const visto = livreAte(c.posicao, foco, set.colisoes) >= d - 0.35;
       const vira = giroAte(c, foco);
       const falta = Math.hypot(...vira);
-      return { c, vira, nota: (visto ? 8 : 0) + (falta ? 0 : 4) - falta * 1.3 - i * 0.1 };
+      const longe = Math.max(0, d - LONGE_M) * 0.2;
+      const nota = (visto ? 8 : 0) + (falta ? 0 : 4) - falta * 1.3 - longe - i * 0.1;
+      return { c, vira, nota };
     })
     .sort((a, b) => b.nota - a.nota)[0];
   if (!melhor) return { posicao: soma(foco, [3, 1.5, 3]), alvo: foco, abertura: 50, segue: null };
