@@ -23,19 +23,25 @@ async function pausar(page: Page) {
   await expect(comandos(page).getByRole('button', { name: 'Uma cena' })).toBeEnabled();
 }
 
-test('do menu à cena: escolhe a Helena, começa e a história corre em 3D', async ({ page }) => {
-  await novoJogo(page);
-  await page.getByRole('button', { name: 'Começar' }).click();
-  await expect(cena(page)).toHaveAttribute('data-lugar', /.+/);
-  await expect.poll(() => batida(page), { timeout: 30_000 }).toBeGreaterThanOrEqual(3);
-  await expect
-    .poll(() => cena(page).getAttribute('data-triangulos').then(Number))
-    .toBeGreaterThan(1000);
-  await pausar(page);
-  await comandos(page).getByRole('button', { name: 'Menu' }).click();
-  await page.getByRole('button', { name: 'Sair para o menu' }).click();
-  await expect(page.getByRole('button', { name: /^Continuar\s?Cautelosa/ })).toBeVisible();
-});
+/** Sozinho: "Continuar" abre a sessão mais nova do servidor, que os outros testes também usam. */
+const SOZINHO = { lock: '-exclusive-' };
+test(
+  'do menu à cena: escolhe a Helena, começa e a história corre em 3D',
+  SOZINHO,
+  async ({ page }) => {
+    await novoJogo(page);
+    await page.getByRole('button', { name: 'Começar' }).click();
+    await expect(cena(page)).toHaveAttribute('data-lugar', /.+/);
+    await expect.poll(() => batida(page), { timeout: 30_000 }).toBeGreaterThanOrEqual(3);
+    await expect
+      .poll(() => cena(page).getAttribute('data-triangulos').then(Number))
+      .toBeGreaterThan(1000);
+    await pausar(page);
+    await comandos(page).getByRole('button', { name: 'Menu' }).click();
+    await page.getByRole('button', { name: 'Sair para o menu' }).click();
+    await expect(page.getByRole('button', { name: /^Continuar\s?Cautelosa/ })).toBeVisible();
+  },
+);
 
 /** "Uma cena" toca uma cena até o fim; depois de uma pausa no meio, termina a que parou. */
 async function umaCena(page: Page) {
