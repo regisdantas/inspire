@@ -52,7 +52,10 @@ export function atualizarEmocoes(entrada: {
       if (novo !== delta && !causa) causa = 'carga dos pensamentos recentes';
       delta = novo;
     }
-    const alimentada = minhas.length > 0 || entrada.rebote?.emocao === emocao;
+    const teto = entrada.choque ? 5 : Math.max(de, AJUSTES.emocao.teto_sem_choque);
+    if (delta > 0) delta = Math.max(0, Math.min(delta, teto - de));
+    // Bater no teto não alimenta: insistir na mesma dor também cansa, e ela assenta.
+    const alimentada = delta !== 0;
     let espera = alimentada ? 0 : (entrada.ticks_sem_causa[emocao] ?? 0) + 1;
     if (!alimentada && espera >= AJUSTES.emocao.ticks_para_acalmar) {
       const normal = entrada.normais[emocao];

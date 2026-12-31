@@ -7,8 +7,8 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 | Etapa | Estado |
 |---|---|
 | 1. Contratos, banco e mapa | concluída |
-| 2. Simulação e debug | em andamento |
-| 3. História assistível no debug | – |
+| 2. Simulação e debug | concluída |
+| 3. História assistível no debug | em andamento |
 | 4. Jogo com formas simples | – |
 | 5. Arte final | – |
 
@@ -23,6 +23,7 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 | Quando | O quê | US$ |
 |---|---|---|
 | 30/12/2026 | vetores iniciais do mapa | 0,00002 |
+| 31/12/2026 | 6 batidas, Cautelosa (primeira medição) | 0,01076 |
 
 ## Decisões
 
@@ -37,9 +38,26 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 9. **Várias marcas em uma ação** (chutar é agressiva e arriscada) entram no peso pela média, não pelo produto.
 10. **Preço do `gpt-6-luna`:** US$ 0,10 de entrada, 0,01 em cache e 0,50 de saída por milhão de tokens, conferido em rastreadores públicos. Modelo sem preço conhecido é cobrado por um teto alto.
 
+11. **Muito alta só em choque:** na primeira sessão real, culpa e saudade chegaram ao máximo em três batidas. Sem choque, a emoção própria agora para em alta, e insistir no teto não impede que ela assente.
+12. **Estado sempre lido do banco** antes de cada tick. Os itens da mente têm uma coluna `ordem`, para a memória curta não embaralhar ao recarregar.
+13. **Assumir a condução é sempre permitido:** a tela que assume tira a condução da outra, que para o Run. Só há um espectador.
+14. **O canal recusa páginas de fora** (cabeçalho `Origin` que não seja local), porque a chave da OpenAI está atrás dele.
+15. **Testes de tela** usam um servidor simulado e uma construção própria, em portas separadas (3190, 5181, 5191).
+
 ## Medições
 
-(a preencher na etapa 2)
+Primeira medição com `gpt-6-luna`, 31/12/2026, 6 batidas com um NPC em cena:
+
+| Agente | Latência média | Entrada (tokens) | Saída (tokens) |
+|---|---|---|---|
+| Inconsciente | 2,0 s | 2.382 | 248 |
+| Pensamentos | 0,8 s | 2.123 | 29 |
+| Decisão | 3,2 s | 3.209 | 446 |
+| NPC | 2,7 s | 2.887 | 272 |
+| Diretora | 1,5 s | 702 | 186 |
+| Reflexão | 2,2 s | 2.446 | 248 |
+
+Tick: 12,2 s em média, 16,4 s no pior caso (com reflexão). Gasto: US$ 0,0018 por batida, cerca de US$ 0,13 por episódio.
 
 ## Pendências do usuário
 

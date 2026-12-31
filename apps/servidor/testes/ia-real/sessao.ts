@@ -151,6 +151,7 @@ const gasto = chamadas.reduce((s, x) => s + x.custo_usd, 0);
 escrever(
   `\nTick: média ${(media(calculos) / 1000).toFixed(1)} s, pior ${(Math.max(0, ...calculos) / 1000).toFixed(1)} s. Gasto da sessão: US$ ${gasto.toFixed(5)}. Sessão: ${sessao_id}`,
 );
+await c.pedir('mapas.listar', {}, 'mapas.lista'); // esvazia a fila antes de fechar o banco
 if (o.roteiro) await writeFile(o.roteiro, linhas.join('\n') + '\n');
 c.fechar();
 await app.close();

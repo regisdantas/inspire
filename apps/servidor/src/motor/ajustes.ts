@@ -8,6 +8,8 @@ export const AJUSTES = {
     limite_por_tick: 1,
     /** Quanto pode mudar com trauma acionado ou evento marcante. */
     limite_em_choque: 2,
+    /** Sem choque, a emoção própria sobe até aqui. "Muito alta" fica para os golpes de verdade. */
+    teto_sem_choque: 4,
     /** Ticks sem causa nova até andar um nível em direção ao normal. */
     ticks_para_acalmar: 4,
     /** Nível a partir do qual duas emoções opostas viram conflito. */

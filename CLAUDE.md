@@ -4,7 +4,7 @@ Orientação para o Claude Code (claude.ai/code) neste repositório. Este arquiv
 
 ## 0. Estado atual
 
-**Etapa 1 concluída; a etapa 2 está em andamento (seção 19).** Já existem contratos, banco, motor puro, mapa completo e os comandos da seção 17. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
+**Etapas 1 e 2 concluídas; a etapa 3 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente` e o painel de debug. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
 
 | Vou trabalhar em | Ler |
 |---|---|
@@ -206,7 +206,7 @@ Um tick é um ciclo completo da protagonista e a reação dos NPCs presentes. O 
 ### 6.2 Emoções e sensações
 
 1. O agente Inconsciente recebe **todo o contexto**: acontecimentos, memória curta, traumas acionados, crenças, temperamento, personalidade, pensamentos recentes e inspiração. Ele propõe mudanças com a causa de cada uma.
-2. O código limita: no máximo 1 nível por emoção por tick, ou 2 em **choque**. Só há choque com trauma acionado ou evento marcado como `marcante`.
+2. O código limita: no máximo 1 nível por emoção por tick, ou 2 em **choque**. Só há choque com trauma acionado ou evento marcado como `marcante`. Sem choque, a emoção própria sobe no máximo até alta.
 3. O rebote muda no máximo uma emoção em 1 nível, conforme a carga dos pensamentos dos últimos 3 ticks.
 4. Sem nova causa por 4 ticks, a emoção anda 1 nível em direção ao normal do temperamento (ausente ou muito baixa).
 5. Emoções geram sensações do corpo, só pelas ligações da seção 5.7. O ambiente gera as outras nove.
@@ -284,7 +284,7 @@ Todos os números ficam em `motor/ajustes.ts`, com nome e comentário. Conhecime
 - Se o cálculo atrasar, a cena respira: câmera lenta no ambiente, mar, respiração. Nunca tela congelada.
 - **Pause** termina a parte atual e para. O tick já calculado fica guardado.
 
-Medição de 30/12/2026, com contexto de 1.700 tokens: cerca de 1,4 s por chamada sem raciocínio e 2,3 s com raciocínio baixo. Estimativa por tick: 9 a 11 s com um NPC, mais 2,3 s se houver aprofundamento ou segundo NPC. Medir de novo na etapa 2.
+Medição de 30/12/2026, com contexto de 1.700 tokens: cerca de 1,4 s por chamada sem raciocínio e 2,3 s com raciocínio baixo. Medição de 31/12/2026, com o tick completo e contextos de 2 a 3 mil tokens: 12 s em média com um NPC, até 16 s com aprofundamento.
 
 ---
 

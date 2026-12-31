@@ -57,6 +57,29 @@ describe('limites de emoção', () => {
     expect(r.emocoes.culpa).toBe(3);
   });
 
+  it('muito alta só em choque; insistir no teto não impede de assentar', () => {
+    let estado = { emocoes: niveis({ culpa: 3 }), ticks_sem_causa: {} as Record<string, number> };
+    const vistos: number[] = [];
+    for (let n = 0; n < 6; n++) {
+      const r = atualizarEmocoes({
+        ...base,
+        atuais: estado.emocoes,
+        ticks_sem_causa: estado.ticks_sem_causa,
+        propostas: [sobe('culpa', 1)],
+      });
+      estado = r;
+      vistos.push(r.emocoes.culpa);
+    }
+    expect(vistos).toEqual([4, 4, 4, 4, 3, 4]);
+    const golpe = atualizarEmocoes({
+      ...base,
+      choque: true,
+      atuais: niveis({ culpa: 4 }),
+      propostas: [sobe('culpa', 1)],
+    });
+    expect(golpe.emocoes.culpa).toBe(5);
+  });
+
   it('nunca passa de muito alta nem desce de ausente', () => {
     const r = atualizarEmocoes({
       ...base,

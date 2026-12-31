@@ -2,7 +2,7 @@ import { Instinto, MarcaAcao, TipoReacao } from '@inspire/contratos';
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '1';
+export const VERSAO = '2';
 
 export const EsquemaDecisao = z.object({
   reacoes: z
@@ -32,7 +32,7 @@ const CAMPOS = `CADA REAÇÃO TEM
   refletir: para e revê o que lembra, sabe e acredita, antes de agir.
 - acao: no impulso, o id exato de uma das "Ações possíveis". Nos outros tipos, "observar" ou "refletir".
 - alvo: a referência exata de um dos alvos daquela ação (pessoa:iara, ponto:janela, saida:varanda, objeto:mala), ou null se a ação não pede alvo. Em observar_fora, o que será observado, ou null para o ambiente todo.
-- gesto: o que se vê o corpo dela fazer, em terceira pessoa, até 12 palavras, sem dizer o que ela sente. Em memorizar, escreva aqui o que ela guarda, em primeira pessoa. Em raciocinar, o raciocínio dela.
+- gesto: o que se vê o corpo dela fazer, em terceira pessoa, até 12 palavras, sem dizer o que ela sente. Comece pelo verbo no presente, sem o nome dela: "Empurra o prato", "Abre a gaveta". Em memorizar, escreva aqui o que ela guarda, em primeira pessoa. Em raciocinar, o raciocínio dela.
 - fala: o que ela diz em voz alta, até 25 palavras, ou null. Obrigatória em falar. Outras ações também podem ter fala, se houver alguém para ouvir.
 - intencao: o impulso por trás (fugir, enfrentar, proteger, aproximar_se, esconder, paralisar, explorar, desabafar), ou null.
 - coerencia: de 1 a 5, o quanto combina com quem ela é e com o que quer agora. Dê notas diferentes entre si; 5 é raro.

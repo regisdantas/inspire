@@ -2,7 +2,7 @@ import { Emocao, MarcaAcao } from '@inspire/contratos';
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '1';
+export const VERSAO = '2';
 
 export const EsquemaNpc = z.object({
   emocoes: z
@@ -28,7 +28,7 @@ DEVOLVA
 - pensamento: o que passa pela cabeça dela, em primeira pessoa, até 18 palavras. Ninguém ouve.
 - acao: o id exato de uma das "Ações possíveis". Falar é uma opção, não uma obrigação.
 - alvo: a referência exata de um alvo daquela ação, ou null.
-- gesto: o que se vê o corpo dela fazer, em terceira pessoa, até 12 palavras, sem dizer o que sente.
+- gesto: o que se vê o corpo dela fazer, em terceira pessoa, até 12 palavras, sem dizer o que sente. Comece pelo verbo no presente, sem o nome dela: "Empurra o prato", "Abre a gaveta".
 - fala: o que ela diz, até 25 palavras, ou null. Obrigatória em falar.
 - marcas: até 2 entre agressiva, arriscada, social, cuidadosa, insistente.
 - confianca: se algo que a outra pessoa FEZ ou DISSE agora mudou a confiança, em quem (helena, iara ou tome), sentido e motivo. Vazio na maioria das vezes. Gesto concreto de cuidado, honestidade ou ajuda faz subir; mentira percebida, invasão ou grosseria faz descer.

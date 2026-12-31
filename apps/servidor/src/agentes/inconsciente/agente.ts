@@ -1,7 +1,7 @@
 import { Emocao, Instinto, SensacaoCorpo } from '@inspire/contratos';
 import { z } from 'zod';
 
-export const VERSAO = '1';
+export const VERSAO = '2';
 
 export const EsquemaInconsciente = z.object({
   instintos: z
@@ -38,7 +38,8 @@ DEVOLVA
 - instintos: até 3 impulsos deste instante, com nível de 1 a 5. Só os que a situação pede.
 - emocoes: só o que MUDOU agora, até 4. Cada mudança precisa de uma causa concreta: em causa_ref copie a referência entre colchetes do contexto (por exemplo: pessoa:iara, objeto:mala, fato:1, m2, c1, corpo do lugar: lugar:cozinha). Em porque, uma frase curta.
   Use niveis 1. Use 2 só se houver trauma acionado ou acontecimento marcante.
-  Se nada relevante aconteceu, devolva poucas mudanças ou nenhuma. Emoção também desce quando a cena acalma.
+  Subir exige um fato NOVO neste instante. O que já doía e continua igual não sobe de novo.
+  O comum é uma ou duas mudanças. Uma gentileza, uma tarefa com as mãos ou uma resposta honesta fazem a sombra descer e a luz subir; diga isso com sentido "desce" ou com a emoção oposta.
 - rebote: uma emoção que os pensamentos recentes estão alimentando ou gastando, ou null.
 - sensacoes: até 4 reações do corpo, coerentes com as emoções presentes, incluindo a inspiração ativa. Em causa_ref, a referência do que a pessoa acharia que causou isso, ou null se nada na cena explica. A inspiração nunca é causa: nesse caso use null.
 
