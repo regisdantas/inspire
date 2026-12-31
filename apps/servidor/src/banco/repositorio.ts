@@ -188,9 +188,13 @@ export function criarRepositorio(banco: Banco) {
         .select()
         .from(t.estados)
         .where(and(eq(t.estados.sessao_id, sessao_id), eq(t.estados.tick, tick))),
-      banco.select(semVetor(t.memorias)).from(t.memorias).where(vigente(t.memorias)),
-      banco.select(semVetor(t.crencas)).from(t.crencas).where(vigente(t.crencas)),
-      banco.select(semVetor(t.conhecimentos)).from(t.conhecimentos).where(vigente(t.conhecimentos)),
+      ...([t.memorias, t.crencas, t.conhecimentos] as const).map((x) =>
+        banco
+          .select(semVetor(x as typeof t.memorias))
+          .from(x)
+          .where(vigente(x))
+          .orderBy(asc(x.ordem)),
+      ),
     ]);
     if (!mundo) throw new Error(`Tick ${tick} não existe na sessão ${sessao_id}`);
     const itens: Record<string, ItemMente[]> = Object.fromEntries(pessoas.map((p) => [p.id, []]));
@@ -214,12 +218,9 @@ export function criarRepositorio(banco: Banco) {
         });
       }
     };
-    guardar('crenca', crencas);
+    guardar('crenca', crencas as LinhaDeItem[]);
     guardar(null, memorias as LinhaDeItem[]);
-    guardar('conhecimento', saberes);
-    for (const lista of Object.values(itens)) {
-      lista.sort((a, b) => a.criada_no_tick - b.criada_no_tick || a.id.localeCompare(b.id));
-    }
+    guardar('conhecimento', saberes as LinhaDeItem[]);
     const personagens: Record<string, EstadoPersonagem> = {};
     for (const p of pessoas) {
       const e = corpos.find((c) => c.personagem === p.id);
@@ -275,18 +276,19 @@ export function criarRepositorio(banco: Banco) {
             .where(and(eq(tabela.sessao_id, sessao_id), inArray(tabela.id, ids)));
         }
       }
-      // Item reforçado ou renovado mantém o texto: reaproveita o vetor que já existe.
       await inserirItens(tx, sessao_id, criados, dados.vetores);
+      // Nova versão herda o lugar na fila e, se o texto é o mesmo, o vetor que já existe.
       for (const { item } of criados) {
-        if (!item.substitui_id || dados.vetores.has(item.texto) || item.especie === 'curta')
-          continue;
+        if (!item.substitui_id) continue;
         const tabela = tabelaDe(item.especie);
         await tx.execute(sql`
-          update ${tabela} as novo set embedding = velho.embedding
+          update ${tabela} as novo set
+            ordem = velho.ordem,
+            embedding = case when velho.texto = novo.texto
+              then coalesce(novo.embedding, velho.embedding) else novo.embedding end
           from ${tabela} as velho
           where novo.sessao_id = ${sessao_id} and novo.id = ${item.id}
-            and velho.sessao_id = ${sessao_id} and velho.id = ${item.substitui_id}
-            and velho.texto = novo.texto`);
+            and velho.sessao_id = ${sessao_id} and velho.id = ${item.substitui_id}`);
       }
       if (dados.registros.length) {
         await tx.insert(t.eventos).values(dados.registros.map((r) => ({ ...r, sessao_id })));
@@ -518,6 +520,7 @@ export function criarRepositorio(banco: Banco) {
         'encerrada_no_tick',
         'substitui_id',
         'motivo',
+        'ordem',
         'embedding',
       ];
       const reabrir = {

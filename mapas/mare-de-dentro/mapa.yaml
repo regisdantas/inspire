@@ -678,12 +678,8 @@ objetos:
         quando: { objeto: pagina_diario, estado: com_helena }
         marcas: [arriscada]
         animacao: ler
-        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { marcar: leu_a_pagina }]
-        resultado: >-
-          A letra do pai: "14 de junho, 22h50. Vento sul, mar crescendo. Tomé saiu às dez para as dez,
-          contra a bandeira, por causa do dinheiro que deve. Acendi a grande à mão. Liguei para Helena
-          às 22h41. Não atendeu. Deixei recado. Levo o bote e a corda boa, que só tem uma. Se a luz
-          apagar, alguém acenda."
+        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { marcar: leu_a_pagina }, { tocar_som: pagina_lida }]
+        resultado: A letra é do pai, firme até a última linha. A data é 14 de junho.
 
   # ---------------------------------------------------------------- quarto
   - id: lampiao
@@ -1273,7 +1269,7 @@ personagens:
               - { todas: [{ conhece: pagina_faltando }, { cena: tres_silencios }] }
           sim: { todas: [{ confianca: { de: iara, em: helena, minimo: alta } }, { qualquer: [{ cena: tres_silencios }, { cena: quarto_trancado }] }] }
         vazamentos: ["arranquei", "a página que falta", "escondi a página", "última página"]
-        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { ensinar: pagina_faltando }, { marcar: iara_entregou_a_pagina }, { fato_marcante: Iara põe na mão de Helena a página que arrancou do diário. }]
+        efeitos: [{ mudar_objeto: pagina_diario, para: lida }, { revelar_peca: pagina }, { ensinar: pagina_faltando }, { marcar: iara_entregou_a_pagina }, { fato_marcante: Iara põe na mão de Helena a página que arrancou do diário. }, { tocar_som: pagina_lida }]
       - id: o_giro
         tipo: ensinamento
         texto: A lente do farol emperra com a maresia. Só gira se empurrar no sentido do mar.
@@ -1915,6 +1911,14 @@ sons:
   - { id: madeira_quebrando, descricao: estacas e tábuas quebrando }
   - { id: buzina, descricao: duas buzinas de carro na estrada }
   - { id: vento, descricao: vento forte }
+  - id: pagina_lida
+    descricao: a última página do diário, na letra do pai
+    fala:
+      personagem: anselmo
+      texto: >-
+        14 de junho, 22h50. Vento sul, mar crescendo. Tomé saiu às dez para as dez, contra a bandeira, por
+        causa do dinheiro que deve. Acendi a grande à mão. Liguei para Helena às 22h41. Não atendeu. Deixei
+        recado. Levo o bote e a corda boa, que só tem uma. Se a luz apagar, alguém acenda.
   - id: mensagem_do_pai
     descricao: a mensagem de voz do pai
     fala:

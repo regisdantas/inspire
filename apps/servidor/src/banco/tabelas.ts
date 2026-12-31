@@ -19,6 +19,7 @@ import {
   jsonb,
   pgTable,
   primaryKey,
+  serial,
   text,
   timestamp,
   uuid,
@@ -135,6 +136,8 @@ const colunasDeItem = () => ({
   encerrada_no_tick: integer('encerrada_no_tick'),
   substitui_id: uuid('substitui_id'),
   motivo: text('motivo'),
+  /** Ordem de chegada. Uma nova versão herda a da antiga. */
+  ordem: serial('ordem').notNull(),
   embedding: vector('embedding', { dimensions: 1536 }),
 });
 

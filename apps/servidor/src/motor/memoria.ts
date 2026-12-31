@@ -37,7 +37,7 @@ export function recuperar(
         i,
         pontos: acionados.includes(i.id) ? 10 : pontuar(i, semelhancas.get(i.id) ?? 0, tick),
       }))
-      .sort((a, b) => b.pontos - a.pontos || a.i.id.localeCompare(b.i.id))
+      .sort((a, b) => b.pontos - a.pontos)
       .slice(0, quantos)
       .map((x) => x.i);
   return {
@@ -226,7 +226,12 @@ export function aplicarReflexao(
         ? null
         : novoItem(sorteio, tick, {
             especie: base.especie,
-            origem: 'reflexao',
+            // Guarda de qual item do mapa esta versão nasceu, para o resumo do fim do episódio.
+            origem: base.chave
+              ? `reflexao:${base.chave}`
+              : base.origem.startsWith('reflexao:')
+                ? base.origem
+                : 'reflexao',
             // Uma crença reescrita deixa de ser a crença do mapa; o conhecimento continua sendo.
             chave: mantemChave ? base.chave : null,
             texto: texto!,

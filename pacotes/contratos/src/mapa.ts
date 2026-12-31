@@ -391,7 +391,7 @@ export const Cena = z.strictObject({
   maximo: z.number().int().min(1),
   /** Tensão da trilha, 0 a 5. */
   tensao: z.number().int().min(0).max(5),
-  /** O que está em jogo, para as falas. Nunca chega à protagonista. */
+  /** Nota de autoria: o que está em jogo. Não chega a nenhum agente, porque revela o que outros calam. */
   em_jogo: z.string(),
   entrada: z
     .array(z.strictObject({ quando: Condicao.optional(), efeitos: z.array(Efeito) }))
