@@ -76,7 +76,7 @@ lugares:
       - { para: farol_base, ponto: porta, rotulo: seguir a crista até o farol, minutos: 10, esforco: 2 }
     cameras:
       - { id: geral, posicao: [-5.2, 10.2, 11.5], alvo: [1.5, 9, 5], abertura: 50 }
-      - { id: farol_ao_fundo, posicao: [-4.8, 9.8, 5.2], alvo: [14, 10.6, 6.6], abertura: 48 }
+      - { id: farol_ao_fundo, posicao: [-5.6, 9.7, 9.8], alvo: [14, 12.6, 7.4], abertura: 48 }
 
   - id: cozinha
     nome: cozinha e corredor

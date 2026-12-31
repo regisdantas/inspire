@@ -8,8 +8,8 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 |---|---|
 | 1. Contratos, banco e mapa | concluída |
 | 2. Simulação e debug | concluída |
-| 3. História assistível no debug | em andamento |
-| 4. Jogo com formas simples | – |
+| 3. História assistível no debug | concluída |
+| 4. Jogo com formas simples | em andamento |
 | 5. Arte final | – |
 
 ## Autorizações do usuário (30/12/2026)
@@ -24,6 +24,11 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 |---|---|---|
 | 30/12/2026 | vetores iniciais do mapa | 0,00002 |
 | 31/12/2026 | 6 batidas, Cautelosa (primeira medição) | 0,01076 |
+| 31/12/2026 | episódio inteiro, Cautelosa, 66 batidas | 0,12796 |
+| 31/12/2026 | episódio inteiro, Impetuosa, 68 batidas | 0,11156 |
+| 31/12/2026 | episódio inteiro, Acolhedora, 66 batidas | 0,12519 |
+| 31/12/2026 | episódio inteiro, Contemplativa, 78 batidas | 0,14268 |
+| | **Total** | **0,518** |
 
 ## Decisões
 
@@ -43,6 +48,14 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 13. **Assumir a condução é sempre permitido:** a tela que assume tira a condução da outra, que para o Run. Só há um espectador.
 14. **O canal recusa páginas de fora** (cabeçalho `Origin` que não seja local), porque a chave da OpenAI está atrás dele.
 15. **Testes de tela** usam um servidor simulado e uma construção própria, em portas separadas (3190, 5181, 5191).
+16. **Emoções calibradas pela leitura dos episódios:** no máximo 3 sobem por tick, "muito alta" assenta em 2 ticks, e quem acabou de assentar descansa 3 antes de subir de novo. Sem isso, quatro ou cinco emoções ficavam em alta do começo ao fim.
+17. **Hesitação só no tick em que o conflito começa.** Antes ela aparecia em uma a cada quatro batidas.
+18. **Refletir aparece como pensamento**, não como gesto: dizia a mesma coisa duas vezes.
+19. **Repetição:** abrir e guardar o mesmo objeto deixou de contar como novidade, e a janela passou de 5 para 8 ticks. A Impetuosa abriu o celular quatro vezes em 15 batidas.
+20. **NPC não copia gesto** de quem acabou de agir, nem volta ao assunto das últimas falas dele.
+21. **Grafia:** cedilha antes de E ou I ("Torçe") é corrigida pelo código, porque o modelo erra sempre no mesmo lugar.
+22. **Câmera `farol_ao_fundo`** da varanda mudou de posição: o beiral escondia o farol. Sessões criadas antes disso só podem ser revistas.
+23. **Planta do cenário em dados** (`arte/plantas/`, gerada por `arte/scripts/planta.py`): o jogo e o Blender constroem a partir das mesmas medidas.
 
 ## Medições
 
@@ -58,6 +71,26 @@ Primeira medição com `gpt-6-luna`, 31/12/2026, 6 batidas com um NPC em cena:
 | Reflexão | 2,2 s | 2.446 | 248 |
 
 Tick: 12,2 s em média, 16,4 s no pior caso (com reflexão). Gasto: US$ 0,0018 por batida, cerca de US$ 0,13 por episódio.
+
+### As quatro Helenas, com IA real (31/12/2026)
+
+Mesmo mapa. A Cautelosa recebeu cinco inspirações (batidas 8, 20, 34, 48 e 60); as outras três correram sem nenhuma, então a diferença entre elas vem só do temperamento e do sorteio. Os quatro roteiros foram lidos do início ao fim.
+
+| | Cautelosa | Impetuosa | Acolhedora | Contemplativa |
+|---|---|---|---|---|
+| Primeiro gesto dela | confere a página das assinaturas | "Assinar. Onde está a caneta?" e bebe o café | pergunta pela data da assinatura | abre a lata e acha a página na 3ª batida |
+| Página do diário | Iara mostra | não encontra | não encontra | acha sozinha |
+| Quarto do pai | não entra | não entra | não entra | entra com a chave |
+| História de Tomé | ouve | não ouve | ouve, enxugando a louça | ouve, junto da corda |
+| Mensagem do pai | na cozinha, à luz de vela | sozinha, no alto do farol | na cozinha, com os dois | sozinha, na varanda |
+| Ressaca | reacende o farol e dá o sinal | amarra sem saber o nó e se fere | chama Tomé pelo rádio, dá o nó certo | dá o nó certo e fere a mão no casco |
+| Casa | não vende | não vende | não vende | **vende** |
+| Final | A luz inteira | Meia-luz | Meia-luz | A luz inteira |
+| Tick médio / pior | 13,6 s / 28,0 s | 12,5 s / 23,8 s | 14,0 s / 24,5 s | 13,5 s / 29,0 s |
+
+O que ficou bom: subtexto de Iara (tarefas no lugar de afeto) e de Tomé (piada para fugir), pistas que voltam, final merecido. Defeitos vistos e tratados: decisões 16 a 21. A Cautelosa rodou antes desses ajustes; as outras três, antes dos ajustes 19 a 21 e do descanso da emoção. **O efeito dos últimos ajustes só foi conferido em teste automático**, não em episódio real; isso fica para a sessão real da entrega final.
+
+Com 13 s de cálculo e batidas de 10 a 15 s, a cena às vezes respira à espera da próxima. É o comportamento previsto na seção 6.6.
 
 ## Pendências do usuário
 

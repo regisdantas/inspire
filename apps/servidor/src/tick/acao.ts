@@ -3,7 +3,13 @@ import { contextoDe, type Contexto } from '../agentes/contexto.ts';
 import * as Decisao from '../agentes/decisao/agente.ts';
 import * as Npc from '../agentes/npc/agente.ts';
 import * as Reflexao from '../agentes/reflexao/agente.ts';
-import { limparFala, problemaDeTexto, semColchetes } from '../agentes/texto.ts';
+import {
+  copiaGesto,
+  limparFala,
+  problemaDeTexto,
+  semColchetes,
+  semRepetir,
+} from '../agentes/texto.ts';
 import { acoesPossiveis, executar, motivoInvalida, type Reacao } from '../motor/acoes.ts';
 import { AJUSTES } from '../motor/ajustes.ts';
 import { olharDe, parte } from '../motor/batida.ts';
@@ -157,18 +163,20 @@ export async function aprofundamento(t: TickEmCurso, d: DepsTick): Promise<void>
     const r = await refletir(t, d, false);
     texto = r.texto;
     novidade = r.mudou;
-    animacao = 'pensar';
   }
-  t.partes.push(
-    parte({
-      tipo: 'acao',
-      texto: reacao.gesto,
-      personagem: t.heroi,
-      animacao,
-      expressao,
-      olhar: olharDe(reacao.alvo),
-    }),
-  );
+  // Refletir já virou pensamento; mostrar o raciocínio também como gesto diria tudo duas vezes.
+  if (reacao.tipo !== 'refletir') {
+    t.partes.push(
+      parte({
+        tipo: 'acao',
+        texto: reacao.gesto,
+        personagem: t.heroi,
+        animacao,
+        expressao,
+        olhar: olharDe(reacao.alvo),
+      }),
+    );
+  }
   t.aprofundamento = {
     tipo: reacao.tipo as Exclude<Reacao['tipo'], 'impulso'>,
     texto,
@@ -275,7 +283,7 @@ export async function refletir(t: TickEmCurso, d: DepsTick, fimDeCena: boolean) 
       );
     }
   } else {
-    const conclusao = limparFala(r.conclusao);
+    const conclusao = semRepetir(limparFala(r.conclusao), t.pensamentos);
     if (conclusao) {
       t.partes.push(
         parte({
@@ -470,12 +478,16 @@ async function reagir(t: TickEmCurso, d: DepsTick, id: string): Promise<void> {
       const p = problemaDeTexto(fala, LIMITE_FALA);
       if (p) problema = `a fala ${p}`;
     }
-    return { r, reacao, revelado, problema };
+    return { r, reacao, revelado, problema, copiou: copiaGesto(r.gesto, gestos) };
   };
 
+  const gestos = t.percebidos.filter((p) => p.tipo === 'gesto').map((p) => p.texto);
   let x = await pedir(null);
-  if (x.problema) x = await pedir(`${x.problema}. Responda de novo, sem esse erro.`);
+  const erro = x.problema ?? (x.copiou ? 'o gesto copia o que outra pessoa acabou de fazer' : null);
+  if (erro) x = await pedir(`${erro}. Responda de novo, sem esse erro.`);
   const { r } = x;
+  // Insistiu na cópia: fica só a fala, que é dela.
+  if (x.copiou && x.reacao.fala) r.gesto = '';
   mudarEmocoesDoNpc(t, d, id, r.emocoes);
   const expressao = expressaoDe(eu.sensacoes);
   t.pensamentos_npc[id] = r.pensamento;

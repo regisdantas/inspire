@@ -57,10 +57,10 @@ describe('limites de emoção', () => {
     expect(r.emocoes.culpa).toBe(3);
   });
 
-  it('muito alta só em choque; insistir no teto não impede de assentar', () => {
+  it('muito alta só em choque; insistir no teto não impede de assentar nem de descansar', () => {
     let estado = { emocoes: niveis({ culpa: 3 }), ticks_sem_causa: {} as Record<string, number> };
     const vistos: number[] = [];
-    for (let n = 0; n < 6; n++) {
+    for (let n = 0; n < 9; n++) {
       const r = atualizarEmocoes({
         ...base,
         atuais: estado.emocoes,
@@ -70,7 +70,7 @@ describe('limites de emoção', () => {
       estado = r;
       vistos.push(r.emocoes.culpa);
     }
-    expect(vistos).toEqual([4, 4, 4, 4, 3, 4]);
+    expect(vistos).toEqual([4, 4, 4, 4, 3, 3, 3, 3, 4]);
     const golpe = atualizarEmocoes({
       ...base,
       choque: true,
@@ -78,6 +78,39 @@ describe('limites de emoção', () => {
       propostas: [sobe('culpa', 1)],
     });
     expect(golpe.emocoes.culpa).toBe(5);
+    const noDescanso = { ...base, atuais: niveis({ culpa: 3 }), ticks_sem_causa: { culpa: -4 } };
+    const propostas = [sobe('culpa', 1)];
+    expect(atualizarEmocoes({ ...noDescanso, propostas }).emocoes.culpa).toBe(3);
+    expect(atualizarEmocoes({ ...noDescanso, propostas, choque: true }).emocoes.culpa).toBe(4);
+  });
+
+  it('no máximo três emoções sobem no mesmo tick, e as mais fortes têm a vez', () => {
+    const r = atualizarEmocoes({
+      ...base,
+      choque: true,
+      atuais: niveis({}),
+      propostas: [sobe('medo', 1), sobe('culpa', 2), sobe('saudade', 1), sobe('raiva', 2)],
+    });
+    expect(r.mudancas.map((m) => [m.emocao, m.para]).sort()).toEqual([
+      ['culpa', 2],
+      ['medo', 1],
+      ['raiva', 2],
+    ]);
+  });
+
+  it('muito alta é um pico: assenta em 2 ticks', () => {
+    let estado = { emocoes: niveis({ medo: 5 }), ticks_sem_causa: {} as Record<string, number> };
+    const vistos: number[] = [];
+    for (let n = 0; n < 6; n++) {
+      estado = atualizarEmocoes({
+        ...base,
+        atuais: estado.emocoes,
+        ticks_sem_causa: estado.ticks_sem_causa,
+        propostas: [],
+      });
+      vistos.push(estado.emocoes.medo);
+    }
+    expect(vistos).toEqual([5, 4, 4, 4, 4, 3]);
   });
 
   it('nunca passa de muito alta nem desce de ausente', () => {

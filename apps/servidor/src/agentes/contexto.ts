@@ -157,6 +157,13 @@ export function contextoDe(quem: string, agente: NomeAgente, d: DadosContexto): 
       (d.marcantes ?? []).map((m) => `- ${m}`),
     );
   } else if (agente === 'npc') {
+    secao(
+      'Suas últimas falas (não volte a elas)',
+      recentes
+        .filter((i) => i.texto.startsWith('Eu disse'))
+        .slice(-4)
+        .map((i) => `- ${i.texto.replace(/^Eu disse[^:]*: /, '')}`),
+    );
     secao('Como está por dentro (nunca diga em voz alta)', emocoesEmPalavras(eu.emocoes));
     secao(
       'Confiança nos outros',

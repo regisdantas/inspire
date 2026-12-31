@@ -1,4 +1,5 @@
 import type {
+  AcaoRecente,
   AtributoTemperamento,
   EstadoPersonagem,
   MarcaAcao,
@@ -43,17 +44,15 @@ export function racionalidade(p: EstadoPersonagem, efetivas: NiveisEmocao): numb
   return Math.max(r.minimo, Math.min(r.maximo, valor));
 }
 
-function fatorRepeticao(
-  reacao: Reacao,
-  recentes: readonly { tick: number; tipo: string; alvo: string | null; novidade: boolean }[],
-  tick: number,
-): number {
+function fatorRepeticao(reacao: Reacao, recentes: readonly AcaoRecente[], tick: number): number {
   const iguais = recentes.filter(
     (a) =>
       tick - a.tick <= D.janela_de_repeticao &&
-      !a.novidade &&
       a.tipo === reacao.tipo &&
-      a.alvo === reacao.alvo,
+      a.alvo === reacao.alvo &&
+      // Abrir, guardar e abrir de novo muda o objeto a cada vez, mas não traz nada novo.
+      // Conversa é a exceção: falar com quem responde é sempre novidade.
+      (!a.novidade || (a.acao === reacao.acao && a.acao !== 'falar')),
   ).length;
   if (iguais === 0) return 1;
   return iguais === 1 ? D.repeticao.segunda : D.repeticao.terceira;
@@ -73,7 +72,7 @@ export function decidir(entrada: {
   personagem: EstadoPersonagem;
   efetivas: NiveisEmocao;
   opcoes: readonly OpcaoCandidata[];
-  recentes: readonly { tick: number; tipo: string; alvo: string | null; novidade: boolean }[];
+  recentes: readonly AcaoRecente[];
   tick: number;
   sorteio: number;
 }): TabelaDecisao | null {

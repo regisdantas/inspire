@@ -84,6 +84,8 @@ export interface TickEmCurso {
   traumas: Record<string, ItemMente[]>;
   inspiracoes_usadas: string[];
   efetivas: NiveisEmocao;
+  /** Um conflito entre emoções opostas começou neste tick. */
+  hesita: boolean;
   pensamentos: string[];
   possiveis: AcaoPossivel[];
   tabela: TabelaDecisao | null;

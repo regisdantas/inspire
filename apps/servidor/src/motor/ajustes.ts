@@ -10,8 +10,15 @@ export const AJUSTES = {
     limite_em_choque: 2,
     /** Sem choque, a emoção própria sobe até aqui. "Muito alta" fica para os golpes de verdade. */
     teto_sem_choque: 4,
-    /** Ticks sem causa nova até andar um nível em direção ao normal. */
+    /** Quantas emoções podem subir no mesmo tick: vale a ordem de força das propostas. */
+    subidas_por_tick: 3,
+    /**
+     * Ticks sem causa nova até andar um nível em direção ao normal.
+     * Quem acabou de assentar descansa um tick a menos que isso antes de poder subir de novo.
+     */
     ticks_para_acalmar: 4,
+    /** "Muito alta" é um pico: assenta mais depressa do que o resto. */
+    ticks_para_acalmar_no_pico: 2,
     /** Nível a partir do qual duas emoções opostas viram conflito. */
     nivel_de_conflito: 3,
     /** Nível a partir do qual uma experiência fica gravada na memória longa. */
@@ -58,7 +65,7 @@ export const AJUSTES = {
     por_nivel_de_instinto: 0.25,
     repeticao: { segunda: 0.4, terceira: 0.15 },
     /** Quantos ticks para trás contam como repetição. */
-    janela_de_repeticao: 5,
+    janela_de_repeticao: 8,
   },
   memoria: {
     curta_maximo: 20,

@@ -109,3 +109,11 @@ test('voltar à sessão pela lista ou pelo UUID continua de onde parou', async (
   await page.getByRole('button', { name: 'Step' }).click();
   await expect(barra(page)).toContainText('batida 2');
 });
+
+test('o episódio inteiro corre sozinho até o fim, com a voz ligada', async ({ page }) => {
+  test.setTimeout(150_000);
+  await abrir(page, 'Acolhedora', 600);
+  await page.getByRole('button', { name: 'Run' }).click();
+  await expect(page.getByText('Fim do episódio')).toBeVisible({ timeout: 140_000 });
+  await expect(page.getByRole('button', { name: 'Rever' })).toBeVisible();
+});

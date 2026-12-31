@@ -65,6 +65,7 @@ export function iniciarTick(
     traumas: {},
     inspiracoes_usadas: [],
     efetivas: personagem(r.estado, heroi).emocoes,
+    hesita: false,
     pensamentos: [],
     possiveis: [],
     tabela: null,
@@ -215,6 +216,7 @@ export async function inconsciente(t: TickEmCurso, d: DepsTick): Promise<void> {
   }
 
   const traumas = t.traumas[t.heroi] ?? [];
+  const jaDividida = new Set(conflitos(eu.emocoes).map(([a]) => a));
   const contexto = contextoDe(t.heroi, 'inconsciente', {
     ...dadosDeContexto(t, d),
     traumas,
@@ -268,6 +270,8 @@ export async function inconsciente(t: TickEmCurso, d: DepsTick): Promise<void> {
     );
   }
   t.efetivas = emocoesEfetivas(eu.emocoes, mundo.inspiracoes);
+  // Só o começo de um conflito trava o corpo; depois ela segue dividida, mas anda.
+  t.hesita = conflitos(t.efetivas).some(([a]) => !jaDividida.has(a));
 
   eu.instintos = instintosZerados();
   for (const i of resposta.instintos) eu.instintos[i.instinto] = i.nivel;
@@ -351,7 +355,7 @@ export async function pensamentos(t: TickEmCurso, d: DepsTick): Promise<void> {
   t.pensamentos = r.bons;
   const eu = personagem(t.r.estado, t.heroi);
   const expressao = expressaoDe(eu.sensacoes);
-  if (conflitos(t.efetivas).length) {
+  if (t.hesita) {
     t.partes.push(
       parte({
         tipo: 'silencio',

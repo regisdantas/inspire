@@ -67,6 +67,34 @@ describe('tick completo', () => {
     expect(s.ia.vistos.filter((v) => v.agente === 'decisao')).toHaveLength(2);
     expect(s.ia.vistos.filter((v) => v.agente === 'reflexao')).toHaveLength(1);
     expect(batida.partes.some((p) => p.texto === 'A conta era outra.')).toBe(true);
+    // O raciocínio é pensamento: não pode aparecer de novo narrado como gesto.
+    const conclusao = batida.partes.findIndex((p) => p.texto === 'A conta era outra.');
+    expect(batida.partes[conclusao]?.tipo).toBe('pensamento');
+    expect(batida.partes[conclusao + 1]?.animacao).not.toBe('pensar');
+  });
+
+  it('hesita no tick em que o conflito começa, não em todos os seguintes', async () => {
+    const s = await sessaoDeTeste(repo, {
+      semente: 'dividida',
+      responder: (p, padrao) => {
+        if (p.agente !== 'inconsciente') return;
+        const ref = /\[(lugar:[^\]]+)\]/.exec(p.entrada)?.[1] ?? null;
+        const sobe = (emocao: string) => ({
+          emocao,
+          sentido: 'sobe',
+          niveis: 1,
+          causa_ref: ref,
+          porque: 'teste',
+        });
+        return { ...(padrao as object), emocoes: [sobe('medo'), sobe('coragem')], rebote: null };
+      },
+    });
+    const hesitou: boolean[] = [];
+    for (let n = 0; n < 7; n++) {
+      const { batida } = await s.tick();
+      hesitou.push(batida.partes.some((p) => p.texto === 'Hesita, dividida.'));
+    }
+    expect(hesitou.filter(Boolean)).toHaveLength(1);
   });
 
   it('proposta impossível: uma correção, depois hesita e registra', async () => {

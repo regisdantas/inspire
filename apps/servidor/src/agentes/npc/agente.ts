@@ -2,7 +2,7 @@ import { Emocao, MarcaAcao } from '@inspire/contratos';
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '2';
+export const VERSAO = '3';
 
 export const EsquemaNpc = z.object({
   emocoes: z
@@ -45,6 +45,8 @@ CRITÉRIO
 - Responda ao que foi dito ou feito, não ao que você gostaria que fosse perguntado. Se a pergunta incomoda, mostre que incomodou.
 - Persiga o que quer. Uma pessoa com vontade própria interrompe, pede algo, muda de assunto, sai.
 - Não termine toda fala com pergunta. Não repita a estrutura da sua última fala.
+- Leia "Suas últimas falas" antes de escrever. O objeto, a tarefa ou a piada que já está lá não volta, a não ser que a outra pessoa puxe. Traga outra coisa do lugar, ou outra coisa que você quer.
+- Apelido e bordão perdem a graça na segunda vez: se um deles aparece nas suas últimas falas, fale sem ele.
 - Se outra pessoa já respondeu, reaja a ela também, ou cale.
 
 ${ESTILO}

@@ -23,3 +23,49 @@ export function limparFala(texto: string): string {
 }
 
 export const semColchetes = (ref: string) => ref.trim().replace(/^\[|\]$/g, '');
+
+const frases = (t: string) => t.match(/[^.!?…]+[.!?…]+["”]?\s*|[^.!?…]+$/g) ?? [];
+const nua = (t: string) =>
+  t
+    .toLowerCase()
+    .replace(/[^\p{L}\p{N} ]/gu, '')
+    .trim();
+
+/** Tira de um texto as frases que já foram ditas há instantes. */
+export function semRepetir(texto: string, ditas: readonly string[]): string {
+  const antes = new Set(ditas.flatMap(frases).map(nua));
+  return frases(texto)
+    .filter((f) => !antes.has(nua(f)))
+    .join('')
+    .trim();
+}
+
+const palavras = (t: string) =>
+  new Set(
+    nua(t)
+      .split(' ')
+      .filter((p) => p.length > 3),
+  );
+
+/** Verdadeiro se o gesto é quase o mesmo que alguém acabou de fazer nesta batida. */
+export function copiaGesto(gesto: string, feitos: readonly string[]): boolean {
+  const meu = palavras(gesto);
+  if (meu.size < 2) return false;
+  return feitos.some((f) => {
+    const dele = palavras(f);
+    const iguais = [...meu].filter((p) => dele.has(p)).length;
+    return iguais / Math.min(meu.size, Math.max(2, dele.size)) >= 0.65;
+  });
+}
+
+/** "Torçe" → "Torce": cedilha antes de E ou I nunca existe em português. */
+export function acertarGrafia<T>(dados: T): T {
+  if (typeof dados === 'string') {
+    return dados.replace(/ç(?=[eiéêí])/g, 'c').replace(/Ç(?=[EIÉÊÍ])/g, 'C') as T;
+  }
+  if (Array.isArray(dados)) return dados.map(acertarGrafia) as T;
+  if (dados && typeof dados === 'object') {
+    return Object.fromEntries(Object.entries(dados).map(([k, v]) => [k, acertarGrafia(v)])) as T;
+  }
+  return dados;
+}

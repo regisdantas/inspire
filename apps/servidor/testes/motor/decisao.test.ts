@@ -72,9 +72,10 @@ describe('peso das opções', () => {
   });
 
   it('repetir sem resultado novo perde força, e a terceira vez quase some', () => {
-    const recente = (tick: number, novidade = false) => ({
+    const recente = (tick: number, novidade = false, acao = 'olhar') => ({
       tick,
-      tipo: 'impulso',
+      tipo: 'impulso' as const,
+      acao,
       alvo: 'pessoa:iara',
       novidade,
     });
@@ -85,7 +86,25 @@ describe('peso das opções', () => {
     expect(fator([recente(9)])).toBe(0.4);
     expect(fator([recente(8), recente(9)])).toBe(0.15);
     expect(fator([recente(9, true)])).toBe(1);
-    expect(fator([recente(2)])).toBe(1);
+    expect(fator([recente(1)])).toBe(1);
+    // Abrir e guardar o mesmo objeto muda o estado dele, mas não é novidade.
+    expect(fator([recente(8, true, 'esperar')])).toBe(0.4);
+  });
+
+  it('continuar uma conversa em que o outro responde não conta como repetição', () => {
+    const fala = {
+      tick: 9,
+      tipo: 'impulso' as const,
+      acao: 'falar',
+      alvo: 'pessoa:iara',
+      novidade: true,
+    };
+    const { opcoes } = avaliar(
+      'cautelosa',
+      [opcao({ acao: 'falar', alvo: 'pessoa:iara', fala: 'E agora?' })],
+      { recentes: [fala] },
+    );
+    expect(opcoes[0]!.fatores.repeticao).toBe(1);
   });
 
   it('opção descartada nunca é sorteada', () => {

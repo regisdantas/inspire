@@ -1,5 +1,6 @@
 import OpenAI from 'openai';
 import { zodTextFormat } from 'openai/helpers/zod';
+import { acertarGrafia } from '../agentes/texto.ts';
 import { calcularUso } from './precos.ts';
 import type { PedidoIA, ProvedorIA, RespostaIA } from './provedor.ts';
 
@@ -28,7 +29,7 @@ export function criarOpenAI(config: {
         throw new Error(`resposta sem conteúdo (${r.incomplete_details?.reason ?? r.status})`);
       }
       return {
-        dados: pedido.esquema.parse(r.output_parsed),
+        dados: acertarGrafia(pedido.esquema.parse(r.output_parsed)),
         modelo: r.model,
         uso: calcularUso(config.modelo, {
           entrada: r.usage?.input_tokens ?? 0,

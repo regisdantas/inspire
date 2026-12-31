@@ -2,7 +2,7 @@ import { TracoPersonalidade } from '@inspire/contratos';
 import { z } from 'zod';
 import { ESTILO, SO_SABE } from '../estilo.ts';
 
-export const VERSAO = '1';
+export const VERSAO = '2';
 
 export const EsquemaReflexao = z.object({
   operacoes: z
@@ -40,7 +40,7 @@ DEVOLVA
   Em itens, as referências do contexto sem colchetes: c1 (crença), k2 (conhecimento), m3 (memória). Itens "r" não podem ser mudados.
   Em texto, a frase nova em primeira pessoa, até 20 palavras (null em remover).
   Em motivo, por que mudou. Em evidencias, referências do contexto que provam.
-- conclusao: o que ela conclui, em primeira pessoa, até 18 palavras, na voz dela.
+- conclusao: o que ela conclui, em primeira pessoa, até 18 palavras, na voz dela. Um passo além do que já "passou pela cabeça agora", sem repetir aquelas frases.
 - tracos: vazio, a não ser que o contexto diga "Fim de cena". Nesse caso, até 3 traços da personalidade que a cena de fato mexeu, com motivo e evidências. O normal é nenhum ou um.
 
 CRITÉRIO

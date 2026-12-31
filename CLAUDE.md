@@ -4,7 +4,7 @@ Orientação para o Claude Code (claude.ai/code) neste repositório. Este arquiv
 
 ## 0. Estado atual
 
-**Etapas 1 e 2 concluídas; a etapa 3 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente` e o painel de debug. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
+**Etapas 1, 2 e 3 concluídas; a etapa 4 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente`, o painel de debug e o jogo em 3D com formas simples. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
 
 | Vou trabalhar em | Ler |
 |---|---|
@@ -71,7 +71,7 @@ inspire/
 │   ├── contratos/       esquemas Zod → tipos TypeScript e JSON Schema (base do Godot)
 │   └── cliente/         conexão, fila de batidas, voz e inspiração, comum a debug e jogo
 ├── mapas/<id>/          mapa.yaml, historia.md
-├── arte/                fontes .blend, scripts, GLB exportados, LICENCAS.md
+├── arte/                fontes .blend, scripts, plantas, GLB exportados, LICENCAS.md
 └── infra/               compose.yaml
 ```
 
@@ -208,9 +208,9 @@ Um tick é um ciclo completo da protagonista e a reação dos NPCs presentes. O 
 1. O agente Inconsciente recebe **todo o contexto**: acontecimentos, memória curta, traumas acionados, crenças, temperamento, personalidade, pensamentos recentes e inspiração. Ele propõe mudanças com a causa de cada uma.
 2. O código limita: no máximo 1 nível por emoção por tick, ou 2 em **choque**. Só há choque com trauma acionado ou evento marcado como `marcante`. Sem choque, a emoção própria sobe no máximo até alta.
 3. O rebote muda no máximo uma emoção em 1 nível, conforme a carga dos pensamentos dos últimos 3 ticks.
-4. Sem nova causa por 4 ticks, a emoção anda 1 nível em direção ao normal do temperamento (ausente ou muito baixa).
+4. Sem nova causa por 4 ticks, a emoção anda 1 nível em direção ao normal do temperamento (ausente ou muito baixa). "Muito alta" é um pico: assenta em 2. Quem acabou de assentar descansa 3 ticks: só um choque a faz subir antes disso. No máximo 3 emoções sobem no mesmo tick.
 5. Emoções geram sensações do corpo, só pelas ligações da seção 5.7. O ambiente gera as outras nove.
-6. Pares opostos podem coexistir. Com ambos em média ou mais, há **conflito**: sensações misturadas e hesitação.
+6. Pares opostos podem coexistir. Com ambos em média ou mais, há **conflito**: sensações misturadas e, no tick em que ele começa, hesitação.
 
 ### 6.3 Inspiração
 
@@ -258,7 +258,8 @@ temperamento   baixo 0,6; médio 1,0; alto 1,5, pelo atributo do tipo
                cuidadosa (Empatia), insistente (Persistência)
 instinto       1 + 0,25 × nível, se a intenção da opção é um instinto ativo
                (a IA declara a intenção sem saber qual instinto está ativo)
-repeticao      0,4 se repete tipo e alvo recentes sem resultado novo; 0,15 na terceira vez
+repeticao      0,4 se repete tipo e alvo dos últimos 8 ticks sem resultado novo, ou a mesma
+               ação no mesmo alvo (conversa respondida não conta); 0,15 na terceira vez
 ```
 
 4. Sorteio com a semente do tick. A tabela inteira vai para o console de debug.
@@ -654,6 +655,7 @@ pnpm teste <caminho>       # um arquivo
 pnpm teste -t "<nome>"     # um teste
 pnpm teste:e2e             # Playwright
 pnpm teste:ia              # sessão com a IA real; gasta créditos
+pnpm fotografar [filtro]   # imagens das cenas do jogo, sem servidor nem IA
 pnpm verificar             # lint, tipos, teste, mapa e build
 ```
 
