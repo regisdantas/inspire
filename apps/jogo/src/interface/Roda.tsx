@@ -72,6 +72,7 @@ export function Roda() {
     <section
       className={e.roda}
       aria-label="Inspiração"
+      data-comando
       style={{ '--cor': cor } as React.CSSProperties}
     >
       <div className={e.rosa}>

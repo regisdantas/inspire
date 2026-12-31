@@ -2,7 +2,9 @@ import type { Plano, Vetor3 } from '@inspire/contratos';
 import { describe, expect, it } from 'vitest';
 import { livreAte, voltaCurta } from '../src/cena/geometria.ts';
 import { enquadrar, escolherLado, serve } from '../src/cena/planos.ts';
-import { cenaEm, mapa } from './cenario.ts';
+import { Cinegrafista } from '../src/cena/camera.ts';
+import type { Corpo } from '../src/cena/planos.ts';
+import { cenaEm, corpoEm, mapa } from './cenario.ts';
 
 const plano = (angulo: Plano['angulo'], alvo: Plano['alvo'], alvo_id = 'helena'): Plano => ({
   parte: 'p1',
@@ -41,6 +43,38 @@ describe('todo ponto do mapa dá bons planos', () => {
     expect(livreAte(q.posicao, q.alvo, cena.colisoes)).toBeGreaterThan(
       distancia(q.posicao, q.alvo) - 0.3,
     );
+  });
+});
+
+describe('olhos dela', () => {
+  it.each(pontos)('%s · %s: nunca um nariz na parede', (lugar, ponto) => {
+    const cena = cenaEm(lugar, [ponto]);
+    const q = enquadrar(plano('olhos', 'olhar'), cena, escolherLado(cena));
+    if (!q.primeira_pessoa) return;
+    expect(livreAte(q.posicao, q.alvo, cena.colisoes)).toBeGreaterThan(2);
+  });
+});
+
+describe('quem anda não some', () => {
+  const pares = mapa.lugares.flatMap((l) =>
+    l.pontos.flatMap((a) =>
+      l.pontos.filter((b) => b !== a).map((b) => [l.id, a.id, b.id] as const),
+    ),
+  );
+  it.each(pares)('%s, de %s a %s: a câmera termina enxergando-a', (lugar, de, para) => {
+    for (const angulo of ['medio', 'detalhe', 'olhos', 'geral'] as const) {
+      const cena = cenaEm(lugar, [de]);
+      const cine = new Cinegrafista(() => cena);
+      cine.movimentoReduzido = true;
+      cine.novaBatida();
+      cine.cortar(plano(angulo, 'personagem'), 6000);
+      (cena.corpos as Map<string, Corpo>).set('helena', corpoEm('helena', cena.lugar, para));
+      for (let t = 0; t < 4; t += 1 / 30) cine.atualizar(1 / 30);
+      const { olhos } = cena.corpos.get('helena')!;
+      const camera = cine.camera.position.toArray();
+      const livre = livreAte(camera, olhos, cena.colisoes);
+      expect(livre, angulo).toBeGreaterThan(distancia(camera, olhos) - 0.31);
+    }
   });
 });
 

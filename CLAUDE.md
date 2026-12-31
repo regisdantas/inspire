@@ -4,7 +4,7 @@ Orientação para o Claude Code (claude.ai/code) neste repositório. Este arquiv
 
 ## 0. Estado atual
 
-**Etapas 1, 2 e 3 concluídas; a etapa 4 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente`, o painel de debug e o jogo em 3D com formas simples. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
+**Etapas 1 a 4 concluídas; a etapa 5 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente`, o painel de debug e o jogo em 3D com formas simples. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
 
 | Vou trabalhar em | Ler |
 |---|---|
@@ -572,7 +572,7 @@ A Diretora escolhe os planos; o espectador pode travar um ângulo e voltar ao **
 | Olhos (primeira pessoa), Ombro, Médio, Geral, Detalhe | rosto, olhos, mãos, braços, pés, objeto, outro personagem, o que ela olha | parada, seguir, aproximar, afastar, orbitar, acompanhar o olhar, na mão |
 
 - Plano de no mínimo 2 s, sem repetir ângulo e alvo três vezes seguidas, e respeitando o eixo da conversa.
-- O código corrige planos que atravessem parede ou percam o alvo.
+- O código corrige planos que atravessem parede ou percam o alvo, também durante o plano: se o alvo some por meio segundo, a câmera corta para onde dá para vê-lo.
 - **Regra reserva:** fala, Ombro; pensamento, Detalhe no rosto ou Olhos; ação, Médio; mudança de lugar, Geral.
 
 ### 15.4 Atuação

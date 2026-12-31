@@ -9,8 +9,8 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 | 1. Contratos, banco e mapa | concluída |
 | 2. Simulação e debug | concluída |
 | 3. História assistível no debug | concluída |
-| 4. Jogo com formas simples | em andamento |
-| 5. Arte final | – |
+| 4. Jogo com formas simples | concluída, falta ouvir com voz real no Edge |
+| 5. Arte final | em andamento |
 
 ## Autorizações do usuário (30/12/2026)
 
@@ -56,6 +56,10 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 21. **Grafia:** cedilha antes de E ou I ("Torçe") é corrigida pelo código, porque o modelo erra sempre no mesmo lugar.
 22. **Câmera `farol_ao_fundo`** da varanda mudou de posição: o beiral escondia o farol. Sessões criadas antes disso só podem ser revistas.
 23. **Planta do cenário em dados** (`arte/plantas/`, gerada por `arte/scripts/planta.py`): o jogo e o Blender constroem a partir das mesmas medidas.
+24. **A câmera vigia o alvo:** se quem está em quadro anda para trás de uma parede ou sai do quadro por meio segundo, ela corta para um ângulo que enxerga. Os olhos dela nunca mostram um objeto colado ao rosto: vira detalhe do rosto. Testado em todos os pares de pontos do mapa.
+25. **Interface do jogo some em 4 s**, mas fica acordada com o mouse ou o foco do teclado sobre os comandos.
+26. **"Uma cena" depois de uma pausa** termina a cena interrompida antes de avançar.
+27. **Nos testes o jogo desenha duas imagens por segundo** (`pressa` acima de 1): a placa simulada não acompanha a história acelerada.
 
 ## Medições
 
@@ -92,6 +96,20 @@ O que ficou bom: subtexto de Iara (tarefas no lugar de afeto) e de Tomé (piada 
 
 Com 13 s de cálculo e batidas de 10 a 15 s, a cena às vezes respira à espera da próxima. É o comportamento previsto na seção 6.6.
 
+### Jogo com formas simples (31/12/2026)
+
+Imagem 1280×720, qualidade média, placa simulada: serve para contar, não para medir velocidade.
+
+| Cena | Chamadas de desenho | Triângulos |
+|---|---|---|
+| base do farol, 1 pessoa | 100 | 167 mil |
+| cozinha, 2 pessoas | 203 | 164 mil |
+| varandim, 3 pessoas | 237 | 212 mil |
+| cozinha à vela, 3 pessoas | 308 (**acima da meta de 250**) | 130 a 211 mil |
+
+Cada pessoa de formas simples custa cerca de 25 malhas; os modelos finais devem resolver.
+
 ## Pendências do usuário
 
-- Conferir vozes no Edge, quadros por segundo, beleza, ritmo e emoção (seção 21).
+- Conferir vozes no Edge e a sincronia real da voz com a cena, quadros por segundo, beleza, ritmo e emoção (seção 21).
+- Conferir a identidade dos commits: eles saem com o nome e o e-mail da configuração global do git desta máquina.

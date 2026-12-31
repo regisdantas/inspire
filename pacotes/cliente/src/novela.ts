@@ -226,6 +226,8 @@ export class Novela {
     this.retratos.clear();
     const { ligacao, mapas, sessoes } = this.agora;
     this.mudar({ ...INICIAL, ligacao, mapas, sessoes });
+    // O menu precisa mostrar a sessão que acabou de andar.
+    void this.atualizarMenu().catch(() => undefined);
   }
 
   /** Reconectou: volta para a mesma sessão e retoma o que estava pedindo. */

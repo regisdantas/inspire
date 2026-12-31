@@ -108,12 +108,21 @@ function Legenda() {
 function usarPresenca(): boolean {
   const [presente, setPresente] = useState(true);
   useEffect(() => {
-    let relogio = setTimeout(() => setPresente(false), PARADA_MS);
+    let relogio = 0;
+    const dormir = () => {
+      // Ponteiro parado sobre um comando ou foco de teclado: a pessoa ainda está usando.
+      if (document.querySelector('[data-comando]:is(:hover, :has(:focus-visible))')) esperar();
+      else setPresente(false);
+    };
+    const esperar = () => {
+      clearTimeout(relogio);
+      relogio = window.setTimeout(dormir, PARADA_MS);
+    };
     const sinal = () => {
       setPresente(true);
-      clearTimeout(relogio);
-      relogio = setTimeout(() => setPresente(false), PARADA_MS);
+      esperar();
     };
+    esperar();
     const quais = ['pointermove', 'pointerdown', 'keydown'] as const;
     for (const t of quais) addEventListener(t, sinal);
     return () => {

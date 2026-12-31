@@ -20,6 +20,8 @@ export interface Enquadramento {
   abertura: number;
   /** O que a câmera acompanha se quem está em quadro se mover. */
   segue: string | null;
+  /** A câmera está nos olhos da protagonista e vai junto com a cabeça dela. */
+  primeira_pessoa?: true;
 }
 
 export interface Set {
@@ -96,6 +98,9 @@ const GIROS = [
   [125, 150],
 ];
 
+/** Mais perto que isto, um objeto visto pelos olhos dela vira uma mancha. */
+const VISTA_MINIMA = 0.55;
+
 /** Traduz o plano da Diretora em câmera, corrigindo parede no caminho e alvo perdido. */
 export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
   const heroi = set.corpos.get(set.protagonista)!;
@@ -112,12 +117,17 @@ export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
       set.olhar ??
       parceiro?.olhos ??
       soma(heroi.olhos, vezes(frente(heroi.rotacao), 3));
-    return {
-      posicao: soma(heroi.olhos, vezes(direcaoPlana(heroi.olhos, alvo), 0.14)),
-      alvo,
-      abertura: 55,
-      segue: null,
-    };
+    const posicao = soma(heroi.olhos, vezes(direcaoPlana(heroi.olhos, alvo), 0.14));
+    const d = distancia(posicao, alvo);
+    // Nariz na parede não é vista de ninguém: melhor mostrar o rosto dela.
+    if (d < VISTA_MINIMA || livreAte(posicao, alvo, set.colisoes) < Math.min(d - 0.35, 2.2)) {
+      return enquadrar(
+        { ...plano, angulo: 'detalhe', alvo: 'rosto', alvo_id: heroi.id },
+        set,
+        lado,
+      );
+    }
+    return { posicao, alvo, abertura: 55, segue: null, primeira_pessoa: true };
   }
 
   if (plano.angulo === 'ombro') {

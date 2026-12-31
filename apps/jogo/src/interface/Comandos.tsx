@@ -48,7 +48,7 @@ export function Comandos({ aoConfigurar }: { aoConfigurar(): void }) {
   }, []);
 
   return (
-    <div className={e.comandos} role="toolbar" aria-label="Condução">
+    <div className={e.comandos} role="toolbar" aria-label="Condução" data-comando>
       {andando ? (
         <button className={e.principal} onClick={novela.pausar} title="Espaço">
           Pausar

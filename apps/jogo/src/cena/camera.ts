@@ -22,6 +22,11 @@ export interface Tremores {
 
 const v3 = (p: Vetor3) => new Vector3(...p);
 
+/** Quanto tempo o alvo pode ficar fora de vista antes de a câmera cortar para outro lugar. */
+const PERDIDO_S = 0.5;
+/** Entre um corte de socorro e outro, para não virar pisca-pisca. */
+const SOCORRO_S = 1.4;
+
 /** Opera a câmera: corta para cada plano, move devagar dentro dele e nunca perde o alvo. */
 export class Cinegrafista {
   readonly camera = new PerspectiveCamera(45, 16 / 9, 0.05, 420);
@@ -43,6 +48,7 @@ export class Cinegrafista {
   /** Desloca o alvo junto com quem está em quadro, com atraso de operador. */
   private readonly deriva = new Vector3();
   private origem: Vetor3 | null = null;
+  private perdido = 0;
 
   constructor(ler: () => Cena | null) {
     this.ler = ler;
@@ -92,13 +98,49 @@ export class Cinegrafista {
     this.duracao = Math.max(1.5, dura_ms / 1000);
     this.deriva.set(0, 0, 0);
     this.origem = this.ancora(q);
+    this.perdido = 0;
     this.atualizar(0);
   }
 
   private ancora(q: Enquadramento): Vetor3 | null {
     const cena = this.ler();
+    if (q.primeira_pessoa) return cena?.corpos.get(cena.protagonista)?.olhos ?? null;
     const c = q.segue ? cena?.corpos.get(q.segue) : undefined;
     return c ? c.pes : null;
+  }
+
+  /** Alguém andou para trás de uma parede ou saiu do quadro: corta para onde dá para ver. */
+  private vigiar(dt: number, q: Enquadramento, cena: Cena): void {
+    const quem = cena.corpos.get(q.segue ?? this.sujeito(cena));
+    if (!quem || !this.plano || this.plano.alvo === 'objeto') return;
+    const visivel = q.primeira_pessoa
+      ? this.deriva.length() < 0.6
+      : this.enxerga(quem.olhos, cena.colisoes) &&
+        (q.segue !== null || this.noQuadro(v3(quem.peito)));
+    this.perdido = visivel ? 0 : this.perdido + dt;
+    if (this.perdido < PERDIDO_S || this.idade < SOCORRO_S) return;
+    const resto = Math.max(2, this.duracao - this.idade) * 1000;
+    // Ainda andando, um plano fechado perderia de novo: abre e espera ela parar.
+    this.aplicar(cameraFixa(cena, quem.peito), 'parada', resto);
+    if (this.enxerga(quem.olhos, cena.colisoes)) return;
+    const medio: Plano = { ...this.plano, angulo: 'medio', alvo: 'personagem', alvo_id: quem.id };
+    this.aplicar(enquadrar(medio, cena, this.lado), 'seguir', resto);
+  }
+
+  private sujeito(cena: Cena): string {
+    const id = this.plano?.alvo_id ?? '';
+    return cena.corpos.has(id) ? id : cena.protagonista;
+  }
+
+  private enxerga(ponto: Vetor3, colisoes: Cena['colisoes']): boolean {
+    const de = this.camera.position;
+    return livreAte(de.toArray(), ponto, colisoes) >= de.distanceTo(v3(ponto)) - 0.3;
+  }
+
+  private noQuadro(ponto: Vector3): boolean {
+    this.camera.updateMatrixWorld();
+    const p = ponto.project(this.camera);
+    return p.z < 1 && Math.abs(p.x) < 1 && Math.abs(p.y) < 1.1;
   }
 
   redimensionar(largura: number, altura: number): void {
@@ -119,12 +161,15 @@ export class Cinegrafista {
         agora[1] - this.origem[1],
         agora[2] - this.origem[2],
       );
-      this.deriva.lerp(alvo, Math.min(1, dt * (this.movimento === 'seguir' ? 5 : 3)));
+      if (q.primeira_pessoa) this.deriva.copy(alvo);
+      else this.deriva.lerp(alvo, Math.min(1, dt * (this.movimento === 'seguir' ? 5 : 3)));
     }
     const posicao = v3(q.posicao);
-    const foco = v3(q.alvo).add(this.deriva);
+    const foco = v3(q.alvo);
+    if (!q.primeira_pessoa) foco.add(this.deriva);
     // Quem anda leva a câmera junto só em 'seguir'; nos outros planos ela gira no lugar.
-    if (this.movimento === 'seguir' || this.movimento === 'na_mao') posicao.add(this.deriva);
+    if (q.primeira_pessoa || this.movimento === 'seguir' || this.movimento === 'na_mao')
+      posicao.add(this.deriva);
 
     const t = Math.min(1, this.idade / this.duracao);
     const s = t * t * (3 - 2 * t);
@@ -175,6 +220,7 @@ export class Cinegrafista {
       this.camera.updateProjectionMatrix();
     }
     this.foco.copy(foco);
+    if (cena && dt > 0) this.vigiar(dt, q, cena);
   }
 
   /** Movimento nenhum atravessa parede. */
