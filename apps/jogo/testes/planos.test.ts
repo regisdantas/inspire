@@ -4,6 +4,7 @@ import { describe, expect, it } from 'vitest';
 import { livreAte, voltaCurta } from '../src/cena/geometria.ts';
 import { cameraFixa, enquadrar, escolherLado, serve } from '../src/cena/planos.ts';
 import { Cinegrafista } from '../src/cena/camera.ts';
+import { tapamDe } from '../src/cena/planta.ts';
 import type { Corpo } from '../src/cena/planos.ts';
 import { cenaEm, corpoEm, lugar, mapa, planta } from './cenario.ts';
 
@@ -73,6 +74,30 @@ describe('objeto em detalhe', () => {
   });
 });
 
+describe('nada opaco no meio', () => {
+  it('diante da chapa da lanterna, a câmera não fica atrás dela', () => {
+    const cena = cenaEm('sala_lanterna', ['marcas']);
+    const q = enquadrar(plano('detalhe', 'olhos'), cena, escolherLado(cena));
+    const { olhos } = cena.corpos.get('helena')!;
+    const livre = livreAte(q.posicao, olhos, tapamDe(planta, cena.lugar.conjunto));
+    expect(livre).toBeCloseTo(distancia(q.posicao, olhos), 5);
+  });
+
+  it('da varanda, os olhos não procuram o farol através do forro', () => {
+    const cena = { ...cenaEm('varanda', ['porta']), olhar: [60, 34.6, 10] as Vetor3 };
+    const q = enquadrar(plano('olhos', 'olhar'), cena, escolherLado(cena));
+    expect(q.primeira_pessoa).toBeUndefined();
+  });
+
+  it('barco em detalhe é visto de fora, não da cabine', () => {
+    const cena = cenaEm('pier', ['meio']);
+    const barco = { centro: [-15, 1.2, 51] as Vetor3, raio: 3 };
+    (cena.objetos as Map<string, typeof barco>).set('barco', barco);
+    const q = enquadrar(plano('detalhe', 'objeto', 'barco'), cena, escolherLado(cena));
+    expect(distancia(q.posicao, barco.centro)).toBeGreaterThan(3.5);
+  });
+});
+
 describe('plano geral', () => {
   it.each(pontos)('%s · %s: a câmera do lugar enxerga quem está ali', (lugar, ponto) => {
     const cena = cenaEm(lugar, [ponto]);
@@ -80,6 +105,39 @@ describe('plano geral', () => {
     const q = cameraFixa(cena, peito);
     const livre = livreAte(q.posicao, peito, cena.colisoes);
     expect(livre).toBeGreaterThan(distancia(q.posicao, peito) - 0.35);
+  });
+
+  const naTela = (cena: ReturnType<typeof cenaEm>) => {
+    const cine = new Cinegrafista(() => cena);
+    cine.movimentoReduzido = true;
+    cine.novaBatida();
+    cine.cortar(plano('geral', 'personagem'), 6000);
+    cine.camera.updateMatrixWorld();
+    const { olhos, peito } = cena.corpos.get('helena')!;
+    return [olhos, peito].map((p) => new Vector3(...p).project(cine.camera));
+  };
+
+  it.each(pontos)('%s · %s: e quem está ali aparece inteira na tela', (lugar, ponto) => {
+    for (const p of naTela(cenaEm(lugar, [ponto]))) {
+      expect(p.z).toBeLessThan(1);
+      expect(Math.abs(p.x)).toBeLessThan(0.8);
+      expect(Math.abs(p.y)).toBeLessThan(0.8);
+    }
+  });
+
+  it('no quarto, a folha aberta não fica na frente dela', () => {
+    const cena = cenaEm('quarto_anselmo', ['porta']);
+    const q = cameraFixa(cena, cena.corpos.get('helena')!.peito);
+    // A folha vai de x = -1,5 a -2,4, em z perto de 2; ela está em z = 1,5.
+    expect(q.posicao[2]).toBeLessThan(2);
+  });
+
+  it('no alto do caracol, a câmera não a procura através dos degraus', () => {
+    const cena = cenaEm('farol_escada', ['alto']);
+    const { peito } = cena.corpos.get('helena')!;
+    const q = cameraFixa(cena, peito);
+    // A volta de baixo passa a cinco metros dos pés dela.
+    expect(q.posicao[1]).toBeGreaterThan(peito[1] - 2);
   });
 });
 
@@ -129,6 +187,20 @@ describe('a câmera acompanha o corpo', () => {
     const naTela = new Vector3(...sentada.olhos).project(cine.camera).y;
     expect(naTela).toBeGreaterThan(0.1);
     expect(naTela).toBeLessThan(0.95);
+  });
+
+  it('se ela se vira, o plano de rosto é refeito do lado do rosto', () => {
+    const cena = cenaEm('sala_lanterna', ['chegada']);
+    const cine = new Cinegrafista(() => cena);
+    cine.movimentoReduzido = true;
+    cine.novaBatida();
+    cine.cortar(plano('detalhe', 'olhos'), 9000);
+    const antes = cena.corpos.get('helena')!;
+    const virada = { ...antes, rotacao: antes.rotacao + Math.PI };
+    (cena.corpos as Map<string, Corpo>).set('helena', virada);
+    for (let t = 0; t < 3; t += 1 / 30) cine.atualizar(1 / 30);
+    const camera = cine.camera.position.toArray();
+    expect(deLado(camera, virada.olhos, virada.rotacao)).toBeLessThan(100);
   });
 
   it('imagem fixa do mapa fica no ar mesmo sem ninguém à vista', () => {

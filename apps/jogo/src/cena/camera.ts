@@ -1,10 +1,11 @@
 import type { Batida, Plano, Vetor3 } from '@inspire/contratos';
 import { PerspectiveCamera, Vector3 } from 'three';
-import { livreAte } from './geometria.ts';
+import { livreAte, voltaCurta } from './geometria.ts';
 import {
   cameraFixa,
   enquadrar,
   escolherLado,
+  type Corpo,
   type Enquadramento,
   type Set as Cena,
 } from './planos.ts';
@@ -26,6 +27,8 @@ const v3 = (p: Vetor3) => new Vector3(...p);
 const PERDIDO_S = 0.5;
 /** Entre um corte de socorro e outro, para não virar pisca-pisca. */
 const SOCORRO_S = 1.4;
+/** A partir deste ângulo com a câmera, só se vê a nuca. */
+const DE_COSTAS = (115 * Math.PI) / 180;
 /** Quanto a câmera anda, no máximo, ao aproximar ou afastar: de longe, 20% do caminho atravessaria a cena. */
 const PASSEIO_M = 1.8;
 
@@ -129,14 +132,31 @@ export class Cinegrafista {
       ? this.deriva.length() < 0.6
       : this.enxerga(quem.olhos, cena.colisoes) &&
         (q.segue !== null || this.noQuadro(v3(quem.peito)));
-    this.perdido = visivel ? 0 : this.perdido + dt;
+    const deCostas = !q.primeira_pessoa && this.pedeRosto() && this.pelasCostas(quem);
+    this.perdido = visivel && !deCostas ? 0 : this.perdido + dt;
     if (this.perdido < PERDIDO_S || this.idade < SOCORRO_S) return;
     const resto = Math.max(2, this.duracao - this.idade) * 1000;
+    if (visivel) {
+      // Ela só se virou: o mesmo plano, refeito do lado em que o rosto está agora.
+      this.aplicar(enquadrar(this.plano, cena, this.lado), this.movimento, resto);
+      return;
+    }
     // Ainda andando, um plano fechado perderia de novo: abre e espera ela parar.
     this.aplicar(cameraFixa(cena, quem.peito), 'parada', resto);
     if (this.enxerga(quem.olhos, cena.colisoes) && this.noQuadro(v3(quem.peito))) return;
     const medio: Plano = { ...this.plano, angulo: 'medio', alvo: 'personagem', alvo_id: quem.id };
     this.aplicar(enquadrar(medio, cena, this.lado), 'seguir', resto);
+  }
+
+  private pedeRosto(): boolean {
+    const p = this.plano!;
+    return ['detalhe', 'medio'].includes(p.angulo) && ['rosto', 'olhos'].includes(p.alvo);
+  }
+
+  private pelasCostas(quem: Corpo): boolean {
+    const { x, z } = this.camera.position;
+    const ate = Math.atan2(x - quem.olhos[0], z - quem.olhos[2]);
+    return Math.abs(voltaCurta(quem.rotacao, ate)) > DE_COSTAS;
   }
 
   private sujeito(cena: Cena): string {

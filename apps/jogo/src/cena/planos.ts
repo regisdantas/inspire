@@ -1,5 +1,5 @@
 import type { Batida, Cenario, Plano, Vetor3 } from '@inspire/contratos';
-import { dentroDe, livreAte } from './geometria.ts';
+import { dentroDe, livreAte, voltaCurta } from './geometria.ts';
 import type { Caixa } from './planta.ts';
 
 /** Onde estão as partes do corpo de alguém, em metros do mundo. */
@@ -79,23 +79,50 @@ function recortar(de: Vetor3, para: Vetor3, limites: { minimo: Vetor3; maximo: V
 /** Aberto ao tempo, a câmera pode sair dos limites do lugar; dentro de paredes, não. */
 const aoArLivre = (l: Set['lugar']) => l.exposicao >= 3;
 
-/** A câmera fixa do lugar que melhor enxerga a personagem. */
+/** Giro e elevação, em radianos, de quem olha de um ponto para outro. */
+function rumo(de: Vetor3, para: Vetor3): [giro: number, elevacao: number] {
+  const [x, y, z] = [para[0] - de[0], para[1] - de[1], para[2] - de[2]];
+  return [Math.atan2(x, z), Math.atan2(y, Math.hypot(x, z))];
+}
+
+/** Só o que passa da folga: dentro dela, a composição do mapa fica como foi pensada. */
+const excesso = (desvio: number, folga: number) =>
+  Math.sign(desvio) * Math.max(0, Math.abs(desvio) - folga);
+
+/** Quanto girar uma câmera do mapa para a pessoa caber na imagem com alguma margem. */
+function giroAte(c: Set['lugar']['cameras'][number], foco: Vetor3): [number, number] {
+  const [giro, elevacao] = rumo(c.posicao, c.alvo);
+  const [giroFoco, elevacaoFoco] = rumo(c.posicao, foco);
+  const meia = (c.abertura * Math.PI) / 360;
+  const largura = Math.atan(Math.tan(meia) * 1.6);
+  return [
+    excesso(voltaCurta(giro, giroFoco), largura * 0.65),
+    excesso(elevacaoFoco - elevacao, meia * 0.5),
+  ];
+}
+
+/** A câmera fixa do lugar que melhor enxerga a personagem, virada até ela se preciso. */
 export function cameraFixa(set: Set, foco: Vetor3): Enquadramento {
   const melhor = set.lugar.cameras
     .map((c, i) => {
       const d = distancia(c.posicao, foco);
       const visto = livreAte(c.posicao, foco, set.colisoes) >= d - 0.35;
-      const eixo = [c.alvo[0] - c.posicao[0], c.alvo[1] - c.posicao[1], c.alvo[2] - c.posicao[2]];
-      const ate = [foco[0] - c.posicao[0], foco[1] - c.posicao[1], foco[2] - c.posicao[2]];
-      const cos =
-        (eixo[0]! * ate[0]! + eixo[1]! * ate[1]! + eixo[2]! * ate[2]!) / (Math.hypot(...eixo) * d);
-      const angulo = (Math.acos(Math.min(1, cos)) * 180) / Math.PI;
-      const emQuadro = angulo < c.abertura * 0.62;
-      return { c, nota: (visto ? 8 : 0) + (emQuadro ? 4 : 0) - angulo / 45 - i * 0.1 };
+      const vira = giroAte(c, foco);
+      const falta = Math.hypot(...vira);
+      return { c, vira, nota: (visto ? 8 : 0) + (falta ? 0 : 4) - falta * 1.3 - i * 0.1 };
     })
-    .sort((a, b) => b.nota - a.nota)[0]?.c;
+    .sort((a, b) => b.nota - a.nota)[0];
   if (!melhor) return { posicao: soma(foco, [3, 1.5, 3]), alvo: foco, abertura: 50, segue: null };
-  return { posicao: melhor.posicao, alvo: melhor.alvo, abertura: melhor.abertura, segue: null };
+  const { c, vira } = melhor;
+  const base = { posicao: c.posicao, abertura: c.abertura, segue: null };
+  if (!vira[0] && !vira[1]) return { ...base, alvo: c.alvo };
+  // Longe demais da composição do mapa não há o que preservar: ela vai para o meio.
+  if (Math.hypot(...vira) > 1) return { ...base, alvo: foco };
+  const [giro, elevacao] = rumo(c.posicao, c.alvo);
+  const [g, e] = [giro + vira[0], elevacao + vira[1]];
+  const d = distancia(c.posicao, foco);
+  const direcao: Vetor3 = [Math.sin(g) * Math.cos(e), Math.sin(e), Math.cos(g) * Math.cos(e)];
+  return { ...base, alvo: soma(c.posicao, vezes(direcao, d)) };
 }
 
 /** Graus a partir da frente do rosto. Chegar mais perto é melhor que dar a volta na pessoa. */
@@ -108,8 +135,11 @@ const GIROS = [
 /** Mais perto que isto, um objeto visto pelos olhos dela vira uma mancha. */
 const VISTA_MINIMA = 0.55;
 
-/** Objeto grande pede distância, mas daqui para mais o detalhe deixa de ser detalhe. */
-const AFASTA_NO_MAXIMO = 2.1;
+/**
+ * Objeto grande pede distância. Dentro de casa ela tem limite; um barco se vê de longe, ou a
+ * câmera acaba dentro da cabine.
+ */
+const distanciaDoObjeto = (raio: number) => (raio > 1.3 ? raio * 2.6 : Math.min(raio * 3.4, 2.1));
 
 /** Traduz o plano da Diretora em câmera, corrigindo parede no caminho e alvo perdido. */
 export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
@@ -131,7 +161,7 @@ export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
     const posicao = soma(heroi.olhos, vezes(direcaoPlana(heroi.olhos, alvo), 0.14));
     const d = distancia(posicao, alvo);
     // Nariz na parede não é vista de ninguém: melhor mostrar o rosto dela.
-    if (d < VISTA_MINIMA || livreAte(posicao, alvo, set.colisoes) < Math.min(d - 0.35, 2.2)) {
+    if (d < VISTA_MINIMA || livreAte(posicao, alvo, set.colisoes) < Math.min(d - 0.35, 6)) {
       return enquadrar(
         { ...plano, angulo: 'detalhe', alvo: 'rosto', alvo_id: heroi.id },
         set,
@@ -182,7 +212,7 @@ export function enquadrar(plano: Plano, set: Set, lado: 1 | -1): Enquadramento {
     }[plano.alvo];
   const ehRosto = !objeto && ['rosto', 'olhos', 'personagem'].includes(plano.alvo);
   const longe = volume
-    ? Math.max(detalhe ? 0.95 : 1.8, Math.min(volume.raio * 3.4, AFASTA_NO_MAXIMO))
+    ? Math.max(detalhe ? 0.95 : 1.8, distanciaDoObjeto(volume.raio))
     : detalhe
       ? plano.alvo === 'olhos'
         ? 0.8

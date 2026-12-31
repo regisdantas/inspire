@@ -57,7 +57,7 @@ casa=[
  cx('botas',1.7,8,4.3,2.0,8.3,4.55,'#2f3a33','borracha',colide=False),
  dict(id='porta_da_rua',forma='porta',eixo=[.55,8,4.075],largura=.9,altura=2.08,abre=105,cor='#6b4a35',material='madeira'),
  dict(id='telhado',forma='telhado',min=[-6.45,10.9,-2],max=[6.45,12.3,4.5],cor='#7a4a38',material='telha'),
- cx('beiral',-6.4,10.55,4.0,6.4,10.68,7.3,'#5b4437',colide=False),
+ cx('beiral',-6.4,10.55,4.0,6.4,10.68,7.3,'#5b4437',colide=False,tapa=True),
 ]
 cais=[
  cx('piso_galpao',-30.1,1.45,39.9,-23.9,1.6,46.1,'#6f5a45',colide=False),
@@ -85,7 +85,7 @@ farol=[
  anel('piso_lanterna',0,2.45,33.14,33.28,'#5b5a55','ferro',vao=dict(angulo=0,abertura=70,raio_interno=1.1)),
  anel('varandim_piso',2.4,3.9,33.14,33.28,FER,'ferro'),
  dict(id='varandim_grade',forma='grade_circular',centro=[60,10],raio=3.82,y=[33.28,34.3],barras=36,cor=FER,material='ferro'),
- dict(id='lanterna',forma='gaiola',centro=[60,10],raio=2.45,y=[33.28,36.4],montantes=12,base=0.55,porta=dict(angulo=115,largura=0.9),cor=FER,material='ferro'),
+ dict(id='lanterna',forma='gaiola',centro=[60,10],raio=2.45,y=[33.28,36.4],montantes=12,base=0.55,porta=dict(angulo=115,largura=0.9),chapa=dict(angulo=315,altura=2.35),cor=FER,material='ferro'),
  dict(id='cupula',forma='cone',centro=[60,10],raio=2.85,y=[36.4,38.4],cor='#7c3028',material='ferro'),
 ]
 estrada=[

@@ -469,6 +469,14 @@ const TAPAM: Record<string, Caixa[]> = {
     { min: [0.65, 1.1, -0.32], max: [1.1, 2, 0.36] },
     { min: [0.6, 2, -0.14], max: [1, 2.9, 0.18] },
   ],
+  'objetos/porta': [{ min: [-0.44, 0, -0.04], max: [0.44, 2.07, 0.04] }],
+  'objetos/porta_aberta': [{ min: [-0.61, 0, -0.87], max: [-0.42, 2.07, 0.02] }],
+  // Meio aberta, em diagonal: três pedaços, para a sobra dos cantos não tapar à toa.
+  'objetos/porta_arrombada': [
+    { min: [-0.46, 0, -0.27], max: [-0.28, 2.07, 0.03] },
+    { min: [-0.32, 0, -0.53], max: [-0.14, 2.07, -0.24] },
+    { min: [-0.18, 0, -0.8], max: [0, 2.07, -0.5] },
+  ],
 };
 /** O que um objeto parado tapa, em metros do mundo. */
 export function tapadoPor(modelo: string | null, posicao: Vetor3, rotacao: number): Caixa[] {

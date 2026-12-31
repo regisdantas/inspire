@@ -10,7 +10,7 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 | 2. Simulação e debug | concluída |
 | 3. História assistível no debug | concluída |
 | 4. Jogo com formas simples | concluída, falta ouvir com voz real no Edge |
-| 5. Arte final | em andamento |
+| 5. Arte final | pronta para a conferência do usuário: falta medir quadros por segundo, ouvir e julgar (ver Pendências) |
 
 ## Autorizações do usuário (30/12/2026)
 
@@ -28,7 +28,10 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 | 31/12/2026 | episódio inteiro, Impetuosa, 68 batidas | 0,11156 |
 | 31/12/2026 | episódio inteiro, Acolhedora, 66 batidas | 0,12519 |
 | 31/12/2026 | episódio inteiro, Contemplativa, 78 batidas | 0,14268 |
-| | **Total** | **0,518** |
+| 31/12/2026 | episódio inteiro no jogo, Impetuosa, 78 batidas | 0,13131 |
+| 31/12/2026 | reencenações avulsas, para afinar os prompts (fora do banco) | 0,00640 |
+| 31/12/2026 | episódio inteiro no jogo, Acolhedora, 66 batidas | 0,11803 |
+| | **Total** | **0,774** |
 
 ## Decisões
 
@@ -79,6 +82,19 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 44. **Programas de vídeo aquecidos ao abrir a sessão**, enquanto a tela está escura, para a placa não travar na primeira imagem de cada lugar.
 45. **Duas pessoas no mesmo ponto do mapa:** o jogo põe quem chega depois um passo ao lado, longe de móvel e parede (`vagas.ts`). Antes, os corpos se atravessavam. O servidor não muda.
 46. **A câmera trabalha no cômodo em que Helena está**, mesmo quando ela já vai a caminho de outro, e desce junto com quem senta ou se curva.
+47. **Porta fechada é parede para a câmera**, mas não para quem anda. Na sessão real, a mensagem do pai tocou inteira com a câmera do lado errado da porta da rua.
+48. **Objeto em detalhe é mirado pelo meio dele**, e a câmera recua conforme o tamanho. Antes ela mirava o ponto de apoio: a lente do farol aparecia pelo pedestal, e a porta, pelo rodapé.
+49. **Riscos de lápis da lanterna** estavam por trás da chapa, invisíveis. A chapa ficou mais clara e os riscos, à frente dela.
+50. **Legenda em trechos de até 170 letras**, trocados junto com a voz, na faixa entre os comandos e a roda.
+51. **Lâmpada e chama têm corpo** (0,9 m somados à distância): a dois metros a luz é a mesma, e quem encosta não estoura.
+52. **A espera se reparte:** se a próxima cena vai demorar mais que o resto da atual, a diferença vira pausas curtas entre as partes.
+53. **Palavras e truques gastos:** no quarto do pai, Iara pediu oito vezes para segurar a porta, e Helena pensou no aperto do peito em quase toda batida do farol. O código agora lista as palavras gastas, e os prompts do NPC (versão 4) e dos Pensamentos (versão 2) pedem outra saída.
+54. **Salto no relógio separa as lembranças:** ao amanhecer, Helena ainda gritava para Tomé, já salvo, não sair do lugar.
+55. **Chapa da lanterna e forro da varanda tapam só a câmera** (`tapa` e `chapa` na planta), sem virar parede para quem anda. O vidro não tapa.
+56. **Objeto grande em detalhe é visto de longe:** a câmera ficava dentro da cabine do barco.
+57. **Plano de rosto é refeito se ela se vira**, quando a câmera passaria a mostrar a nuca.
+58. **Plano geral nunca perde Helena:** se ela está fora do quadro, a câmera do mapa se vira o mínimo até ela. No começo do píer, o plano mostrava só o mar.
+59. **Porta do quarto e degraus do farol tapam a câmera.** Aberta, a porta escondia quem acabava de entrar; do alto do caracol, só se viam os degraus.
 
 ## Medições
 
@@ -111,7 +127,7 @@ Mesmo mapa. A Cautelosa recebeu cinco inspirações (batidas 8, 20, 34, 48 e 60)
 | Final | A luz inteira | Meia-luz | Meia-luz | A luz inteira |
 | Tick médio / pior | 13,6 s / 28,0 s | 12,5 s / 23,8 s | 14,0 s / 24,5 s | 13,5 s / 29,0 s |
 
-O que ficou bom: subtexto de Iara (tarefas no lugar de afeto) e de Tomé (piada para fugir), pistas que voltam, final merecido. Defeitos vistos e tratados: decisões 16 a 21. A Cautelosa rodou antes desses ajustes; as outras três, antes dos ajustes 19 a 21 e do descanso da emoção. **O efeito dos últimos ajustes só foi conferido em teste automático**, não em episódio real; isso fica para a sessão real da entrega final.
+O que ficou bom: subtexto de Iara (tarefas no lugar de afeto) e de Tomé (piada para fugir), pistas que voltam, final merecido. Defeitos vistos e tratados: decisões 16 a 21. A Cautelosa rodou antes desses ajustes; as outras três, antes dos ajustes 19 a 21 e do descanso da emoção. O efeito deles foi conferido depois, nos dois episódios reais vistos no jogo (abaixo).
 
 Com 13 s de cálculo e batidas de 10 a 15 s, a cena às vezes respira à espera da próxima. É o comportamento previsto na seção 6.6.
 
@@ -141,9 +157,33 @@ Mesmas condições. "À vista" é o que a câmera desenha; "com sombras" soma os
 | galpão, 2 pessoas | 78 | 203 mil | 501 mil |
 | varanda em qualidade baixa | 77 | 264 mil | 444 mil |
 
-Dentro das metas de 250 chamadas e 500 mil triângulos visíveis. A arte para a web pesa 6,1 MB, de 60 permitidos.
+Dentro das metas de 250 chamadas e 500 mil triângulos visíveis. A carga da web soma 14,5 MB, de 60 permitidos: 6,2 MB de modelos, 6,4 MB de sons e 1,9 MB de programa.
+
+### Dois episódios reais vistos no jogo (31/12/2026)
+
+Do menu à tela final, em velocidade normal, com cinco inspirações cada e fotos a cada troca de legenda. Nenhum erro de IA nem aviso na tela. A voz era simulada.
+
+| | Impetuosa | Acolhedora |
+|---|---|---|
+| Batidas e duração | 78, em 21m41s | 66, em 19m41s |
+| Final | A luz inteira | A luz inteira |
+| Tick médio / pior | 13,3 s / 23,0 s | 14,2 s / 25,7 s |
+| Batida exibida, em média | 14,0 s | 15,8 s |
+| Espera entre batidas: média / mediana / maior | 2,3 s / 0,9 s / 10,4 s | 1,75 s / 0 s / 12,6 s |
+| Esperas acima de 3 s | 27 de 77 | 14 de 65 |
+
+Latência média por agente, nos dois: Decisão 3,8 s, NPC 3,8 e 4,0 s, Reflexão 3,5 e 3,4 s, Inconsciente 2,1 e 2,2 s, Diretora 1,6 s, Pensamentos 0,95 s.
+
+A Impetuosa mostrou os defeitos das decisões 47 a 54, e a Acolhedora já rodou com eles corrigidos. São temperamentos e caminhos diferentes, então a queda na espera indica melhora, mas não a prova sozinha.
+
+**Leitura das falas:** na segunda, Iara varia de assunto e de gesto, o aperto no peito saiu dos pensamentos, e o amanhecer já trata a ressaca como passado. Ainda voltam muito "doze segundos" e "um minuto e doze"; ficou assim, por serem pistas da história.
+
+**Não conferido com IA real:** as decisões 55 a 59 vieram das fotos da Acolhedora e de episódios simulados, e só foram vistas em fotos de cena, testes e simulação.
 
 ## Pendências do usuário
 
-- Conferir vozes no Edge e a sincronia real da voz com a cena, quadros por segundo, beleza, ritmo e emoção (seção 21).
+- **Vozes no Edge** e a sincronia real delas com a cena e a legenda. Aqui a voz é simulada.
+- **Quadros por segundo** na placa de verdade: meta de 60 em 1080p, e no mínimo 30 em qualidade baixa.
+- **Ouvir** ambientes, efeitos e trilha, e o equilíbrio deles com a voz. Aqui só foi possível medir volume e emenda dos laços.
+- **Beleza, ritmo e emoção** do episódio inteiro.
 - Conferir a identidade dos commits: eles saem com o nome e o e-mail da configuração global do git desta máquina.

@@ -13,7 +13,8 @@ interface Comum {
   material: string;
 }
 export type Peca =
-  | (Comum & Caixa & { forma?: 'caixa'; colide: boolean; movel?: boolean })
+  /** `tapa`: ninguém esbarra, mas a câmera não vê através. */
+  | (Comum & Caixa & { forma?: 'caixa'; colide: boolean; movel?: boolean; tapa?: boolean })
   | (Comum & {
       forma: 'anel';
       centro: [number, number];
@@ -57,6 +58,8 @@ export type Peca =
       montantes: number;
       base: number;
       porta: { angulo: number; largura: number };
+      /** O montante fechado de chapa até o alto, em vez de vidro. */
+      chapa: { angulo: number; altura: number };
     })
   | (Comum & { forma: 'cone'; centro: [number, number]; raio: number; y: [number, number] })
   /** Folha que abre sozinha quando alguém passa. */
@@ -113,6 +116,44 @@ export function colisoesDe(planta: Planta, conjunto: string): Caixa[] {
     if (p.forma === 'torre') return caixasDaTorre(p);
     if (p.forma === undefined || p.forma === 'caixa') return p.colide ? [p] : [];
     return [];
+  });
+}
+
+/** Cada degrau do caracol em três caixinhas, do miolo para a parede. */
+function degrausDe(p: Extract<Peca, { forma: 'escada_caracol' }>): Caixa[] {
+  const alto = (p.y[1] - p.y[0]) / p.degraus;
+  const parte = (p.raio_externo - p.raio_interno) / 3;
+  return Array.from({ length: p.degraus * 3 }, (_, n): Caixa => {
+    const i = Math.floor(n / 3);
+    const a = (p.angulo_inicial * Math.PI) / 180 + ((i + 0.5) * Math.PI * 2) / p.por_volta;
+    const r = p.raio_interno + parte * ((n % 3) + 0.5);
+    const [x, z] = [p.centro[0] + Math.cos(a) * r, p.centro[1] + Math.sin(a) * r];
+    const y = p.y[0] + (i + 1) * alto;
+    const m = parte / 2;
+    return { min: [x - m, y - 0.05, z - m], max: [x + m, y, z + m] };
+  });
+}
+
+/** O que só atrapalha a câmera: forro da varanda, chapa da lanterna, degraus do farol. */
+export function tapamDe(planta: Planta, conjunto: string): Caixa[] {
+  return (planta.conjuntos[conjunto] ?? []).flatMap((p) => {
+    if (p.forma === 'escada_caracol') return degrausDe(p);
+    if (p.forma === 'gaiola') {
+      const fatia = 360 / p.montantes;
+      const raio = p.raio * Math.cos((fatia / 2) * (Math.PI / 180));
+      const meio = (p.chapa.angulo * Math.PI) / 180;
+      const [dx, dz] = [Math.cos(meio), Math.sin(meio)];
+      const largura = 2 * p.raio * Math.sin((fatia / 2) * (Math.PI / 180));
+      return Array.from({ length: 9 }, (_, i): Caixa => {
+        const lado = (i / 8 - 0.5) * largura;
+        const [x, z] = [p.centro[0] + dx * raio - dz * lado, p.centro[1] + dz * raio + dx * lado];
+        return {
+          min: [x - 0.05, p.y[0], z - 0.05],
+          max: [x + 0.05, p.y[0] + p.chapa.altura, z + 0.05],
+        };
+      });
+    }
+    return (p.forma === undefined || p.forma === 'caixa') && p.tapa ? [p] : [];
   });
 }
 

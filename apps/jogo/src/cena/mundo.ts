@@ -30,6 +30,7 @@ import {
   colisoesDe,
   folhaFechada,
   plantaDe,
+  tapamDe,
   type Caixa,
   type LuzFixa,
   type Peca,
@@ -105,6 +106,7 @@ export class Mundo {
   private readonly fabrica: Fabrica;
   private readonly lugares: Map<string, Lugar>;
   private readonly colisoes = new Map<string, Caixa[]>();
+  private readonly tapam = new Map<string, Caixa[]>();
   private readonly emCena = new Map<string, Posicao>();
   /** Onde cada um fica de fato: o ponto do mapa ou um passo ao lado dele. */
   private readonly vagas = new Map<string, Vetor3>();
@@ -149,6 +151,7 @@ export class Mundo {
         if (o.name.startsWith('flutua_')) this.flutuam.push(o);
       });
       this.colisoes.set(id, colisoesDe(this.planta, id));
+      this.tapam.set(id, tapamDe(this.planta, id));
     }
     this.cena.add(
       criarTerreno(),
@@ -423,7 +426,12 @@ export class Mundo {
       objetos,
       protagonista: this.cenario.protagonista,
       parceiro: this.parceiro && corpos.has(this.parceiro) ? this.parceiro : null,
-      colisoes: [...(this.colisoes.get(this.lugar.conjunto) ?? []), ...tapado, ...portas],
+      colisoes: [
+        ...(this.colisoes.get(this.lugar.conjunto) ?? []),
+        ...(this.tapam.get(this.lugar.conjunto) ?? []),
+        ...tapado,
+        ...portas,
+      ],
       olhar: this.olhar,
     };
   }

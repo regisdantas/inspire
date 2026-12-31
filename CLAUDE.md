@@ -4,7 +4,7 @@ Orientação para o Claude Code (claude.ai/code) neste repositório. Este arquiv
 
 ## 0. Estado atual
 
-**Etapas 1 a 4 concluídas; a etapa 5 está em andamento (seção 19).** Já existem contratos, banco, motor, mapa completo, o tick com IA, o servidor, o pacote `cliente`, o painel de debug e o jogo em 3D com formas simples. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
+**As cinco etapas da seção 19 estão implementadas.** O episódio roda do menu ao final no jogo em 3D, com arte, som e trilha próprios. A etapa 5 só fecha depois da conferência do usuário: quadros por segundo na placa real, vozes no Edge, som e julgamento da obra. O andamento detalhado está no diário, [docs/PROGRESSO.md](docs/PROGRESSO.md). Atualize esta seção ao fim de cada etapa.
 
 | Vou trabalhar em | Ler |
 |---|---|
@@ -282,10 +282,10 @@ Todos os números ficam em `motor/ajustes.ts`, com nome e comentário. Conhecime
 - **Step:** calcula um tick, exibe e para.
 - **Run:** com uma cena em exibição, pode haver só mais um tick calculado ou em cálculo.
 - O cliente pede o próximo tick **o mais tarde possível sem criar silêncio**: `tempo restante da cena ≤ média dos últimos 5 cálculos + 1 s`. Assim a inspiração ainda alcança o próximo tick.
-- Se o cálculo atrasar, a cena respira: câmera lenta no ambiente, mar, respiração. Nunca tela congelada.
+- Se o cálculo atrasar, a cena respira: a espera prevista se reparte em pausas de até 1,8 s entre as partes, e o que sobrar vira câmera lenta no ambiente, mar, respiração. Nunca tela congelada.
 - **Pause** termina a parte atual e para. O tick já calculado fica guardado.
 
-Medição de 30/12/2026, com contexto de 1.700 tokens: cerca de 1,4 s por chamada sem raciocínio e 2,3 s com raciocínio baixo. Medição de 31/12/2026, com o tick completo e contextos de 2 a 3 mil tokens: 12 s em média com um NPC, até 16 s com aprofundamento.
+Medição de 30/12/2026, com contexto de 1.700 tokens: cerca de 1,4 s por chamada sem raciocínio e 2,3 s com raciocínio baixo. Medição de 31/12/2026, com o tick completo e contextos de 2 a 4 mil tokens: 13 a 14 s em média nos seis episódios reais, e 29 s no pior tick, com segunda decisão, dois NPCs e a reflexão do fim de cena.
 
 ---
 
@@ -293,7 +293,7 @@ Medição de 30/12/2026, com contexto de 1.700 tokens: cerca de 1,4 s por chamad
 
 | Regra | Valor |
 |---|---|
-| Memória curta | 20 itens, 12 ticks; lembrar renova o prazo |
+| Memória curta | 20 itens, 12 ticks; lembrar renova o prazo. Se o relógio pula 60 min ou mais entre cenas, o que é anterior vai para o contexto como "antes", não como "há pouco" |
 | Vira longa | emoção efetiva alta ou mais, evento `marcante`, ou ação memorizar |
 | Trauma | memória longa com gatilhos (som, objeto, lugar, palavra). Acionado, entra sempre no contexto, dispara instinto e permite choque |
 | Recuperação | até 6 memórias, 4 conhecimentos e 4 crenças |
@@ -335,6 +335,7 @@ Modelo único em `OPENAI_MODEL` (`gpt-6-luna`), pela Responses API, com saída e
 - No máximo uma metáfora por batida. Prefira detalhe concreto do lugar.
 - Cada personagem segue a ficha de voz e os exemplos do mapa. Sem o nome, deve dar para saber quem falou.
 - Silêncio e gesto são respostas válidas.
+- O código aponta as **palavras gastas** (as fortes que já estão em duas ou mais das últimas falas ou pensamentos), e o prompt pede para não voltar a elas nem ao mesmo truque de conversa.
 
 ---
 
@@ -572,7 +573,7 @@ A Diretora escolhe os planos; o espectador pode travar um ângulo e voltar ao **
 | Olhos (primeira pessoa), Ombro, Médio, Geral, Detalhe | rosto, olhos, mãos, braços, pés, objeto, outro personagem, o que ela olha | parada, seguir, aproximar, afastar, orbitar, acompanhar o olhar, na mão |
 
 - Plano de no mínimo 2 s, sem repetir ângulo e alvo três vezes seguidas, e respeitando o eixo da conversa.
-- O código corrige planos que atravessem parede ou percam o alvo, também durante o plano: se o alvo some por meio segundo, a câmera corta para onde dá para vê-lo.
+- O código corrige planos que atravessem parede ou porta fechada ou percam o alvo, também durante o plano: se o alvo some por meio segundo, a câmera corta para onde dá para vê-lo. No plano geral, a câmera do mapa se vira o mínimo para a personagem caber na imagem.
 - **Regra reserva:** fala, Ombro; pensamento, Detalhe no rosto ou Olhos; ação, Médio; mudança de lugar, Geral.
 
 ### 15.4 Atuação
@@ -600,7 +601,7 @@ Web Speech API, sem custo e sem chave. **Navegador oficial: Microsoft Edge no Wi
 - **Velocidade padrão 2.0**, ajustável de 0,8 a 2,5.
 - **Pensamento:** 70% do volume, 90% da velocidade, ambiente abafado, legenda em itálico. As vozes do Edge não aceitam mudança de tom; não dependa disso.
 - O áudio só começa após um clique; o botão "Começar" resolve isso. A lista de vozes carrega com atraso: espere `voiceschanged`.
-- Texto dividido em trechos de até 12 s, por causa de cortes no Chrome. Se o fim da fala não chegar, um limite de tempo (dobro do estimado + 3 s) libera a cena.
+- Texto dividido em trechos de até 12 s, por causa de cortes no Chrome, e de até 170 letras, para a legenda nunca cobrir a cena. A legenda troca de trecho junto com a voz. Se o fim da fala não chegar, um limite de tempo (dobro do estimado + 3 s) libera a cena.
 - Tudo passa por um adaptador, `ServicoDeVoz`. O mapa aceita um campo `audio` para trocar uma fala fixa por gravação, como a mensagem do pai.
 
 ### 16.2 Som
