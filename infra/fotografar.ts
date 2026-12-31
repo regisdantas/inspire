@@ -254,6 +254,98 @@ const FOTOS: Foto[] = [
     camera: 'geral',
     objetos: { boa_hora: 'a_deriva' },
   },
+  // Planos de perto que já deram defeito em um episódio inteiro.
+  {
+    nome: 'perto-vela',
+    lugar: 'cozinha',
+    luz: 'vela',
+    chuva: 4,
+    elenco: [[H, 'lado_da_mesa', 'em_pe', 'atenta']],
+    plano: ['medio', 'personagem', H],
+    objetos: { vela: 'acesa' },
+  },
+  {
+    nome: 'perto-dois',
+    lugar: 'quarto_anselmo',
+    luz: 'noite',
+    elenco: [
+      [H, 'porta', 'em_pe', 'atenta'],
+      ['iara', 'porta', 'em_pe', 'triste'],
+    ],
+    plano: ['medio', 'personagem', H],
+  },
+  {
+    nome: 'perto-lampada',
+    lugar: 'galpao',
+    luz: 'noite',
+    elenco: [
+      [H, 'bancada', 'em_pe', 'atenta'],
+      ['tome', 'rede', 'em_pe', 'sorriso'],
+    ],
+    plano: ['medio', 'personagem', 'tome'],
+  },
+  {
+    nome: 'perto-galpao',
+    lugar: 'galpao',
+    luz: 'tempestade',
+    chuva: 5,
+    elenco: [[H, 'porta', 'em_pe', 'tensa']],
+    plano: ['medio', 'personagem', H],
+    objetos: { corda_de_anselmo: 'com_helena' },
+  },
+  {
+    nome: 'perto-pier',
+    lugar: 'pier',
+    luz: 'tempestade',
+    chuva: 5,
+    elenco: [[H, 'comeco', 'em_pe', 'assustada']],
+    plano: ['medio', 'personagem', H],
+    objetos: { corda_de_anselmo: 'com_helena' },
+  },
+  {
+    nome: 'perto-pier-rosto',
+    lugar: 'pier',
+    luz: 'tempestade',
+    chuva: 5,
+    elenco: [[H, 'meio', 'em_pe', 'tensa']],
+    plano: ['detalhe', 'rosto', H],
+  },
+  {
+    nome: 'perto-varandim',
+    lugar: 'varandim',
+    luz: 'amanhecer',
+    elenco: [[H, 'porta', 'em_pe', 'cansada']],
+    plano: ['medio', 'personagem', H],
+    objetos: { corda_de_anselmo: 'com_helena' },
+  },
+  {
+    nome: 'perto-farol',
+    lugar: 'farol_base',
+    luz: 'tarde',
+    elenco: [[H, 'latas', 'em_pe', 'atenta']],
+    plano: ['geral', 'personagem', H],
+  },
+  {
+    nome: 'perto-farol-porta',
+    lugar: 'farol_base',
+    luz: 'noite',
+    elenco: [[H, 'porta', 'em_pe', 'atenta']],
+    plano: ['medio', 'personagem', H],
+  },
+  {
+    nome: 'perto-farol-latas',
+    lugar: 'farol_base',
+    luz: 'noite',
+    elenco: [[H, 'latas', 'em_pe', 'atenta']],
+    plano: ['medio', 'personagem', H],
+  },
+  {
+    nome: 'perto-farol-pe_da_escada',
+    lugar: 'farol_base',
+    luz: 'noite',
+    elenco: [[H, 'pe_da_escada', 'em_pe', 'atenta']],
+    plano: ['medio', 'personagem', H],
+  },
   {
     nome: 'pulso',
     lugar: 'cozinha',
@@ -359,6 +451,9 @@ try {
   const fila = [...escolhidas];
   const fotografar = async (p: typeof pagina) => {
     await p.evaluate((c) => (window as never as { montar(c: unknown): void }).montar(c), cenario);
+    // Prontos antes da primeira cena: o que passar disso depois é travada na placa de verdade.
+    const programas = () => p.evaluate('window.programas()');
+    console.log(`${String(await programas())} programas aquecidos`);
     for (let f = fila.shift(); f; f = fila.shift()) {
       const comeco = Date.now();
       const m = await p.evaluate(
@@ -383,6 +478,7 @@ try {
         `${m.chamadas ?? '?'} chamadas`,
         `${m.visiveis ?? '?'} triângulos à vista`,
         `${m.triangulos ?? '?'} com sombras`,
+        `${String(await programas())} programas`,
         `${Date.now() - comeco} ms`,
       );
     }

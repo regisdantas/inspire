@@ -179,4 +179,29 @@ describe('ator modelado', () => {
     expect(osso(a, 'hand_l')[1]).toBeGreaterThan(solta[1] + 0.05);
     expect(a.mao('lampiao')).toBeInstanceOf(Object3D);
   });
+
+  it('o lampião pende a prumo, parada ou andando', () => {
+    const a = novo();
+    const lampiao = a.mao('lampiao');
+    lampiao.add(new Mesh(new BoxGeometry()));
+    const inclina = () => {
+      a.raiz.updateMatrixWorld(true);
+      return Math.acos(lampiao.matrixWorld.elements[5]!) * (180 / Math.PI);
+    };
+    passar(a, 2);
+    expect(inclina()).toBeLessThan(4);
+    void a.ir([[0, 0, 9]], 0, false);
+    passar(a, 2);
+    expect(inclina()).toBeLessThan(12);
+  });
+
+  it('o que se pega sentada fica na mão, não no ar atrás dela', () => {
+    const [de_pe, sentada] = [novo(), novo()];
+    de_pe.colocar([0, 0, 0], 0, 'em_pe');
+    sentada.colocar([0, 0, 0], 0, 'sentada');
+    passar(sentada, 1);
+    for (const o of ['celular', 'corda']) {
+      expect(sentada.mao(o).position.distanceTo(de_pe.mao(o).position)).toBeLessThan(0.001);
+    }
+  });
 });

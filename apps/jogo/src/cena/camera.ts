@@ -87,9 +87,16 @@ export class Cinegrafista {
     this.aplicar(cameraFixa(cena, heroi.peito), 'aproximar', 24_000);
   }
 
+  /** Uma imagem do mapa está no ar: ninguém dirige a câmera. */
+  get semPlano(): boolean {
+    return this.plano === null;
+  }
+
   /** Imagem fixa pedida pelo mapa: abertura de cena ou final. */
   fixar(q: Enquadramento, dura_ms: number): void {
     this.respirando = false;
+    // Imagem do mapa não tem quem vigiar: ela fica até o próximo plano, mesmo sem ninguém à vista.
+    this.plano = null;
     this.aplicar(q, 'aproximar', dura_ms);
   }
 
@@ -108,7 +115,10 @@ export class Cinegrafista {
     const cena = this.ler();
     if (q.primeira_pessoa) return cena?.corpos.get(cena.protagonista)?.olhos ?? null;
     const c = q.segue ? cena?.corpos.get(q.segue) : undefined;
-    return c ? c.pes : null;
+    if (!c) return null;
+    // Quem senta ou se curva leva o quadro para baixo, a não ser que ele mostre mãos ou pés.
+    const baixo = this.plano && ['maos', 'pes'].includes(this.plano.alvo);
+    return [c.pes[0], baixo ? c.pes[1] : c.olhos[1], c.pes[2]];
   }
 
   /** Alguém andou para trás de uma parede ou saiu do quadro: corta para onde dá para ver. */
@@ -124,7 +134,7 @@ export class Cinegrafista {
     const resto = Math.max(2, this.duracao - this.idade) * 1000;
     // Ainda andando, um plano fechado perderia de novo: abre e espera ela parar.
     this.aplicar(cameraFixa(cena, quem.peito), 'parada', resto);
-    if (this.enxerga(quem.olhos, cena.colisoes)) return;
+    if (this.enxerga(quem.olhos, cena.colisoes) && this.noQuadro(v3(quem.peito))) return;
     const medio: Plano = { ...this.plano, angulo: 'medio', alvo: 'personagem', alvo_id: quem.id };
     this.aplicar(enquadrar(medio, cena, this.lado), 'seguir', resto);
   }
@@ -172,6 +182,7 @@ export class Cinegrafista {
     // Quem anda leva a câmera junto só em 'seguir'; nos outros planos ela gira no lugar.
     if (q.primeira_pessoa || this.movimento === 'seguir' || this.movimento === 'na_mao')
       posicao.add(this.deriva);
+    else posicao.y += this.deriva.y * 0.75;
 
     const t = Math.min(1, this.idade / this.duracao);
     const s = t * t * (3 - 2 * t);

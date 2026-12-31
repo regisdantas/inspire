@@ -30,7 +30,7 @@ blender -b --python arte/scripts/animacoes.py -- <biblioteca-1.glb> <biblioteca-
 |---|---|---|
 | `conjuntos/*.glb` | Modelados para o projeto: `arte/scripts/cenario_casa.py`, `cenario_cais.py`, `cenario_farol.py`, `cenario_vila.py` | do projeto |
 | `terreno/*.glb` | Casas da vila, capela, poste, cerca, capins, arbusto, pedras e coqueiro, em `arte/scripts/cenario_vila.py` | do projeto |
-| `objetos/*.glb` | Os 35 objetos da história, em `arte/scripts/objetos.py` | do projeto |
+| `objetos/*.glb` | Os 36 objetos da história, em `arte/scripts/objetos.py` | do projeto |
 
 Nenhuma textura vem de fora: a cor mora nos vértices e a pincelada é calculada na placa (`apps/jogo/src/arte/tinta-da-arte.ts`). Para refazer tudo:
 

@@ -1,6 +1,6 @@
 /**
  * Vitrine da arte: poses, rostos e modelos em luz neutra, para conferir antes de entrar em cena.
- * Uso: pnpm vitrine <gestos|rostos|posturas|passos|efeitos> [--saida=pasta] [--quem=helena] [--so=sentar,olhar] [--perto]
+ * Uso: pnpm vitrine <gestos|rostos|posturas|passos|efeitos|leva> [--saida=pasta] [--quem=helena] [--so=sentar,olhar] [--perto]
  */
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { resolve } from 'node:path';
@@ -131,6 +131,20 @@ try {
       4,
       420,
     );
+  if (tipo === 'leva')
+    for (const leva of so ?? ['corda_no_ombro', 'lampiao', 'celular'])
+      await folha(
+        leva,
+        [
+          ...[25, -60, 155, 205].map((g) => ({ rotulo: `parada ${g}`, giro: g, segundos: 1 })),
+          { rotulo: 'andando', animacao: 'andar', segundos: 1.3 },
+          { rotulo: 'correndo', animacao: 'correr', segundos: 1.1 },
+          { rotulo: 'sentada', postura: 'sentada', segundos: 1 },
+          { rotulo: 'gesto', animacao: 'puxar_corda', segundos: 0.8 },
+        ].map((p) => ({ giro, ...p, modelo: quem, leva: `objetos/${leva}` })),
+        4,
+        480,
+      );
   if (tipo === 'gestos') {
     const nomes = Object.keys(CLIPES).filter((n) => !so || so.includes(n));
     const poses = nomes.flatMap((n) => {

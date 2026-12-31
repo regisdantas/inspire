@@ -94,12 +94,21 @@ export class Palco implements Encenador {
       this.mundo.clima.aoTrovejar = () => this.som.trovao();
       this.mundo.aoPisar = (naTerra, forca) => this.som.passo(naTerra, forca);
       this.mundo.aliviar(this.qualidade === 'baixa');
+      this.aquecer(this.mundo);
     }
     for (const id of this.mundo.presentes()) this.mundo.retirar(id);
     this.cena = null;
     this.escuroAlvo = 1;
     this.pintura.imagem.escuro = 1;
     tela.setState({ legenda: null, cartao: null });
+  }
+
+  /**
+   * Prepara de uma vez os programas de vídeo do mapa inteiro, enquanto a tela ainda está escura.
+   * Sem isso, a placa para a imagem na primeira vez em que cada lugar aparece.
+   */
+  private aquecer(mundo: Mundo): void {
+    void this.placa.compileAsync(mundo.cena, this.cine.camera).catch(() => undefined);
   }
 
   /** Troca as formas simples pela arte final. Vale para o próximo mundo montado. */
@@ -240,10 +249,14 @@ export class Palco implements Encenador {
     for (const id of mundo.presentes()) {
       if (!batida.elenco.some((a) => a.personagem === id)) mundo.retirar(id);
     }
-    for (const a of batida.elenco) {
+    const fica = (a: Batida['elenco'][number]) => {
       const antes = mundo.posicaoDe(a.personagem);
       const mesmo = antes?.lugar === a.posicao.lugar && antes.ponto === a.posicao.ponto;
-      if (mesmo && !imediato) {
+      return mesmo && !imediato;
+    };
+    for (const a of batida.elenco) if (!fica(a)) mundo.soltarVaga(a.personagem);
+    for (const a of batida.elenco) {
+      if (fica(a)) {
         const ator = mundo.ator(a.personagem);
         ator?.expressar(a.expressao);
         ator?.posar(a.postura);
@@ -319,7 +332,9 @@ export class Palco implements Encenador {
         if (p.destino?.ponto.startsWith(IMAGEM_FIXA)) {
           this.mostrarImagemFixa(p, p.destino);
           plano = undefined;
-        } else if (this.voltarAoLugarDela()) plano ??= planoDaParte(batida, p.id);
+        } else if (this.voltarAoLugarDela() || this.cine.semPlano) {
+          plano ??= planoDaParte(batida, p.id);
+        }
         const encena = this.atuar(p, sinal);
         if (plano) {
           this.cine.cortar(
@@ -489,7 +504,7 @@ export class Palco implements Encenador {
   ): Promise<void> {
     const mundo = this.mundo!;
     const de = mundo.posicaoDe(quem)!;
-    const { posicao, rotacao } = mundo.ponto(para);
+    const { posicao, rotacao } = mundo.vaga(para, quem);
     const heroi = quem === mundo.cenario.protagonista;
     const velocidade = VELOCIDADE_A_PE[correndo ? 'correr' : 'andar'];
     ator.olhar(null);

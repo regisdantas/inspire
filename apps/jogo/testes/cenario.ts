@@ -3,6 +3,7 @@ import { fileURLToPath } from 'node:url';
 import type { Cenario, Vetor3 } from '@inspire/contratos';
 import { parse } from 'yaml';
 import { colisoesDe, plantaDe } from '../src/cena/planta.ts';
+import { tapadoPor } from '../src/cena/objetos.ts';
 import type { Corpo, Set as Cena } from '../src/cena/planos.ts';
 
 type Lugar = Cenario['lugares'][number];
@@ -17,7 +18,14 @@ export const mapa = parse(
   id: string;
   lugares: Lugar[];
   sons: { id: string }[];
-  objetos: { id: string; modelo: string | null; estados: Record<string, { modelo?: string }> }[];
+  objetos: {
+    id: string;
+    lugar: string;
+    posicao: Vetor3;
+    rotacao?: number;
+    modelo: string | null;
+    estados: Record<string, { modelo?: string }>;
+  }[];
 };
 
 export const planta = plantaDe(mapa.id);
@@ -57,7 +65,12 @@ export function cenaEm(
     objetos: new Map(),
     protagonista: 'helena',
     parceiro: outro ? 'iara' : null,
-    colisoes: colisoesDe(planta, l.conjunto),
+    colisoes: [
+      ...colisoesDe(planta, l.conjunto),
+      ...mapa.objetos
+        .filter((o) => lugar(o.lugar).conjunto === l.conjunto)
+        .flatMap((o) => tapadoPor(o.modelo, o.posicao, o.rotacao ?? 0)),
+    ],
     olhar: null,
   };
 }

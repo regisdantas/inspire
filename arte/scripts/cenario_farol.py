@@ -225,7 +225,7 @@ def lanterna(o):
                 o.bloco((0, 0, -0.02), (L - 0.12 - 0.9, 3.12, 0.02), '#7d8a86', 'ferro', 0.006, 0.6)
                 o.bloco((0, 1.75, -0.02), (L, 1.85, 0.02), '#7d8a86', 'ferro', 0.006, 0.6)
                 chapa = 1.85
-                with o.em((L - 0.14, 0.03, -0.02), y=112):  # folha aberta para fora
+                with o.em((L - 0.14, 0.03, -0.03), y=168):  # folha aberta para fora, encostada na gaiola
                     o.bloco((-0.86, 0, -0.018), (0, 1.7, 0.018), '#6b7f84', 'ferro', 0.008, 0.5)
                     o.torno([(0.028, 0.0), (0.028, 0.03), (0.0, 0.035)], '#b08a3e', 'latao', 12, (-0.76, 0.85, 0.018), 'z')
             for y in (chapa, 1.9 if chapa < 1.8 else None, 3.08):

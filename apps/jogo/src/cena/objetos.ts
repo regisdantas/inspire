@@ -18,6 +18,7 @@ import {
 } from 'three';
 import { fundirTudo } from './fundir.ts';
 import { tinta, type OpcoesDeTinta } from './materiais.ts';
+import type { Caixa } from './planta.ts';
 
 type Construtor = (aceso: boolean) => Object3D;
 
@@ -306,6 +307,8 @@ const MODELOS: Record<string, Construtor> = {
       ),
     ),
   'objetos/rolo_corda': () => grupo(corda(espiral(0.24, 5, 0.18), 0.022, '#c2a874')),
+  /** A tiracolo de quem a carrega. */
+  'objetos/corda_no_ombro': () => grupo(corda(espiral(0.24, 5, 0.18), 0.022, '#c2a874')),
   /** Esticada da ponta do píer para dentro d'água: é a mesma corda, em uso. */
   'objetos/corda_esticada': () =>
     grupo(
@@ -448,9 +451,39 @@ export interface ObjetoEmCena {
   portador: string | null;
   posicao: Vetor3;
   lugar: string;
+  /** O que ele esconde da câmera. */
+  tapa: Caixa[];
 }
 
 /** Fábrica trocável: a arte final registra GLBs aqui, por id lógico. */
+/**
+ * Objetos altos o bastante para esconder um rosto: a câmera desvia deles, quem anda não.
+ * Caixas no espaço do modelo.
+ */
+const TAPAM: Record<string, Caixa[]> = {
+  // A ponta da rede que sobe até o gancho da viga.
+  'objetos/rede': [
+    { min: [0.7, 0, -0.6], max: [1.15, 1.1, 0.65] },
+    { min: [0.65, 1.1, -0.32], max: [1.1, 2, 0.36] },
+    { min: [0.6, 2, -0.14], max: [1, 2.9, 0.18] },
+  ],
+};
+/** O que um objeto parado tapa, em metros do mundo. */
+export function tapadoPor(modelo: string | null, posicao: Vetor3, rotacao: number): Caixa[] {
+  const [s, c] = [Math.sin((rotacao * Math.PI) / 180), Math.cos((rotacao * Math.PI) / 180)];
+  return (TAPAM[modelo ?? ''] ?? []).map(({ min, max }) => {
+    const cantos = [min[0], max[0]].flatMap((x) =>
+      [min[2], max[2]].map((z) => [x * c + z * s, z * c - x * s] as const),
+    );
+    const [xs, zs] = [cantos.map((p) => p[0]), cantos.map((p) => p[1])];
+    const [x, y, z] = posicao;
+    return {
+      min: [x + Math.min(...xs), y + min[1], z + Math.min(...zs)],
+      max: [x + Math.max(...xs), y + max[1], z + Math.max(...zs)],
+    };
+  });
+}
+
 export type FabricaDeModelos = (modelo: string, aceso: boolean) => Object3D | null;
 
 export class Objetos {
@@ -479,12 +512,10 @@ export class Objetos {
     if (antes?.chave === chave && (!v.portador || antes.raiz.parent)) return;
     antes?.raiz.removeFromParent();
     const nome = v.modelo ?? o.modelo;
-    const emUso = estado === 'em_uso' ? 'objetos/corda_esticada' : null;
     const raiz =
       !nome || v.oculto
         ? new Group()
-        : (this.fabrica(emUso ?? nome, v.aceso) ??
-          fundirTudo(MODELOS[emUso ?? nome]?.(v.aceso) ?? new Group()));
+        : (this.fabrica(nome, v.aceso) ?? fundirTudo(MODELOS[nome]?.(v.aceso) ?? new Group()));
     raiz.name = id;
     const posicao = v.posicao ?? o.posicao;
     if (v.portador) naMao(v.portador, id)?.add(raiz);
@@ -499,6 +530,7 @@ export class Objetos {
       portador: v.portador,
       posicao,
       lugar: v.lugar ?? o.lugar,
+      tapa: v.portador ? [] : tapadoPor(nome, posicao, o.rotacao),
       chave,
     });
   }

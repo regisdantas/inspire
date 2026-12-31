@@ -34,6 +34,7 @@ import {
   type Peca,
   type Planta,
 } from './planta.ts';
+import { vagaAoLado } from './vagas.ts';
 import { altura, criarTerreno } from './terreno.ts';
 
 type Lugar = Cenario['lugares'][number];
@@ -62,8 +63,8 @@ const LUZ_DE_OBJETO: Record<
   string,
   { cor: string; intensidade: number; alcance: number; sobe: number }
 > = {
-  'objetos/vela': { cor: '#ffb25a', intensidade: 7, alcance: 7, sobe: 0.3 },
-  'objetos/lampiao': { cor: '#ffb862', intensidade: 6, alcance: 7, sobe: 0 },
+  'objetos/vela': { cor: '#ffc48a', intensidade: 5.2, alcance: 8, sobe: 0.3 },
+  'objetos/lampiao': { cor: '#ffc48a', intensidade: 5, alcance: 8, sobe: 0 },
   'objetos/lente': { cor: '#ffdc9a', intensidade: 9, alcance: 12, sobe: 1.35 },
   'objetos/holofote': { cor: '#fff0cf', intensidade: 7, alcance: 14, sobe: 1.5 },
   'objetos/radio': { cor: '#ffa04a', intensidade: 1, alcance: 2.5, sobe: 0.3 },
@@ -83,6 +84,11 @@ function folhaSimples(p: Extract<Peca, { forma: 'porta' }>): Object3D {
   return folha;
 }
 const PONTUAIS = 5;
+/**
+ * Mais suave que a física: quem está debaixo da lâmpada ou perto da chama não estoura, e o canto
+ * da sala não some.
+ */
+const QUEDA_DA_LUZ = 1;
 const graus = (g: number) => (g * Math.PI) / 180;
 
 /** Cenário, elenco, objetos e luzes de um mapa inteiro. Não sabe o que é uma batida. */
@@ -98,13 +104,15 @@ export class Mundo {
   private readonly lugares: Map<string, Lugar>;
   private readonly colisoes = new Map<string, Caixa[]>();
   private readonly emCena = new Map<string, Posicao>();
+  /** Onde cada um fica de fato: o ponto do mapa ou um passo ao lado dele. */
+  private readonly vagas = new Map<string, Vetor3>();
   private lugar!: Lugar;
   private ambiente: Ambiente | null = null;
   private readonly pontuais = Array.from(
     { length: PONTUAIS },
-    () => new PointLight('#fff', 0, 6, 1.6),
+    () => new PointLight('#fff', 0, 6, QUEDA_DA_LUZ),
   );
-  private readonly principal = new SpotLight('#fff', 0, 14, 1.25, 0.7, 1.4);
+  private readonly principal = new SpotLight('#fff', 0, 14, 1.25, 0.7, QUEDA_DA_LUZ);
   private readonly portas: Porta[];
   private readonly arredores: Arredores | null;
   /** Miolo de cada conjunto: só existe para quem está nele. */
@@ -186,6 +194,23 @@ export class Mundo {
     const l = this.lugarDe(p.lugar);
     const achado = l.pontos.find((x) => x.id === p.ponto) ?? l.pontos[0]!;
     return { posicao: achado.posicao, rotacao: graus(achado.rotacao) };
+  }
+
+  /** O ponto do mapa, reservado para alguém. Se já há gente nele, um passo ao lado. */
+  vaga(p: Posicao, quem: string): { posicao: Vetor3; rotacao: number; aoLado: boolean } {
+    const { posicao, rotacao } = this.ponto(p);
+    const { conjunto, limites } = this.lugarDe(p.lugar);
+    this.vagas.delete(quem);
+    const gente = [...this.vagas.values()].filter((v) => Math.abs(v[1] - posicao[1]) < 1);
+    const obstaculos = this.colisoes.get(conjunto) ?? [];
+    const livre = vagaAoLado(posicao, rotacao, gente, obstaculos, limites);
+    this.vagas.set(quem, livre);
+    return { posicao: livre, rotacao, aoLado: livre !== posicao };
+  }
+
+  /** Quem vai mudar de lugar não segura mais o ponto antigo. */
+  soltarVaga(quem: string): void {
+    this.vagas.delete(quem);
   }
 
   irPara(lugar: string): void {
@@ -272,8 +297,10 @@ export class Mundo {
   colocar(a: Atuacao): void {
     const ator = this.ator(a.personagem);
     if (!ator) return;
-    const { posicao, rotacao } = this.ponto(a.posicao);
-    ator.colocar(posicao, rotacao + (a.postura === 'de_costas' ? Math.PI : 0), a.postura);
+    const { posicao, rotacao, aoLado } = this.vaga(a.posicao, a.personagem);
+    // A cadeira já tem dono: quem chega depois fica de pé.
+    const postura = aoLado && a.postura === 'sentada' ? 'em_pe' : a.postura;
+    ator.colocar(posicao, rotacao + (postura === 'de_costas' ? Math.PI : 0), postura);
     ator.expressar(a.expressao);
     ator.raiz.visible = true;
     this.registrar(a.personagem, a.posicao);
@@ -281,6 +308,7 @@ export class Mundo {
 
   retirar(id: string): void {
     this.emCena.delete(id);
+    this.vagas.delete(id);
     const a = this.atores.get(id);
     if (a) a.raiz.visible = false;
   }
@@ -353,6 +381,18 @@ export class Mundo {
     this.olhar = p;
   }
 
+  /** O cômodo em que ela está de fato: a caminho de outro, a câmera ainda trabalha neste. */
+  private comodo(): Lugar {
+    const pes = this.atores.get(this.cenario.protagonista)?.corpo().pes;
+    const contem = ({ limites: { minimo, maximo } }: Lugar) =>
+      pes!.every((v, i) => v >= minimo[i]! - 0.3 && v <= maximo[i]! + 0.3);
+    if (!pes || contem(this.lugar)) return this.lugar;
+    const { conjunto } = this.lugar;
+    return (
+      [...this.lugares.values()].find((l) => l.conjunto === conjunto && contem(l)) ?? this.lugar
+    );
+  }
+
   /** O que a câmera precisa saber para enquadrar. */
   enquadravel(): Cena {
     const corpos = new Map<string, Corpo>();
@@ -362,17 +402,21 @@ export class Mundo {
       if (a?.raiz.visible) corpos.set(id, a.corpo());
     }
     const objetos = new Map<string, Vetor3>();
+    const tapado: Caixa[] = [];
     for (const o of this.objetos.todos()) {
+      if (o.tapa.length && this.lugarDe(o.lugar).conjunto === this.lugar.conjunto) {
+        tapado.push(...o.tapa);
+      }
       const p = this.posicaoDoObjeto(o.id);
       if (p) objetos.set(o.id, p);
     }
     return {
-      lugar: this.lugar,
+      lugar: this.comodo(),
       corpos,
       objetos,
       protagonista: this.cenario.protagonista,
       parceiro: this.parceiro && corpos.has(this.parceiro) ? this.parceiro : null,
-      colisoes: this.colisoes.get(this.lugar.conjunto) ?? [],
+      colisoes: [...(this.colisoes.get(this.lugar.conjunto) ?? []), ...tapado],
       olhar: this.olhar,
     };
   }
@@ -442,7 +486,7 @@ export class Mundo {
     );
     const maior = luzes.find((l) => l.fixa && l.posicao.distanceTo(centro) < l.alcance);
     const p = this.principal;
-    p.userData.alvo = maior ? maior.intensidade * 4.5 : 0;
+    p.userData.alvo = maior ? maior.intensidade * 3.1 : 0;
     p.shadow.autoUpdate = !!maior;
     if (maior) {
       p.color.set(maior.cor);
@@ -452,7 +496,7 @@ export class Mundo {
     }
     this.pontuais.forEach((luz, i) => {
       const l = luzes[i];
-      luz.userData.alvo = l ? l.intensidade * (l === maior ? 0.55 : 1) * (l.fixa ? 1 : 1.3) : 0;
+      luz.userData.alvo = l ? l.intensidade * (l === maior ? 0.32 : 0.59) * (l.fixa ? 1 : 1.3) : 0;
       if (!l) return;
       luz.color.set(l.cor);
       luz.position.copy(l.posicao);

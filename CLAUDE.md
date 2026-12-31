@@ -71,7 +71,7 @@ inspire/
 │   ├── contratos/       esquemas Zod → tipos TypeScript e JSON Schema (base do Godot)
 │   └── cliente/         conexão, fila de batidas, voz e inspiração, comum a debug e jogo
 ├── mapas/<id>/          mapa.yaml, historia.md
-├── arte/                fontes .blend, scripts, plantas, GLB exportados, LICENCAS.md
+├── arte/                scripts, plantas, exportados (GLB e sons), LICENCAS.md
 └── infra/               compose.yaml
 ```
 
@@ -607,6 +607,10 @@ Web Speech API, sem custo e sem chave. **Navegador oficial: Microsoft Edge no Wi
 
 Ambiente por lugar (mar, vento, madeira, chuva) e trilha em camadas que cresce com a tensão da cena, em Web Audio. O volume abaixa durante a voz. Só licença livre.
 
+- **Trilha original** em cinco camadas do mesmo tamanho, que tocam sempre juntas; a tensão abre e fecha cada uma. O motivo é o sinal do farol: três notas curtas e uma longa.
+- **O mapa manda só nos sons da história.** Passo e barulho de objeto são escolha do cliente, pelo chão e pelo modelo (`apps/jogo/src/som/receitas.ts`).
+- Tudo é gerado por script em `arte/exportados/sons/`. Os laços não têm emenda; o tamanho exato de cada um está em `lacos.json`.
+
 ### 16.3 Arte
 
 - **Blender 5.2 LTS** portátil em `~/.local/bin/blender`, sem interface gráfica, por scripts Python versionados em `arte/scripts/`.
@@ -620,7 +624,7 @@ Ambiente por lugar (mar, vento, madeira, chuva) e trilha em camadas que cresce c
 | [Universal Animation Library](https://opengameart.org/content/universal-animation-library) | `universal_animation_librarystandard.zip` | andar, correr, parado, conversar em pé e sentado, sentar, levantar, interagir, pegar da mesa, empurrar, ajoelhar, nadar |
 | [Universal Animation Library 2](https://opengameart.org/content/universal-animation-library-2) | `universal_animation_library_2standard.zip` | falar ao telefone, segurar lampião, apoiar-se e chamar da grade, cruzar os braços, sim, não, carregar, levantar da cama, abrir baú |
 
-A segunda usa quase o mesmo esqueleto (51 de 53 ossos com o mesmo nome; mudam `Root`/`root` e `head`/`Head`). Na primeira, o GLB usa nomes `DEF-*`; use o FBX da pasta Unreal Engine ou remapeie. **Faltam e devem ser animados no Blender:** lavar louça, remendar rede, subir escada, dar nó, puxar corda, girar a lente, abraçar, mão no peito, cobrir o rosto, estremecer, hesitar.
+A segunda usa quase o mesmo esqueleto (51 de 53 ossos com o mesmo nome; mudam `Root`/`root` e `head`/`Head`). Na primeira, o GLB usa nomes `DEF-*`; use o FBX da pasta Unreal Engine ou remapeie. **Animados por nós no Blender:** lavar louça, remendar rede, subir escada, dar nó, puxar corda, girar a lente, abraçar, mão no peito, cobrir o rosto, estremecer, hesitar.
 
 **Cadeia já testada nesta máquina** (gera, exporta e renderiza em 3 s, com Cycles na CPU):
 
@@ -631,7 +635,20 @@ medidas = TargetService.get_default_macro_info_dict()   # gender, age, muscle, w
 corpo = HumanService.create_human(macro_detail_dict=medidas)
 HumanService.add_builtin_rig(corpo, "game_engine")
 ```
-- `arte/exportados/` guarda GLB sem compressão, base do Godot. A versão comprimida para a web é gerada na construção do jogo.
+- `arte/exportados/` guarda GLB sem compressão, base do Godot. A versão comprimida para a web é gerada na construção do jogo (`apps/jogo/arte-web.ts`), que **não pode fundir materiais**: o jogo os distingue pelo nome.
+- **Cenários e objetos não têm textura:** a cor fica nos vértices, o tipo de pintura no alfa dela, e a pincelada é calculada na placa.
+- Mudou o corpo de Helena? Gere também os objetos: a corda a tiracolo é medida nele.
+
+| Para refazer | Comando (`B` = `~/.local/bin/blender -b --python`) |
+|---|---|
+| plantas | `python3 arte/scripts/planta.py` |
+| personagens | `B arte/scripts/personagens.py -- helena` (uma por vez) |
+| animações | `B arte/scripts/animacoes.py -- <ual1.glb> <ual2.glb>` |
+| cenários e objetos | `B arte/scripts/cenarios.py -- [casa cais farol estrada mar terreno objetos]` |
+| ambientes e efeitos | `B arte/scripts/sons.py -- <pasta das gravações>` |
+| trilha | `B arte/scripts/trilha.py` |
+
+As gravações e bibliotecas de origem não ficam no repositório; [arte/LICENCAS.md](arte/LICENCAS.md) diz de onde baixar.
 - Todo modelo é conferido por imagem renderizada antes de entrar.
 
 ---
@@ -655,7 +672,8 @@ pnpm teste <caminho>       # um arquivo
 pnpm teste -t "<nome>"     # um teste
 pnpm teste:e2e             # Playwright
 pnpm teste:ia              # sessão com a IA real; gasta créditos
-pnpm fotografar [filtro]   # imagens das cenas do jogo, sem servidor nem IA
+pnpm fotografar [filtro]   # imagens das cenas do jogo, sem servidor nem IA; --mira, --pesos
+pnpm vitrine <tipo>        # poses, rostos, gestos e objetos na mão, em luz neutra
 pnpm verificar             # lint, tipos, teste, mapa e build
 ```
 

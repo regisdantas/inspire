@@ -84,7 +84,7 @@ export function cameraFixa(set: Set, foco: Vetor3): Enquadramento {
         (eixo[0]! * ate[0]! + eixo[1]! * ate[1]! + eixo[2]! * ate[2]!) / (Math.hypot(...eixo) * d);
       const angulo = (Math.acos(Math.min(1, cos)) * 180) / Math.PI;
       const emQuadro = angulo < c.abertura * 0.62;
-      return { c, nota: (visto ? 4 : 0) + (emQuadro ? 4 : 0) - angulo / 45 - i * 0.1 };
+      return { c, nota: (visto ? 8 : 0) + (emQuadro ? 4 : 0) - angulo / 45 - i * 0.1 };
     })
     .sort((a, b) => b.nota - a.nota)[0]?.c;
   if (!melhor) return { posicao: soma(foco, [3, 1.5, 3]), alvo: foco, abertura: 50, segue: null };

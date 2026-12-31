@@ -10,6 +10,7 @@ import {
   HemisphereLight,
   LineSegments,
   Mesh,
+  PointLight,
   ShaderChunk,
   ShaderMaterial,
   SphereGeometry,
@@ -17,6 +18,7 @@ import {
   Vector4,
   type Scene,
 } from 'three';
+import { suave } from './geometria.ts';
 import type { Caixa } from './planta.ts';
 import type { Mar } from './mar.ts';
 
@@ -56,6 +58,8 @@ export interface Paleta {
   sombras: Color;
   luzes: Color;
   exposicao: number;
+  /** Luz fria ao lado da câmera, de perto: separa a pessoa do fundo quando tudo está escuro. */
+  retrato: number;
 }
 
 const c = (x: string) => new Color(x);
@@ -78,6 +82,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#2f4152'),
     luzes: c('#ffe9c9'),
     exposicao: 1.05,
+    retrato: 0,
   },
   crepusculo: {
     alto: c('#34425f'),
@@ -95,6 +100,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#26304d'),
     luzes: c('#ffd3b0'),
     exposicao: 1.05,
+    retrato: 0.3,
   },
   noite: {
     alto: c('#0d1626'),
@@ -112,6 +118,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#16243f'),
     luzes: c('#ffe2bf'),
     exposicao: 1.12,
+    retrato: 0.9,
   },
   vela: {
     alto: c('#080d16'),
@@ -129,6 +136,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#121d36'),
     luzes: c('#ffd9a8'),
     exposicao: 1.2,
+    retrato: 0.8,
   },
   tempestade: {
     alto: c('#0c141b'),
@@ -146,6 +154,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#11262e'),
     luzes: c('#e8f0ea'),
     exposicao: 1.15,
+    retrato: 2.8,
   },
   amanhecer: {
     alto: c('#8fb0c4'),
@@ -163,6 +172,7 @@ export const PALETAS: Record<Luz, Paleta> = {
     sombras: c('#3a4c66'),
     luzes: c('#fff0da'),
     exposicao: 1.05,
+    retrato: 0,
   },
 };
 
@@ -236,6 +246,7 @@ export class Clima {
   private readonly hemisferio = new HemisphereLight('#fff', '#888', 1);
   /** Luz da emoção: quase apagada, sobe quando a inspiração entra em efeito. */
   private readonly emocao = new AmbientLight('#fff', 0);
+  private readonly retrato = new PointLight('#bcd2de', 0, 8, 1.1);
   private readonly neblina = new FogExp2('#888', 0.005);
   private readonly chuva: LineSegments;
   private ambiente: Ambiente | null = null;
@@ -310,7 +321,8 @@ export class Clima {
     const s = this.sol.shadow.camera;
     [s.left, s.right, s.top, s.bottom, s.near, s.far] = [-16, 16, 16, -16, 1, 110];
     cena.fog = this.neblina;
-    cena.add(this.ceu, this.hemisferio, this.emocao, this.sol, this.sol.target, this.chuva);
+    cena.add(this.ceu, this.hemisferio, this.emocao, this.retrato);
+    cena.add(this.sol, this.sol.target, this.chuva);
   }
 
   /**
@@ -387,7 +399,7 @@ export class Clima {
       a[k].lerp(b[k], t);
     }
     a.direcao.lerp(b.direcao, t).normalize();
-    for (const k of ['forcaSol', 'ambiente', 'neblina', 'exposicao'] as const)
+    for (const k of ['forcaSol', 'ambiente', 'neblina', 'exposicao', 'retrato'] as const)
       a[k] += (b[k] - a[k]) * t;
   }
 
@@ -427,6 +439,7 @@ export class Clima {
     this.sol.intensity = p.forcaSol + this.clarao * 3;
     this.sol.target.position.copy(foco);
     this.sol.position.copy(foco).addScaledVector(p.direcao, 52);
+    this.iluminarDePerto(camera, foco);
     this.mar.colorir(p.fundo, p.raso, this.neblina.color, p.direcao, p.sol);
 
     const g = this.gotas;
@@ -436,6 +449,19 @@ export class Clima {
     g.uForca!.value = Math.min(1, chuva / 3.5);
     this.chuva.visible = chuva > 0;
     this.chuva.geometry.setDrawRange(0, Math.round((GOTAS * Math.min(5, chuva)) / 5) * 2);
+  }
+
+  private iluminarDePerto(camera: Vector3, foco: Vector3): void {
+    const [x, z] = [camera.x - foco.x, camera.z - foco.z];
+    const d = Math.hypot(x, z) || 1;
+    // Três quartos: meio de frente, meio de lado, um pouco acima.
+    this.retrato.position.set(
+      foco.x + (x * 1.2 + z * 1.5) / d,
+      foco.y + 0.9,
+      foco.z + (z * 1.2 - x * 1.5) / d,
+    );
+    const perto = 1 - suave(3, 9, camera.distanceTo(foco));
+    this.retrato.intensity = this.paleta.retrato * perto * (this.interior ? 0.3 : 1);
   }
 
   get forcaDoVento(): number {

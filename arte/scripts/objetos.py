@@ -2,10 +2,14 @@
 
 O nó `aceso` só aparece quando o objeto está aceso; o material `lampada` brilha nessa hora.
 """
+import os
+
 import numpy as np
 
 from cenario_cais import CORDA, FERRO, boia, cabeco, caixote, pneu, rolo
 from cenario_casa import X, Y, Z, misto_v
+from comum import EXPORTADOS
+from gltf import Glb
 from oficina import TAU, Obra, _quads, _virada, degrau, misto, normais, nuvem, rgb, unidade
 
 LATAO, FOLHA, TINTA, LOUCA = '#b08a3e', '#e2d8bc', '#3c4250', '#d9d4c4'
@@ -431,6 +435,63 @@ def rolo_corda(o):
     o.tubo([(0.25, -0.05, 0.02), (0.36, -0.085, 0.12), (0.42, -0.085, 0.3), (0.3, -0.085, 0.42)], 0.02, '#7d705a', 'corda', 6)
 
 
+def _volta_do_corpo(a, b, folga, pontos=44):
+    """Contorno do tronco de Helena num corte inclinado, do ombro `a` à cintura `b`, com folga."""
+    g = Glb(os.path.join(EXPORTADOS, 'personagens', 'helena.glb'))
+    a, b = np.array(a), np.array(b)
+    u = unidade((a - b)[None])[0]
+    n = unidade(np.cross(u, Z)[None])[0]
+    braco = [any(k in x for k in ('arm', 'hand', 'index', 'middle', 'ring', 'pinky', 'thumb')) for x in g.nomes]
+    cortes = []
+    for no in g.j['nodes']:
+        if 'mesh' not in no:
+            continue
+        juntas = np.array([braco[j] for j in g.j['skins'][no['skin']]['joints']])
+        for p in g.j['meshes'][no['mesh']]['primitives']:
+            at = p['attributes']
+            v, f = g.acessor(at['POSITION']), g.acessor(p['indices']).astype(int).reshape(-1, 3)
+            no_braco = (juntas[g.acessor(at['JOINTS_0']).astype(int)] * g.acessor(at['WEIGHTS_0'])).sum(1)
+            t = v[f[(no_braco[f] < 0.35).all(1)]] - (a + b) / 2
+            for desvio in (-0.045, -0.015, 0.015, 0.045):
+                k = t @ n - desvio
+                for i, j in ((0, 1), (1, 2), (2, 0)):
+                    m = k[:, i] * k[:, j] < 0
+                    w = (k[m, i] / (k[m, i] - k[m, j]))[:, None]
+                    cortes.append(t[m, i] * (1 - w) + t[m, j] * w)
+    q = np.concatenate(cortes)
+    q = np.stack([np.maximum(q @ u, -np.linalg.norm(a - b) / 2 - 0.02), q @ Z], 1)
+    # Distância do centro à borda do casco convexo, direção por direção.
+    ang = np.linspace(0, TAU, 181)[:-1]
+    apoio = (q @ np.stack([np.cos(ang), np.sin(ang)])).max(0) + folga
+    volta = np.linspace(0, TAU, pontos + 1)[:-1]
+    dif = np.cos(volta[:, None] - ang[None])
+    raio = np.where(dif > 0.05, apoio / np.maximum(dif, 0.05), 9).min(1)
+    return (a + b) / 2, u, n, volta, raio
+
+
+def corda_no_ombro(o):
+    """A corda enrolada a tiracolo, no espaço do corpo de Helena: do ombro esquerdo à cintura."""
+    r = 0.0155
+    c, u, n, volta, raio = _volta_do_corpo((0.085, 1.36, 0.0), (-0.17, 0.93, 0.0), r)
+    frente = np.array(Z, float)
+    ponto = lambda a, k, d: c + (u * np.cos(a) + frente * np.sin(a)) * k + n * d
+    for i, (d, fora) in enumerate([(-0.047, 0), (-0.016, 0.001), (0.016, 0), (0.047, 0.002), (-0.031, 0.026), (0.001, 0.027), (0.032, 0.026)]):
+        # Embaixo o peso abre as voltas e as afasta do corpo.
+        cai = np.clip(-np.cos(volta), 0, 1) ** 2
+        solto = fora + cai * (0.012 + 0.012 * (i % 3)) + 0.003 * np.sin(volta * 3 + i * 2.1)
+        lado = d * (1 + 0.35 * cai) + 0.004 * np.sin(volta * 2 + i * 1.7)
+        P = [ponto(a, k + s, e) for a, k, s, e in zip(volta, raio, solto, lado)]
+        o.tubo(P, r, misto('#c4a268', '#a8864e', (i * 0.37) % 1), 'corda', 6, fechado=True)
+    # A ponta dá três voltas no feixe, na altura do peito, e sobra.
+    a = 1.9
+    k = np.interp(a, volta, raio) + 0.012
+    meio, fora = ponto(a, k, 0), u * np.cos(a) + frente * np.sin(a)
+    ao_longo = np.cross(fora, n)
+    laco = [meio + n * 0.074 * np.cos(t) + fora * 0.036 * np.sin(t) + ao_longo * (t / TAU * 0.03 - 0.045) for t in np.linspace(0, TAU * 3.3, 46)]
+    fim = laco[-1]
+    o.tubo(laco + [fim + [-0.01, -0.05, 0.02], fim + [-0.012, -0.12, 0.018], fim + [-0.004, -0.17, 0.012]], r * 0.92, '#cdb07a', 'corda', 6)
+
+
 def corda_esticada(o):
     """Da ponta do píer para dentro d'água: a mesma corda, em uso."""
     t = np.linspace(0, 1, 22)
@@ -733,7 +794,7 @@ OBJETOS = {
     'chave': chave, 'porta': porta, 'porta_aberta': porta_aberta, 'porta_arrombada': porta_arrombada, 'contrato': contrato,
     'cortina': lambda o: _cortina(o, 0.24), 'cortina_fechada': lambda o: _cortina(o, 0.75), 'vela': vela, 'celular': celular, 'pagina': pagina,
     'lampiao': lampiao, 'lampiao_quebrado': lampiao_quebrado, 'diario': diario, 'diario_aberto': diario_aberto, 'cama': cama, 'rede': rede,
-    'corda': corda, 'rolo_corda': rolo_corda, 'corda_esticada': corda_esticada, 'carta': carta, 'radio': radio, 'cabeco': cabeco,
+    'corda': corda, 'rolo_corda': rolo_corda, 'corda_no_ombro': corda_no_ombro, 'corda_esticada': corda_esticada, 'carta': carta, 'radio': radio, 'cabeco': cabeco,
     'holofote': holofote, 'barco': barco, 'latas': latas, 'bone': bone, 'marcas': marcas, 'lente': lente, 'fosforos': fosforos,
 }
 

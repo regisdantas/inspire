@@ -1,10 +1,11 @@
 import type { Plano, Vetor3 } from '@inspire/contratos';
+import { Vector3 } from 'three';
 import { describe, expect, it } from 'vitest';
 import { livreAte, voltaCurta } from '../src/cena/geometria.ts';
-import { enquadrar, escolherLado, serve } from '../src/cena/planos.ts';
+import { cameraFixa, enquadrar, escolherLado, serve } from '../src/cena/planos.ts';
 import { Cinegrafista } from '../src/cena/camera.ts';
 import type { Corpo } from '../src/cena/planos.ts';
-import { cenaEm, corpoEm, mapa } from './cenario.ts';
+import { cenaEm, corpoEm, lugar, mapa } from './cenario.ts';
 
 const plano = (angulo: Plano['angulo'], alvo: Plano['alvo'], alvo_id = 'helena'): Plano => ({
   parte: 'p1',
@@ -46,6 +47,16 @@ describe('todo ponto do mapa dá bons planos', () => {
   });
 });
 
+describe('plano geral', () => {
+  it.each(pontos)('%s · %s: a câmera do lugar enxerga quem está ali', (lugar, ponto) => {
+    const cena = cenaEm(lugar, [ponto]);
+    const { peito } = cena.corpos.get('helena')!;
+    const q = cameraFixa(cena, peito);
+    const livre = livreAte(q.posicao, peito, cena.colisoes);
+    expect(livre).toBeGreaterThan(distancia(q.posicao, peito) - 0.35);
+  });
+});
+
 describe('olhos dela', () => {
   it.each(pontos)('%s · %s: nunca um nariz na parede', (lugar, ponto) => {
     const cena = cenaEm(lugar, [ponto]);
@@ -75,6 +86,35 @@ describe('quem anda não some', () => {
       const livre = livreAte(camera, olhos, cena.colisoes);
       expect(livre, angulo).toBeGreaterThan(distancia(camera, olhos) - 0.31);
     }
+  });
+});
+
+describe('a câmera acompanha o corpo', () => {
+  it('quem senta continua no quadro de um plano médio', () => {
+    const cena = cenaEm('varanda', ['grade']);
+    const cine = new Cinegrafista(() => cena);
+    cine.movimentoReduzido = true;
+    cine.novaBatida();
+    cine.cortar(plano('medio', 'personagem'), 6000);
+    const sentada = corpoEm('helena', cena.lugar, 'grade', true);
+    (cena.corpos as Map<string, Corpo>).set('helena', sentada);
+    for (let t = 0; t < 3; t += 1 / 30) cine.atualizar(1 / 30);
+    cine.camera.updateMatrixWorld();
+    const naTela = new Vector3(...sentada.olhos).project(cine.camera).y;
+    expect(naTela).toBeGreaterThan(0.1);
+    expect(naTela).toBeLessThan(0.95);
+  });
+
+  it('imagem fixa do mapa fica no ar mesmo sem ninguém à vista', () => {
+    const cena = cenaEm('cozinha', ['pia']);
+    const cine = new Cinegrafista(() => cena);
+    cine.cortar(plano('medio', 'personagem'), 3000);
+    const fora = lugar('varanda').cameras[0]!;
+    cine.fixar({ ...fora, segue: null }, 6000);
+    expect(cine.semPlano).toBe(true);
+    for (let t = 0; t < 4; t += 1 / 30) cine.atualizar(1 / 30);
+    const p = cine.camera.position.toArray();
+    expect(distancia(p, fora.posicao)).toBeLessThan(2);
   });
 });
 

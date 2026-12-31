@@ -70,6 +70,15 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 35. **Trilha original em cinco camadas** que tocam sempre juntas; a tensão da cena abre e fecha cada uma. O motivo é o sinal do farol: três notas curtas e uma longa. Em cena calma, uma a cada quatro voltas é silêncio.
 36. **Som de objeto e de passo** é escolha do cliente, pelo modelo e pelo chão. O mapa só manda nos sons da história. Se a parte já traz um som do mapa, o do objeto não toca.
 37. **Pausa** deixa o lugar baixo e cala a trilha; sair da sessão cala tudo.
+38. **Corda a tiracolo:** o modelo `corda_no_ombro` é medido no próprio corpo de Helena (corte do tronco no `helena.glb`) e o mapa o pede no estado `com_helena`. Se o corpo dela mudar, gere os objetos de novo depois das personagens.
+39. **O lampião pende a prumo** da mão e balança com o passo.
+40. **Rede do galpão conta como obstáculo da câmera**, mas não de quem anda (`TAPAM`, em `objetos.ts`).
+41. **Base do farol rearrumada:** as latas ficavam debaixo dos primeiros degraus e a câmera, dentro da parede. Mudaram as latas, dois pontos de parada e a câmera `geral`; a história não mudou. Um teste confere que a câmera fixa de cada lugar enxerga todos os pontos dele.
+42. **Luz de retrato:** nas noites sem lâmpada, uma luz fria ao lado da câmera ilumina quem está a menos de 9 m. Sem ela, os rostos sumiam na ressaca.
+43. **Luz suave:** lâmpada, vela e lampião perdem força com a distância mais devagar que na física. Antes, quem ficava debaixo da lâmpada ou perto da chama estourava em amarelo.
+44. **Programas de vídeo aquecidos ao abrir a sessão**, enquanto a tela está escura, para a placa não travar na primeira imagem de cada lugar.
+45. **Duas pessoas no mesmo ponto do mapa:** o jogo põe quem chega depois um passo ao lado, longe de móvel e parede (`vagas.ts`). Antes, os corpos se atravessavam. O servidor não muda.
+46. **A câmera trabalha no cômodo em que Helena está**, mesmo quando ela já vai a caminho de outro, e desce junto com quem senta ou se curva.
 
 ## Medições
 

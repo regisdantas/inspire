@@ -99,7 +99,7 @@ luzes=[
  dict(id='corredor',conjunto='casa',posicao=[-0.6,10.12,1.5],cor='#ffd9a8',intensidade=3,alcance=5,acesa_em=CASA),
  dict(id='quarto',conjunto='casa',posicao=[-3.8,9.97,1.2],cor='#f0cfa0',intensidade=5,alcance=7,acesa_em=CASA),
  dict(id='varanda',conjunto='casa',posicao=[1.9,10.16,4.5],cor='#ffd29a',intensidade=5,alcance=7,acesa_em=CASA),
- dict(id='galpao',conjunto='cais',posicao=[-27,4.1,43],cor='#ffdba8',intensidade=8,alcance=9,acesa_em=SEMPRE),
+ dict(id='galpao',conjunto='cais',posicao=[-27,4.1,43],cor='#ffdba8',intensidade=5,alcance=9,acesa_em=SEMPRE),
  dict(id='pier',conjunto='cais',posicao=[-19,4.6,48],cor='#ffcc90',intensidade=9,alcance=12,acesa_em=['crepusculo','noite']),
  dict(id='farol_base',conjunto='farol',posicao=[60,14.4,10],cor='#f2b36b',intensidade=6,alcance=7,acesa_em=SEMPRE),
  dict(id='escada_meio',conjunto='farol',posicao=[60,25,10],cor='#e0a566',intensidade=5,alcance=9,acesa_em=SEMPRE),

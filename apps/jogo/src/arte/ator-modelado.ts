@@ -11,6 +11,7 @@ import {
   type Mesh,
   type MeshStandardMaterial,
   type SkinnedMesh,
+  Euler,
 } from 'three';
 import { clone } from 'three/addons/utils/SkeletonUtils.js';
 import type { Ator } from '../cena/ator.ts';
@@ -64,6 +65,8 @@ const DE_BOLSO: [objeto: RegExp, gestos: RegExp][] = [
   [/bone/, /entregar/],
 ];
 const A_MOSTRA_S = 2.5;
+/** Do centro do lampião ao alto da alça, em metros. */
+const ALCA = 0.085;
 /** Ação que termina em uma postura: a transição é uma animação própria. */
 const IMPOE: Record<string, string> = {
   sentar: 'sentada',
@@ -337,8 +340,11 @@ export class AtorModelado implements Ator {
     const a = new Object3D();
     a.name = `ancora_${objeto}`;
     this.ancoras.set(objeto, a);
-    if (/corda/.test(objeto)) this.prenderNoOmbro(a);
-    else if (/lampiao/.test(objeto)) this.prenderNaMao(a, 'l', 0.03, 0.075);
+    if (/corda/.test(objeto)) this.prenderNoTronco(a);
+    else if (/lampiao/.test(objeto)) {
+      this.prenderNaMao(a, 'l', 0.02, 0.085);
+      a.userData.punho = a.position.clone();
+    }
     else this.prenderNaMao(a, 'r', 0.028, 0.085);
     return a;
   }
@@ -354,7 +360,9 @@ export class AtorModelado implements Ator {
     while (o && o !== this.raiz) {
       const i = this.ind.get(o.name);
       const q = i === undefined ? o.quaternion : new Quaternion().fromArray(this.repouso.giros, i * 4);
-      m.premultiply(new Matrix4().compose(o.name === 'pelvis' ? this.quadril0 : o.position, q, o.scale));
+      // Sentada, a personagem inteira recua para o assento: isso não faz parte do repouso.
+      const p = o === this.cena ? new Vector3() : o.name === 'pelvis' ? this.quadril0 : o.position;
+      m.premultiply(new Matrix4().compose(p, q, o.scale));
       o = o.parent;
     }
     return m;
@@ -375,11 +383,9 @@ export class AtorModelado implements Ator {
     this.osso(`hand_${lado}`).add(a);
   }
 
-  private prenderNoOmbro(a: Object3D): void {
-    const ombro = this.emRepouso('upperarm_l');
-    const alvo = new Matrix4().makeRotationZ(1.2);
-    alvo.setPosition(ombro.x * 0.72, ombro.y - 0.02, ombro.z);
-    this.matrizDeRepouso('spine_03').invert().multiply(alvo).decompose(a.position, a.quaternion, a.scale);
+  /** A tiracolo: o modelo já vem no espaço do corpo em repouso e acompanha o tronco. */
+  private prenderNoTronco(a: Object3D): void {
+    this.matrizDeRepouso('spine_03').invert().decompose(a.position, a.quaternion, a.scale);
     this.osso('spine_03').add(a);
   }
 
@@ -477,6 +483,24 @@ export class AtorModelado implements Ator {
       this.quadril0.z + z * this.escala,
     );
     this.camadas(dt, vento);
+    this.pender();
+  }
+
+  /** O lampião pende da alça: fica a prumo e balança, seja qual for o jeito da mão. */
+  private pender(): void {
+    const { pai, giro } = this.q;
+    for (const a of this.ancoras.values()) {
+      const punho = a.userData.punho as Vector3 | undefined;
+      if (!punho) continue;
+      pai.identity();
+      for (let o = a.parent; o && o !== this.raiz; o = o.parent) pai.premultiply(o.quaternion);
+      const amplo = this.andando ? 0.13 : 0.025;
+      const ritmo = this.relogio * 4.4;
+      a.quaternion
+        .copy(pai.invert())
+        .multiply(giro.setFromEuler(new Euler(Math.sin(ritmo) * amplo, 0, Math.cos(ritmo * 0.7) * amplo * 0.5)));
+      a.position.set(0, -ALCA, 0).applyQuaternion(a.quaternion).add(punho);
+    }
   }
 
   /** Mostra ou guarda o que cabe no bolso. */

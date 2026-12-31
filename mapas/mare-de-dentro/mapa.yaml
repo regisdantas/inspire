@@ -206,15 +206,15 @@ lugares:
     som: farol_base
     pontos:
       - { id: porta, nome: na porta da torre, posicao: [58.4, 12, 10], rotacao: 90 }
-      - { id: latas, nome: junto das latas, posicao: [60.8, 12, 11.1], rotacao: 60 }
-      - { id: pe_da_escada, nome: ao pé da escada, posicao: [60.4, 12, 8.6], rotacao: 180 }
+      - { id: latas, nome: junto das latas, posicao: [60.85, 12, 9.15], rotacao: 116 }
+      - { id: pe_da_escada, nome: ao pé da escada, posicao: [60, 12, 8.55], rotacao: 180 }
     saidas:
       - { para: farol_escada, ponto: meio, rotulo: subir a escada devagar, esforco: 3 }
       - { para: sala_lanterna, ponto: chegada, rotulo: subir os 112 degraus correndo, esforco: 5 }
       - { para: varanda, ponto: porta, rotulo: voltar pela crista até a casa, minutos: 10, esforco: 1 }
       - { para: galpao, ponto: porta, rotulo: descer até o cais, minutos: 10, esforco: 1 }
     cameras:
-      - { id: geral, posicao: [58.1, 14.2, 11.9], alvo: [60.7, 12.9, 9.2], abertura: 66 }
+      - { id: geral, posicao: [58.9, 13.3, 11.85], alvo: [59.95, 12.85, 8.6], abertura: 62 }
       - { id: fora, posicao: [46, 13.6, 19], alvo: [60, 24, 10], abertura: 58 }
 
   - id: farol_escada
@@ -788,8 +788,8 @@ objetos:
     modelo: objetos/corda
     estados:
       no_prego: {}
-      com_helena: { portador: helena, descricao: a corda grossa de Anselmo no ombro }
-      em_uso: { lugar: pier, posicao: [-19.8, 1.6, 70.8], descricao: a corda de Anselmo esticada da ponta do píer para dentro do mar }
+      com_helena: { portador: helena, modelo: objetos/corda_no_ombro, descricao: a corda grossa de Anselmo no ombro }
+      em_uso: { lugar: pier, posicao: [-19.8, 1.6, 70.8], modelo: objetos/corda_esticada, descricao: a corda de Anselmo esticada da ponta do píer para dentro do mar }
     acoes:
       - id: tocar_na_corda
         rotulo: passar a mão na corda da parede
@@ -868,8 +868,8 @@ objetos:
     modelo: objetos/rolo_corda
     estados:
       enroladas: {}
-      com_helena: { portador: helena, descricao: um rolo de corda nova no ombro }
-      em_uso: { posicao: [-19.8, 1.6, 70.8], descricao: uma corda esticada da ponta do píer para dentro do mar }
+      com_helena: { portador: helena, modelo: objetos/corda_no_ombro, descricao: um rolo de corda nova no ombro }
+      em_uso: { posicao: [-19.8, 1.6, 70.8], modelo: objetos/corda_esticada, descricao: uma corda esticada da ponta do píer para dentro do mar }
     acoes:
       - id: pegar_corda_do_pier
         rotulo: pegar o rolo de corda nova
@@ -959,7 +959,7 @@ objetos:
   - id: latas_querosene
     nome: latas de querosene
     lugar: farol_base
-    posicao: [61.4, 12, 11.4]
+    posicao: [61.6, 12, 8.75]
     estado_inicial: empilhadas
     descricao: latas de querosene empilhadas junto à parede
     detalhe: a de cima tem data de fabricação deste ano e está pela metade, embora o farol esteja desativado há onze

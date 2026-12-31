@@ -114,7 +114,12 @@ function camera(): Record<string, number[]> {
   return { posicao: c.position.toArray(), direcao: mira.toArray(), abertura: [c.fov] };
 }
 
+/** Programas de vídeo já criados: depois do aquecimento, encenar não deve criar quase nenhum. */
+const programas = () =>
+  (palco as unknown as { placa: WebGLRenderer }).placa.info.programs?.length ?? 0;
+
 Object.assign(window, {
+  programas,
   camera,
   pesos,
   montar: (c: Cenario) => palco.montar(c),
