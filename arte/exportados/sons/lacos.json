@@ -1,0 +1,17 @@
+{
+ "lacos/agua_no_pier": 19.0,
+ "lacos/chiado_de_telefone": 11.0,
+ "lacos/chuva_fora": 23.0,
+ "lacos/chuva_no_telhado": 24.0,
+ "lacos/mar_bravo": 26.0,
+ "lacos/mar_longe": 24.0,
+ "lacos/mar_perto": 27.0,
+ "lacos/vento_brando": 23.0,
+ "lacos/vento_forte": 25.0,
+ "lacos/vento_na_fresta": 22.0,
+ "trilha/1_cama": 66.20689342403628,
+ "trilha/2_piano": 66.20689342403628,
+ "trilha/3_violoncelo": 66.20689342403628,
+ "trilha/4_pulso": 66.20689342403628,
+ "trilha/5_tensao": 66.20689342403628
+}

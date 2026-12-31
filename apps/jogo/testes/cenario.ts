@@ -16,6 +16,7 @@ export const mapa = parse(
 ) as {
   id: string;
   lugares: Lugar[];
+  sons: { id: string }[];
   objetos: { id: string; modelo: string | null; estados: Record<string, { modelo?: string }> }[];
 };
 

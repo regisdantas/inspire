@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from 'react';
-import { novela, palco, usarNovela, usarTela, voz } from '../app.ts';
+import { ligarSom, novela, palco, usarNovela, usarTela, voz } from '../app.ts';
 import { usarPreferencias } from '../preferencias.ts';
 import { Comandos } from './Comandos.tsx';
 import { Configuracoes } from './Configuracoes.tsx';
@@ -49,13 +49,16 @@ function Comecar({ aoComecar }: { aoComecar(): void }) {
   const revendo = usarNovela((s) => s.revendo);
   const comecar = async () => {
     setAbrindo(true);
+    ligarSom();
     await voz.preparar();
     aoComecar();
     if (!novela.estado.getState().revendo) novela.correr();
   };
   // Rever já veio de um clique: a cena abre sozinha.
   useEffect(() => {
-    if (revendo) void voz.preparar().then(aoComecar);
+    if (!revendo) return;
+    ligarSom();
+    void voz.preparar().then(aoComecar);
   }, [revendo]);
   if (revendo) return null;
   return (

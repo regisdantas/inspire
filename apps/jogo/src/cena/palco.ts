@@ -92,6 +92,7 @@ export class Palco implements Encenador {
       this.mundo?.descartar();
       this.mundo = new Mundo(cenario, this.fabrica);
       this.mundo.clima.aoTrovejar = () => this.som.trovao();
+      this.mundo.aoPisar = (naTerra, forca) => this.som.passo(naTerra, forca);
       this.mundo.aliviar(this.qualidade === 'baixa');
     }
     for (const id of this.mundo.presentes()) this.mundo.retirar(id);
@@ -136,6 +137,7 @@ export class Palco implements Encenador {
   parar(): void {
     cancelAnimationFrame(this.pedido);
     this.pedido = 0;
+    this.som.recolher('silencio');
   }
 
   private redimensionar(forcar = false): void {
@@ -422,7 +424,7 @@ export class Palco implements Encenador {
     const ator = p.personagem ? mundo.ator(p.personagem) : null;
     const emCena = p.personagem !== null && mundo.posicaoDe(p.personagem) !== undefined;
     if (!ator || !emCena || !p.personagem) {
-      if (p.objeto) mundo.mudarObjeto(p.objeto.id, p.objeto.estado);
+      this.mexer(p);
       return;
     }
     ator.expressar(p.expressao);
@@ -436,11 +438,18 @@ export class Palco implements Encenador {
     const clipe = this.gesto(p, ator);
     if (p.objeto) {
       if (clipe) await this.esperar(clipe.dura * (clipe.contato ?? 0.5) * 1000, sinal);
-      if (!sinal.aborted) mundo.mudarObjeto(p.objeto.id, p.objeto.estado);
+      if (!sinal.aborted) this.mexer(p);
     }
     if (clipe && !clipe.repete) {
       await this.esperar(clipe.dura * (p.objeto ? 1 - (clipe.contato ?? 0.5) : 1) * 1000, sinal);
     }
+  }
+
+  /** O objeto muda de estado, com o seu barulho, a não ser que a parte já traga um som do mapa. */
+  private mexer(p: ParteBatida): void {
+    if (!p.objeto) return;
+    const mudanca = this.mundo!.mudarObjeto(p.objeto.id, p.objeto.estado);
+    if (!p.som) this.som.objeto(mudanca);
   }
 
   private gesto(p: ParteBatida, ator: Ator) {

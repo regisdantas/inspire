@@ -16,6 +16,7 @@ import {
   Vector3,
 } from 'three';
 import type { Arredores } from '../arte/natureza.ts';
+import type { Mudanca } from '../som/receitas.ts';
 import { tempo, vento } from '../arte/tinta-da-arte.ts';
 import { AtorSimples, type Ator } from './ator.ts';
 import { caminhar } from './caminho.ts';
@@ -36,6 +37,8 @@ import {
 import { altura, criarTerreno } from './terreno.ts';
 
 type Lugar = Cenario['lugares'][number];
+
+const PASSADA_M = 0.68;
 
 /** Quem constrói atores e modelos. A arte final troca a fábrica, não o mundo. */
 export interface Fabrica {
@@ -113,6 +116,10 @@ export class Mundo {
   private relogio = 0;
   private olhar: Vetor3 | null = null;
   private readonly acesos = new Set<string>();
+  private readonly estados = new Map<string, string>();
+  /** Onde cada um pisou por último, para contar passos. */
+  private readonly pegadas = new Map<string, Vector3>();
+  aoPisar: (naTerra: boolean, forca: number) => void = () => undefined;
   parceiro: string | null = null;
 
   constructor(cenario: Cenario, fabrica: Fabrica = FORMAS_SIMPLES) {
@@ -282,7 +289,10 @@ export class Mundo {
     return [...this.emCena.keys()];
   }
 
-  mudarObjeto(id: string, estado: string): void {
+  mudarObjeto(id: string, estado: string): Mudanca {
+    const antes = this.aparencia(id, this.estados.get(id));
+    const depois = this.aparencia(id, estado);
+    this.estados.set(id, estado);
     this.objetos.mudar(id, estado, (quem, o) => this.ator(quem)?.mao(o) ?? null);
     const o = this.cenario.objetos.find((x) => x.id === id);
     if (o?.estados[estado]?.aceso) this.acesos.add(id);
@@ -293,6 +303,17 @@ export class Mundo {
       this.facho.position.set(...o.posicao);
     }
     this.arrumarLuzes(false);
+    return {
+      modelo: depois.modelo,
+      virou: antes.modelo !== depois.modelo,
+      acendeu: depois.aceso && !antes.aceso,
+    };
+  }
+
+  private aparencia(id: string, estado: string | undefined) {
+    const o = this.cenario.objetos.find((x) => x.id === id);
+    const e = estado === undefined ? undefined : o?.estados[estado];
+    return { modelo: e?.modelo ?? o?.modelo ?? null, aceso: e?.aceso ?? false };
   }
 
   posicaoDoObjeto(id: string): Vetor3 | null {
@@ -496,6 +517,17 @@ export class Mundo {
     }
   }
 
+  /** Um passo a cada tanto andado: mais longo na corrida, mais baixo de longe. */
+  private pisar(id: string, a: Ator, camera: Vector3): void {
+    const p = a.raiz.position;
+    const antes = this.pegadas.get(id);
+    if (!antes || !a.andando) return void this.pegadas.set(id, p.clone());
+    if (antes.distanceTo(p) < PASSADA_M) return;
+    antes.copy(p);
+    const naTerra = this.lugar.exposicao >= 3 && Math.abs(p.y - altura(p.x, p.z)) < 0.15;
+    this.aoPisar(naTerra, Math.min(0.6, 2.2 / Math.max(1, camera.distanceTo(p))));
+  }
+
   // ------------------------------------------------------------ quadro a quadro
 
   atualizar(dt: number, camera: Vector3, foco: Vector3): void {
@@ -509,7 +541,11 @@ export class Mundo {
     tempo.value += dt;
     vento.value = this.clima.forcaDoVento * 0.35;
     const sopro = this.lugar.exposicao >= 3 ? this.clima.forcaDoVento : 0.3;
-    for (const a of this.atores.values()) if (a.raiz.visible) a.atualizar(dt, sopro);
+    for (const [id, a] of this.atores) {
+      if (!a.raiz.visible) continue;
+      a.atualizar(dt, sopro);
+      this.pisar(id, a, camera);
+    }
     for (const o of this.flutuam) {
       const { x, z } = o.position;
       o.position.y = this.mar.alturaEm(x, z);

@@ -66,6 +66,10 @@ Leia ao começar. Atualize a cada avanço. A fonte da verdade é o [CLAUDE.md](.
 31. **Sombra do sol** cresce com a distância do plano e some aos poucos na borda. Antes terminava em um corte reto no chão.
 32. **Compressão da arte para a web não funde materiais:** eles só diferem no nome, e o `dedup` os juntava, apagando lâmpadas e o piso da escada do farol. Há teste para isso.
 33. **Qualidade baixa** tira o capim e a sombra das lâmpadas e usa metade da resolução na sombra do sol.
+34. **Som gerado por script**, como a arte: `arte/scripts/sons.py` e `trilha.py` gravam OGG em `arte/exportados/sons/`. Os laços são circulares, sem emenda, e o tamanho exato de cada um fica em `lacos.json`.
+35. **Trilha original em cinco camadas** que tocam sempre juntas; a tensão da cena abre e fecha cada uma. O motivo é o sinal do farol: três notas curtas e uma longa. Em cena calma, uma a cada quatro voltas é silêncio.
+36. **Som de objeto e de passo** é escolha do cliente, pelo modelo e pelo chão. O mapa só manda nos sons da história. Se a parte já traz um som do mapa, o do objeto não toca.
+37. **Pausa** deixa o lugar baixo e cala a trilha; sair da sessão cala tudo.
 
 ## Medições
 

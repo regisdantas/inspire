@@ -9,6 +9,8 @@ import {
 import { useStore } from 'zustand';
 import { Palco } from './cena/palco.ts';
 import { usarPreferencias, type Preferencias } from './preferencias.ts';
+import { SEM_SOM } from './cena/sonoplastia.ts';
+import { SomDoNavegador } from './som/som-do-navegador.ts';
 import { tela, type EstadoDaTela } from './tela.ts';
 
 /** Os testes de tela não têm vozes nem placa de vídeo: `?voz=simulada&pressa=20&qualidade=baixa`. */
@@ -27,7 +29,16 @@ export const voz = criarVoz();
 const inicial = usarPreferencias.getState();
 if (parametros.get('qualidade') === 'baixa') inicial.mudar({ qualidade: 'baixa' });
 
-export const palco = new Palco({ voz, qualidade: usarPreferencias.getState().qualidade, pressa });
+const som = simulada ? null : new SomDoNavegador();
+export const palco = new Palco({
+  voz,
+  som: som ?? SEM_SOM,
+  qualidade: usarPreferencias.getState().qualidade,
+  pressa,
+});
+/** Chame dentro de um clique: é ele que libera o áudio do navegador. */
+export const ligarSom = (): void =>
+  void som?.ligar().catch((e: unknown) => console.warn('Sem som nesta sessão:', e));
 export const novela: Novela = new Novela({
   papel: 'jogo',
   encenador: palco,
@@ -43,6 +54,7 @@ function aplicar(p: Preferencias): void {
   if (voz.ligada && !p.vozes) voz.calar();
   voz.ligada = p.vozes;
   palco.configurar({ qualidade: p.qualidade, reduzido: p.reduzido });
+  som?.volume({ ambiente: p.volume_ambiente, trilha: p.volume_trilha });
 }
 aplicar(usarPreferencias.getState());
 usarPreferencias.subscribe(aplicar);
@@ -60,4 +72,5 @@ novela.estado.subscribe((agora, antes) => {
   if (agora.sessao && !antes.sessao) palco.iniciar();
   if (!agora.sessao && antes.sessao) palco.parar();
   if (agora.esperando && !antes.esperando) palco.respirar();
+  if (agora.sessao) som?.recolher(agora.modo === 'parado' && !agora.desfecho ? 'pausa' : 'nada');
 });
